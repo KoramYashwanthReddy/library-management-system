@@ -1,0 +1,236 @@
+# LOCAL profile
+# Use this file for workstation or Docker Compose development.
+# It intentionally contains non-production local defaults only.
+
+app:
+  name: Enterprise Library Management System
+  version: 0.0.1-SNAPSHOT
+  environment: local
+  timezone: UTC
+  api-version: v1
+  base-url: http://localhost:8080
+  support-email: platform-team@example.com
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/library_management
+    username: postgres
+    password: Yashwanth.Koram@03082005
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: LibraryLocalHikariPool
+      maximum-pool-size: 15
+      minimum-idle: 3
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      leak-detection-threshold: 60000
+      connection-test-query: SELECT 1
+      initialization-fail-timeout: 1
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: true
+  flyway:
+    enabled: false
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  mail:
+    host: ${SMTP_HOST:smtp.gmail.com}
+    port: ${SMTP_PORT:587}
+    username: koramsuguna@gmail.com
+    password: ancgzfchlqsdkvew
+    protocol: ${SMTP_PROTOCOL:smtp}
+    properties:
+      mail:
+        smtp:
+          auth: ${SMTP_AUTH:true}
+          starttls:
+            enable: ${SMTP_TLS:true}
+          ssl:
+            enable: false
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 100MB
+      file-size-threshold: 2MB
+  cache:
+    type: simple
+  task:
+    scheduling:
+      pool:
+        size: 4
+
+database:
+  host: localhost
+  port: 5432
+  name: library_management
+  username: postgres
+  password: Yashwanth.Koram@03082005
+  driver-class-name: org.postgresql.Driver
+  hikari:
+    maximum-pool-size: 15
+    minimum-idle: 3
+    connection-timeout: 30s
+    idle-timeout: 10m
+    max-lifetime: 30m
+    leak-detection-threshold: 60s
+    validation-query: SELECT 1
+    initialization-fail-timeout: 1
+
+jwt:
+  issuer: library-management-system
+  audience: library-management-clients
+  secret: 7uLdx/Q1x1Y1GB8ZcKIAVOfN83i2xbcSvhktBXJYt2szcUzNgsITK25xXaoTjVcFiOUqMx6Z49Vkwi/RrWVSfA==
+  access-token-expiration: 15m
+  refresh-token-expiration: 7d
+  clock-skew: 60s
+  algorithm: HS256
+
+mail:
+  host: smtp.gmail.com
+  port: 587
+  username: koramsuguna@gmail.com
+  password: ancgzfchlqsdkvew
+  protocol: smtp
+  authentication: true
+  tls: true
+  ssl: false
+  connection-timeout: 5s
+  read-timeout: 5s
+  write-timeout: 5s
+  default-sender: koramsugun@gmail.com
+  default-sender-name: Library Platform Local
+
+storage:
+  provider: local
+  maximum-upload-size: 50MB
+  allowed-extensions: pdf,epub,jpg,jpeg,png,webp,txt,csv,doc,docx
+  local:
+    root: target/assets
+  minio:
+    endpoint: http://localhost:9000
+    bucket: library-assets-local
+    access-key: minioadmin
+    secret-key: minioadmin
+    secure: false
+  aws-s3:
+    region: us-east-1
+    bucket: library-assets-local
+    access-key:
+    secret-key:
+  azure-blob:
+    container: library-assets-local
+    connection-string:
+  google-cloud:
+    bucket: library-assets-local
+    credentials-path:
+    signed-url-minutes: 15
+
+swagger:
+  enabled: true
+  title: Enterprise Library Management System API
+  description: Local API console for enterprise library operations.
+  version: 0.0.1-SNAPSHOT
+  contact:
+    name: Platform Engineering
+    email: platform-team@example.com
+    url: http://localhost:8080/swagger-ui.html
+  license:
+    name: Proprietary
+    url: http://localhost:8080/license
+
+enterprise-security:
+  session-timeout: 30m
+  remember-me-enabled: false
+  encryption-key-placeholder: local-placeholder-do-not-use-in-prod
+  password-policy:
+    min-length: 12
+    require-uppercase: true
+    require-lowercase: true
+    require-number: true
+    require-special-character: true
+    weak-password-pattern: ^(?i)(password|admin|qwerty|welcome|letmein|changeme).*$
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:4200,http://localhost:8080
+    allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+    allowed-headers: Authorization,Content-Type,X-Correlation-Id
+  rate-limit:
+    enabled: false
+    capacity: 1000
+    refill-period: 1m
+
+library:
+  name: Enterprise Library Management System
+  version: 0.0.1-SNAPSHOT
+  description: Local development environment for library operations
+  timezone: UTC
+  currency: USD
+  language: en
+  barcode-prefix: LIB
+  inventory-prefix: INV
+  reservation-expiry-days: 3
+  maximum-upload-size: 50MB
+  fine-grace-days: 0
+  fine-per-day: 1.00
+  default-loan-days: 14
+  default-renew-days: 7
+  default-renew-limit: 2
+  open-api:
+    contact-name: Platform Engineering
+    contact-email: platform-team@example.com
+    license-name: Proprietary
+    license-url: http://localhost:8080/license
+  async:
+    core-pool-size: 4
+    max-pool-size: 16
+    queue-capacity: 500
+    thread-name-prefix: library-async-
+  files:
+    max-upload-bytes: 52428800
+    storage-location: ./data/files
+  auth:
+    jwt:
+      issuer: library-management-system
+      secret: local-development-jwt-secret-change-before-shared-use-64-characters
+      access-token-ttl: 15m
+      refresh-token-ttl: 7d
+      audience: library-management-clients
+      clock-skew: 60s
+      algorithm: HS256
+    password:
+      bcrypt-strength: 12
+      min-length: 12
+      require-uppercase: true
+      require-lowercase: true
+      require-number: true
+      require-special-character: true
+      weak-password-pattern: ^(?i)(password|admin|qwerty|welcome|letmein|changeme).*$
+    login:
+      max-failed-attempts: 5
+      lock-duration: 15m
+    password-reset:
+      token-ttl: 30m
+    cors:
+      allowed-origins: http://localhost:3000,http://localhost:4200,http://localhost:8080
+      allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+      allowed-headers: Authorization,Content-Type,X-Correlation-Id
+  assets:
+    local-root: target/assets
+    max-file-size-bytes: 52428800
+    allowed-extensions: pdf,epub,jpg,jpeg,png,webp,txt,csv,doc,docx
+    allowed-mime-types: application/pdf,application/epub+zip,image/jpeg,image/png,image/webp,text/plain,text/csv,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document

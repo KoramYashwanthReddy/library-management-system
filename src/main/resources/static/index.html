@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System | Enterprise Portal</title>
+  <meta name="description" content="Enterprise IAM-enabled library operations platform.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="container nav">
+      <a href="/" class="brand">
+        <div class="brand-mark-svg">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">LIBRARY</span>
+          <span class="brand-subtitle">MANAGEMENT SYSTEM</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#roles">Role Portals</a>
+        <a href="#platform">Platform</a>
+        <a href="#security">Security & IAM</a>
+      </div>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="/login.html">Sign In</a>
+        <a class="btn btn-primary" href="/signup.html">Member Signup</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill"><span class="dot"></span> Enterprise Monolith Platform</span>
+          <h1>Empowering Knowledge.<br>Enriching Minds.</h1>
+          <p>A modern way to manage your library resources, inspire learning, and build a smarter tomorrow across all operational roles.</p>
+          
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/login.html">Sign In to Portal</a>
+            <a class="btn btn-outline" href="/signup.html">Create Member Account</a>
+            <a class="btn btn-dark" href="/swagger-ui.html">Open API Console</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <strong style="font-size:18px; font-weight:800">Security Posture</strong>
+          <div class="signal-list">
+            <div><span>JWT Sessions</span><strong>Active</strong></div>
+            <div><span>Audit Stream</span><strong>Immutable</strong></div>
+            <div><span>Role Routing</span><strong>Enforced</strong></div>
+            <div><span>OTP Flows</span><strong>Wired</strong></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="roles">
+      <div class="container">
+        <h2>Dedicated Workspaces for Every Role</h2>
+        <p class="section-lead">Each user lands in an operational workspace tailored to their permissions upon signing in.</p>
+        
+        <div class="grid grid-4" style="margin-top:32px">
+          <a class="card" href="/super-admin.html"><h3>Super Admin</h3><p>Governance, IAM, compliance, and global system posture.</p></a>
+          <a class="card" href="/system-admin.html"><h3>System Admin</h3><p>Branches, Library Admin assignment, platform operations.</p></a>
+          <a class="card" href="/library-admin.html"><h3>Library Admin</h3><p>Branch staff, faculty creation, member approvals.</p></a>
+          <a class="card" href="/librarian.html"><h3>Librarian</h3><p>Circulation desk, reservations, returns, renewals.</p></a>
+          <a class="card" href="/procurement-manager.html"><h3>Procurement</h3><p>Purchase requests, vendors, receiving, budgets.</p></a>
+          <a class="card" href="/inventory-manager.html"><h3>Inventory</h3><p>Audits, transfers, stock, disposal, reconciliation.</p></a>
+          <a class="card" href="/digital-librarian.html"><h3>Digital Librarian</h3><p>eBooks, digital assets, licenses, streaming, collections.</p></a>
+          <a class="card" href="/auditor.html"><h3>Auditor</h3><p>Audit search, exports, security event evidence.</p></a>
+          <a class="card" href="/faculty.html"><h3>Faculty</h3><p>Course resources, reading lists, reservations.</p></a>
+          <a class="card" href="/member.html"><h3>Member</h3><p>Catalog search, loans, fines, digital reading.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="platform" style="background: white; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+      <div class="container grid grid-3">
+        <article class="card">
+          <h3>Operational Depth</h3>
+          <p>Every major module has a clear portal surface and REST API endpoints for daily workflow efficiency.</p>
+        </article>
+        <article class="card">
+          <h3>Identity First</h3>
+          <p>Self-registration, verification, role routing, and permission controls are integrated end-to-end.</p>
+        </article>
+        <article class="card">
+          <h3>Audit & Compliance</h3>
+          <p>Comprehensive logging, reporting, backup, and security evidence export built directly into the system shell.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="security">
+      <div class="container card" style="background: var(--bg); border: 1px solid var(--line); padding: 40px;">
+        <h2>Protected by Enterprise IAM Controls</h2>
+        <p class="section-lead">Members self-register with OTP verification and await Library Admin approval. Administrative, staff, and faculty credentials are provisioned exclusively through authorized role flows.</p>
+      </div>
+    </section>
+  </main>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+# DEV profile. Shared development/staging infrastructure; secrets come from env vars or a secret store.
+app:
+  name: Enterprise Library Management System
+  version: ${APP_VERSION:0.0.1-SNAPSHOT}
+  environment: dev
+  timezone: ${APP_TIMEZONE:UTC}
+  api-version: v1
+  base-url: ${APP_BASE_URL:https://dev-library.example.com}
+  support-email: ${APP_SUPPORT_EMAIL:platform-dev@example.com}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://dev-postgres.internal:5432/library_management_dev}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: LibraryDevHikariPool
+      maximum-pool-size: ${DATABASE_MAXIMUM_POOL_SIZE:20}
+      minimum-idle: ${DATABASE_MINIMUM_IDLE:5}
+      connection-timeout: ${DATABASE_CONNECTION_TIMEOUT:30000}
+      idle-timeout: ${DATABASE_IDLE_TIMEOUT:600000}
+      max-lifetime: ${DATABASE_MAX_LIFETIME:1800000}
+      leak-detection-threshold: ${DATABASE_LEAK_DETECTION_THRESHOLD:60000}
+      connection-test-query: ${DATABASE_VALIDATION_QUERY:SELECT 1}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:validate}
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  flyway:
+    enabled: ${FLYWAY_ENABLED:false}
+    baseline-on-migrate: true
+  mail:
+    host: ${SMTP_HOST}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME}
+    password: ${SMTP_PASSWORD}
+    protocol: ${SMTP_PROTOCOL:smtp}
+  servlet:
+    multipart:
+      max-file-size: ${MULTIPART_MAX_FILE_SIZE:50MB}
+      max-request-size: ${MULTIPART_MAX_REQUEST_SIZE:100MB}
+  cache:
+    type: simple
+
+database:
+  host: ${DATABASE_HOST:dev-postgres.internal}
+  port: ${DATABASE_PORT:5432}
+  name: ${DATABASE_NAME:library_management_dev}
+  username: ${DATABASE_USERNAME}
+  password: ${DATABASE_PASSWORD}
+  driver-class-name: org.postgresql.Driver
+  hikari:
+    maximum-pool-size: ${DATABASE_MAXIMUM_POOL_SIZE:20}
+    minimum-idle: ${DATABASE_MINIMUM_IDLE:5}
+    connection-timeout: ${DATABASE_CONNECTION_TIMEOUT_DURATION:30s}
+    idle-timeout: ${DATABASE_IDLE_TIMEOUT_DURATION:10m}
+    max-lifetime: ${DATABASE_MAX_LIFETIME_DURATION:30m}
+    leak-detection-threshold: ${DATABASE_LEAK_DETECTION_DURATION:60s}
+    validation-query: ${DATABASE_VALIDATION_QUERY:SELECT 1}
+    initialization-fail-timeout: 1
+
+jwt:
+  issuer: ${JWT_ISSUER:library-management-system-dev}
+  audience: ${JWT_AUDIENCE:library-management-dev-clients}
+  secret: ${JWT_SECRET}
+  access-token-expiration: ${JWT_ACCESS_TOKEN_EXPIRATION:15m}
+  refresh-token-expiration: ${JWT_REFRESH_TOKEN_EXPIRATION:7d}
+  clock-skew: ${JWT_CLOCK_SKEW:60s}
+  algorithm: ${JWT_ALGORITHM:HS256}
+
+mail:
+  host: ${SMTP_HOST:smtp.dev.example.com}
+  port: ${SMTP_PORT:587}
+  username: ${SMTP_USERNAME}
+  password: ${SMTP_PASSWORD}
+  protocol: ${SMTP_PROTOCOL:smtp}
+  authentication: ${SMTP_AUTH:true}
+  tls: ${SMTP_TLS:true}
+  ssl: ${SMTP_SSL:false}
+  connection-timeout: ${SMTP_CONNECTION_TIMEOUT_DURATION:5s}
+  read-timeout: ${SMTP_READ_TIMEOUT_DURATION:5s}
+  write-timeout: ${SMTP_WRITE_TIMEOUT_DURATION:5s}
+  default-sender: ${SMTP_DEFAULT_SENDER:no-reply-dev@example.com}
+  default-sender-name: ${SMTP_DEFAULT_SENDER_NAME:Library Platform}
+
+storage:
+  provider: ${STORAGE_PROVIDER:minio}
+  maximum-upload-size: ${STORAGE_MAXIMUM_UPLOAD_SIZE:50MB}
+  allowed-extensions: ${STORAGE_ALLOWED_EXTENSIONS:pdf,epub,jpg,jpeg,png,webp,txt,csv,doc,docx}
+  local:
+    root: ${LOCAL_STORAGE_ROOT:/var/lib/library/assets}
+  minio:
+    endpoint: ${MINIO_ENDPOINT:https://minio.dev.example.com}
+    bucket: ${MINIO_BUCKET:library-assets-dev}
+    access-key: ${MINIO_ACCESS_KEY}
+    secret-key: ${MINIO_SECRET_KEY}
+    secure: ${MINIO_SECURE:true}
+  aws-s3:
+    region: ${AWS_REGION:us-east-1}
+    bucket: ${AWS_S3_BUCKET:unused}
+    access-key: ${AWS_ACCESS_KEY_ID:}
+    secret-key: ${AWS_SECRET_ACCESS_KEY:}
+  azure-blob:
+    container: ${AZURE_STORAGE_CONTAINER:unused}
+    connection-string: ${AZURE_STORAGE_CONNECTION_STRING:}
+  google-cloud:
+    bucket: ${GCP_STORAGE_BUCKET:unused}
+    credentials-path: ${GOOGLE_APPLICATION_CREDENTIALS:}
+    signed-url-minutes: ${GCP_SIGNED_URL_MINUTES:15}
+
+swagger:
+  enabled: ${SWAGGER_ENABLED:true}
+  title: Enterprise Library Management System API
+  description: Development API surface for enterprise library operations.
+  version: ${APP_VERSION:0.0.1-SNAPSHOT}
+  contact:
+    name: ${SWAGGER_CONTACT_NAME:Platform Engineering}
+    email: ${SWAGGER_CONTACT_EMAIL:platform-dev@example.com}
+    url: ${SWAGGER_CONTACT_URL:https://dev-library.example.com/support}
+  license:
+    name: ${SWAGGER_LICENSE_NAME:Proprietary}
+    url: ${SWAGGER_LICENSE_URL:https://dev-library.example.com/license}
+
+enterprise-security:
+  session-timeout: ${SECURITY_SESSION_TIMEOUT:30m}
+  remember-me-enabled: ${SECURITY_REMEMBER_ME_ENABLED:false}
+  encryption-key-placeholder: ${ENCRYPTION_KEY}
+  password-policy:
+    min-length: ${PASSWORD_MIN_LENGTH:12}
+    require-uppercase: true
+    require-lowercase: true
+    require-number: true
+    require-special-character: true
+    weak-password-pattern: ${PASSWORD_WEAK_PATTERN:^(?i)(password|admin|qwerty|welcome|letmein|changeme).*$}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:https://dev-library.example.com,http://localhost:3000,http://localhost:4200}
+    allowed-methods: ${CORS_ALLOWED_METHODS:GET,POST,PUT,PATCH,DELETE,OPTIONS}
+    allowed-headers: ${CORS_ALLOWED_HEADERS:Authorization,Content-Type,X-Correlation-Id}
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    capacity: ${RATE_LIMIT_CAPACITY:2000}
+    refill-period: ${RATE_LIMIT_REFILL_PERIOD:1m}
+
+library:
+  name: Enterprise Library Management System
+  version: ${APP_VERSION:0.0.1-SNAPSHOT}
+  description: Development environment for enterprise library operations
+  timezone: ${APP_TIMEZONE:UTC}
+  currency: ${LIBRARY_CURRENCY:USD}
+  language: ${LIBRARY_LANGUAGE:en}
+  barcode-prefix: ${LIBRARY_BARCODE_PREFIX:LIB}
+  inventory-prefix: ${LIBRARY_INVENTORY_PREFIX:INV}
+  reservation-expiry-days: ${LIBRARY_RESERVATION_EXPIRY_DAYS:3}
+  maximum-upload-size: ${LIBRARY_MAXIMUM_UPLOAD_SIZE:50MB}
+  fine-grace-days: ${LIBRARY_FINE_GRACE_DAYS:0}
+  fine-per-day: ${LIBRARY_FINE_PER_DAY:1.00}
+  default-loan-days: ${LIBRARY_DEFAULT_LOAN_DAYS:14}
+  default-renew-days: ${LIBRARY_DEFAULT_RENEW_DAYS:7}
+  default-renew-limit: ${LIBRARY_DEFAULT_RENEW_LIMIT:2}
+  open-api:
+    contact-name: ${SWAGGER_CONTACT_NAME:Platform Engineering}
+    contact-email: ${SWAGGER_CONTACT_EMAIL:platform-dev@example.com}
+    license-name: ${SWAGGER_LICENSE_NAME:Proprietary}
+    license-url: ${SWAGGER_LICENSE_URL:https://dev-library.example.com/license}
+  async:
+    core-pool-size: ${ASYNC_CORE_POOL_SIZE:4}
+    max-pool-size: ${ASYNC_MAX_POOL_SIZE:16}
+    queue-capacity: ${ASYNC_QUEUE_CAPACITY:500}
+    thread-name-prefix: library-async-
+  files:
+    max-upload-bytes: ${FILES_MAX_UPLOAD_BYTES:52428800}
+    storage-location: ${FILES_STORAGE_LOCATION:/var/lib/library/files}
+  auth:
+    jwt:
+      issuer: ${JWT_ISSUER:library-management-system-dev}
+      secret: ${JWT_SECRET}
+      access-token-ttl: ${JWT_ACCESS_TOKEN_TTL:15m}
+      refresh-token-ttl: ${JWT_REFRESH_TOKEN_TTL:7d}
+      audience: ${JWT_AUDIENCE:library-management-dev-clients}
+      clock-skew: ${JWT_CLOCK_SKEW:60s}
+      algorithm: ${JWT_ALGORITHM:HS256}
+    password:
+      bcrypt-strength: ${BCRYPT_STRENGTH:12}
+      min-length: ${PASSWORD_MIN_LENGTH:12}
+      require-uppercase: true
+      require-lowercase: true
+      require-number: true
+      require-special-character: true
+      weak-password-pattern: ${PASSWORD_WEAK_PATTERN:^(?i)(password|admin|qwerty|welcome|letmein|changeme).*$}
+    login:
+      max-failed-attempts: ${LOGIN_MAX_FAILED_ATTEMPTS:5}
+      lock-duration: ${LOGIN_LOCK_DURATION:15m}
+    password-reset:
+      token-ttl: ${PASSWORD_RESET_TOKEN_TTL:30m}
+    cors:
+      allowed-origins: ${CORS_ALLOWED_ORIGINS:https://dev-library.example.com,http://localhost:3000,http://localhost:4200}
+      allowed-methods: ${CORS_ALLOWED_METHODS:GET,POST,PUT,PATCH,DELETE,OPTIONS}
+      allowed-headers: ${CORS_ALLOWED_HEADERS:Authorization,Content-Type,X-Correlation-Id}
+  assets:
+    local-root: ${LOCAL_STORAGE_ROOT:/var/lib/library/assets}
+    max-file-size-bytes: ${ASSET_MAX_FILE_SIZE_BYTES:52428800}
+    allowed-extensions: ${ASSET_ALLOWED_EXTENSIONS:pdf,epub,jpg,jpeg,png,webp,txt,csv,doc,docx}
+    allowed-mime-types: ${ASSET_ALLOWED_MIME_TYPES:application/pdf,application/epub+zip,image/jpeg,image/png,image/webp,text/plain,text/csv,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document}

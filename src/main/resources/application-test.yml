@@ -1,0 +1,191 @@
+app:
+  name: Enterprise Library Management System
+  version: 0.0.1-SNAPSHOT
+  environment: test
+  timezone: UTC
+  api-version: v1
+  base-url: http://localhost
+  support-email: test@example.com
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:library_management_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: false
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+  cache:
+    type: simple
+
+database:
+  host: localhost
+  port: 5432
+  name: library_management_test
+  username: sa
+  password:
+  driver-class-name: org.h2.Driver
+  hikari:
+    maximum-pool-size: 5
+    minimum-idle: 1
+    connection-timeout: 30s
+    idle-timeout: 10m
+    max-lifetime: 30m
+    leak-detection-threshold: 0s
+    validation-query: SELECT 1
+    initialization-fail-timeout: 1
+
+jwt:
+  issuer: library-management-system-test
+  audience: library-tests
+  secret: test-development-jwt-secret-change-before-shared-use-64-characters
+  access-token-expiration: 15m
+  refresh-token-expiration: 7d
+  clock-skew: 60s
+  algorithm: HS256
+
+mail:
+  host: localhost
+  port: 1025
+  username:
+  password:
+  protocol: smtp
+  authentication: false
+  tls: false
+  ssl: false
+  connection-timeout: 5s
+  read-timeout: 5s
+  write-timeout: 5s
+  default-sender: test@example.com
+  default-sender-name: Library Test
+
+storage:
+  provider: local
+  maximum-upload-size: 50MB
+  allowed-extensions: pdf,epub,jpg,jpeg,png,webp,txt,csv,doc,docx
+  local:
+    root: target/test-assets
+  minio:
+    endpoint: http://localhost:9000
+    bucket: library-assets-test
+    access-key: test
+    secret-key: test
+    secure: false
+  aws-s3:
+    region: us-east-1
+    bucket: unused
+    access-key:
+    secret-key:
+  azure-blob:
+    container: unused
+    connection-string:
+  google-cloud:
+    bucket: unused
+    credentials-path:
+    signed-url-minutes: 15
+
+swagger:
+  enabled: true
+  title: Enterprise Library Management System API
+  description: Test API configuration.
+  version: 0.0.1-SNAPSHOT
+  contact:
+    name: Test
+    email: test@example.com
+    url: http://localhost
+  license:
+    name: Proprietary
+    url: http://localhost/license
+
+enterprise-security:
+  session-timeout: 30m
+  remember-me-enabled: false
+  encryption-key-placeholder: test-placeholder
+  password-policy:
+    min-length: 12
+    require-uppercase: true
+    require-lowercase: true
+    require-number: true
+    require-special-character: true
+    weak-password-pattern: ^(?i)(password|admin|qwerty|welcome|letmein|changeme).*$
+  cors:
+    allowed-origins: http://localhost
+    allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+    allowed-headers: Authorization,Content-Type,X-Correlation-Id
+  rate-limit:
+    enabled: false
+    capacity: 1000
+    refill-period: 1m
+
+library:
+  name: Enterprise Library Management System
+  version: 0.0.1-SNAPSHOT
+  description: Test environment
+  timezone: UTC
+  currency: USD
+  language: en
+  barcode-prefix: LIB
+  inventory-prefix: INV
+  reservation-expiry-days: 3
+  maximum-upload-size: 50MB
+  fine-grace-days: 0
+  fine-per-day: 1.00
+  default-loan-days: 14
+  default-renew-days: 7
+  default-renew-limit: 2
+  open-api:
+    contact-name: Test
+    contact-email: test@example.com
+    license-name: Proprietary
+    license-url: http://localhost/license
+  async:
+    core-pool-size: 2
+    max-pool-size: 4
+    queue-capacity: 100
+    thread-name-prefix: library-test-
+  files:
+    max-upload-bytes: 52428800
+    storage-location: ./target/test-files
+  auth:
+    jwt:
+      issuer: library-management-system-test
+      secret: test-development-jwt-secret-change-before-shared-use-64-characters
+      access-token-ttl: 15m
+      refresh-token-ttl: 7d
+      audience: library-tests
+      clock-skew: 60s
+      algorithm: HS256
+    password:
+      bcrypt-strength: 10
+      min-length: 12
+      require-uppercase: true
+      require-lowercase: true
+      require-number: true
+      require-special-character: true
+      weak-password-pattern: ^(?i)(password|admin|qwerty|welcome|letmein|changeme).*$
+    login:
+      max-failed-attempts: 5
+      lock-duration: 15m
+    password-reset:
+      token-ttl: 30m
+    cors:
+      allowed-origins: http://localhost
+      allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+      allowed-headers: Authorization,Content-Type,X-Correlation-Id
+  assets:
+    local-root: target/test-assets
+    max-file-size-bytes: 52428800
+    allowed-extensions: pdf,epub,jpg,jpeg,png,webp,txt,csv,doc,docx
+    allowed-mime-types: application/pdf,application/epub+zip,image/jpeg,image/png,image/webp,text/plain,text/csv,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document

@@ -1,0 +1,119 @@
+# PROD profile. Every secret must be provided by environment variables or platform secret management.
+spring:
+  config:
+    import: application-dev.yml
+  datasource:
+    url: ${DATABASE_URL}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: ${FLYWAY_ENABLED:false}
+
+app:
+  environment: prod
+  base-url: ${APP_BASE_URL:https://library.example.com}
+  support-email: ${APP_SUPPORT_EMAIL:platform@example.com}
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  compression:
+    enabled: true
+    min-response-size: 1024
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,env,configprops,loggers,threaddump,heapdump,mappings
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+    prometheus:
+      access: read_only
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+      environment: prod
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+        library.api.request.duration: true
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+
+logging:
+  level:
+    root: ${LOG_LEVEL_ROOT:WARN}
+    org.springframework: ${LOG_LEVEL_SPRING:WARN}
+    org.hibernate.SQL: ${LOG_LEVEL_HIBERNATE_SQL:WARN}
+    org.hibernate.orm.jdbc.bind: ${LOG_LEVEL_HIBERNATE_BIND:WARN}
+    com.yashwanth.librarymanagement: ${LOG_LEVEL_APP:INFO}
+  structured:
+    format:
+      file: ecs
+
+swagger:
+  enabled: ${SWAGGER_ENABLED:false}
+  description: Production API surface for enterprise library operations.
+  contact:
+    email: ${SWAGGER_CONTACT_EMAIL:platform@example.com}
+    url: ${SWAGGER_CONTACT_URL:https://library.example.com/support}
+  license:
+    url: ${SWAGGER_LICENSE_URL:https://library.example.com/license}
+
+database:
+  host: ${DATABASE_HOST}
+  name: ${DATABASE_NAME:library_management}
+
+jwt:
+  issuer: ${JWT_ISSUER:library-management-system}
+  audience: ${JWT_AUDIENCE:library-management-clients}
+
+mail:
+  host: ${SMTP_HOST}
+  default-sender: ${SMTP_DEFAULT_SENDER:no-reply@example.com}
+
+storage:
+  provider: ${STORAGE_PROVIDER:minio}
+  minio:
+    endpoint: ${MINIO_ENDPOINT}
+    bucket: ${MINIO_BUCKET:library-assets-prod}
+
+enterprise-security:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:https://library.example.com}
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    capacity: ${RATE_LIMIT_CAPACITY:1000}
+    refill-period: ${RATE_LIMIT_REFILL_PERIOD:1m}
+
+library:
+  description: Production environment for enterprise library operations
+  open-api:
+    contact-email: ${SWAGGER_CONTACT_EMAIL:platform@example.com}
+    license-url: ${SWAGGER_LICENSE_URL:https://library.example.com/license}
+  auth:
+    jwt:
+      issuer: ${JWT_ISSUER:library-management-system}
+      audience: ${JWT_AUDIENCE:library-management-clients}
+    cors:
+      allowed-origins: ${CORS_ALLOWED_ORIGINS:https://library.example.com}
+  assets:
+    local-root: ${LOCAL_STORAGE_ROOT:/var/lib/library/prod/assets}
+  monitoring:
+    request-logging-enabled: ${REQUEST_LOGGING_ENABLED:true}
+    slow-request-threshold-ms: ${SLOW_REQUEST_THRESHOLD_MS:1000}

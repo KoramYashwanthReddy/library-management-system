@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-faculty>
+  <div class="ea-shell">
+    <aside class="ea-sidebar" id="facultySidebar">
+      <a href="/" class="ea-brand"><span class="ea-brand-mark">L</span><div><strong>Faculty Library</strong><small>Research Workspace</small></div></a>
+      <nav class="ea-nav">
+        <a class="ea-nav-item active" href="#dashboard" data-section-link="dashboard"><span>DB</span><strong>Dashboard</strong></a>
+        <a class="ea-nav-item" href="#catalog" data-section-link="catalog"><span>BK</span><strong>Library Catalog</strong></a>
+        <a class="ea-nav-item" href="#borrowed" data-section-link="borrowed"><span>LN</span><strong>Borrowed Books</strong></a>
+        <a class="ea-nav-item" href="#reservations" data-section-link="reservations"><span>RS</span><strong>Reservations</strong></a>
+        <a class="ea-nav-item" href="#digital" data-section-link="digital"><span>DL</span><strong>Digital Library</strong></a>
+        <a class="ea-nav-item" href="#papers" data-section-link="papers"><span>RP</span><strong>Research Papers</strong></a>
+        <a class="ea-nav-item" href="#journals" data-section-link="journals"><span>JR</span><strong>Journals</strong></a>
+        <a class="ea-nav-item" href="#history" data-section-link="history"><span>HI</span><strong>Reading History</strong></a>
+        <a class="ea-nav-item" href="#fines" data-section-link="fines"><span>FN</span><strong>Fines</strong></a>
+        <a class="ea-nav-item" href="#notifications" data-section-link="notifications"><span>NT</span><strong>Notifications</strong></a>
+        <a class="ea-nav-item" href="#profile" data-section-link="profile"><span>PF</span><strong>Profile</strong></a>
+        <a class="ea-nav-item" href="#settings" data-section-link="settings"><span>ST</span><strong>Settings</strong></a>
+      </nav>
+      <div class="ea-sidebar-card"><strong>Faculty scope</strong><span>Catalog, personal loans, reservations, digital resources, fines, and notices only.</span></div>
+    </aside>
+    <main class="ea-main">
+      <header class="ea-header">
+        <button class="ea-icon-btn ea-mobile-menu" id="facultyMenu" title="Open menu">☰</button>
+        <div class="ea-header-left">
+          <span class="ea-pill"><span class="ea-dot"></span>Faculty Dashboard</span>
+          <div class="ea-breadcrumb">Workspace / Faculty / <span id="breadcrumbSection">Dashboard</span></div>
+        </div>
+        <div class="ea-header-center">
+          <label class="ea-search"><span>Search</span><input id="quickSearch" placeholder="Books, ISBN, papers, journals"><kbd>Ctrl K</kbd></label>
+        </div>
+        <div class="ea-header-actions">
+          <button class="ea-btn subtle" id="refreshFaculty">Refresh</button>
+          <button class="ea-btn subtle" data-section-jump="catalog">Find Books</button>
+          <button class="ea-icon-btn" id="themeToggle" title="Toggle theme">◐</button>
+          <button class="ea-icon-btn" id="facultyNotify" title="Notifications">!</button>
+          <div class="ea-profile"><strong data-user-name>Faculty</strong><span>FACULTY</span></div>
+          <button class="ea-btn danger" data-logout>Sign out</button>
+        </div>
+      </header>
+      <section class="ea-workspace">
+        <section class="ea-hero">
+          <div>
+            <span class="ea-pill blue">Academic resources</span>
+            <h1>Faculty Library Portal</h1>
+            <p>Search catalog holdings, reserve resources, review personal loans, use digital collections, and track fines and notices.</p>
+          </div>
+          <div class="ea-hero-actions">
+            <label class="faculty-member-id">Member ID<input class="ea-input" id="memberIdInput" placeholder="UUID used by member APIs"></label>
+            <button class="ea-btn" id="saveMemberId">Save</button>
+          </div>
+        </section>
+        <section class="ea-kpi-grid" id="facultyKpis"></section>
+
+        <section class="ea-card" data-section="catalog">
+          <div class="ea-section-head"><div><h2>Library Catalog</h2><p>Search supported by `/api/v1/books` and `/api/v1/books/search`.</p></div></div>
+          <div class="ea-toolbar">
+            <input id="bookQuery" placeholder="Title, author, ISBN, keyword">
+            <select id="bookFormat"><option value="">All formats</option><option>HARDCOVER</option><option>PAPERBACK</option><option>EBOOK</option><option>AUDIOBOOK</option><option>REFERENCE</option><option>JOURNAL</option><option>MAGAZINE</option><option>OTHER</option></select>
+            <button class="ea-btn subtle" id="searchBooks">Search</button>
+          </div>
+          <div class="ea-table-wrap"><table class="ea-table"><thead><tr><th>Book</th><th>Format</th><th>Availability</th><th>Shelf</th><th>Actions</th></tr></thead><tbody id="bookRows"><tr><td colspan="5" class="ea-empty-inline">Search catalog to begin.</td></tr></tbody></table></div>
+        </section>
+
+        <section class="ea-grid-2">
+          <article class="ea-card" data-section="borrowed">
+            <div class="ea-section-head"><div><h2>My Borrowed Books</h2><p>Personal loan history from `/circulation/member/{memberId}`.</p></div><button class="ea-btn subtle" id="loadLoans">Load Loans</button></div>
+            <div id="loanList" class="ea-stack"><div class="ea-empty-inline">Enter member ID to load loans.</div></div>
+          </article>
+          <article class="ea-card" data-section="reservations">
+            <div class="ea-section-head"><div><h2>Reservations</h2><p>Create and cancel reservations.</p></div><button class="ea-btn subtle" id="loadReservations">Load Reservations</button></div>
+            <form class="ea-form-grid" id="reservationForm"><label>Book ID<input class="ea-input" name="bookId" required></label><label>Priority<select class="ea-input" name="priority"><option>NORMAL</option><option>HIGH</option></select></label><label class="inv-span-2">Remarks<input class="ea-input" name="remarks"></label><div class="ea-modal-actions inv-span-2"><button class="ea-btn" type="submit">Reserve Book</button></div></form>
+            <div id="reservationList" class="ea-stack"></div>
+          </article>
+        </section>
+
+        <section class="ea-card" data-section="digital">
+          <div class="ea-section-head"><div><h2>Digital Library</h2><p>Search, preview, download, stream, and borrow digital resources.</p></div></div>
+          <div class="ea-toolbar"><input id="digitalQuery" placeholder="Search digital resources"><select id="digitalType"><option value="">All digital types</option><option>EBOOK</option><option>PDF</option><option>EPUB</option><option>AUDIOBOOK</option><option>JOURNAL</option><option>RESEARCH_PAPER</option><option>VIDEO</option></select><button class="ea-btn subtle" id="searchDigital">Search</button></div>
+          <div class="ea-table-wrap"><table class="ea-table"><thead><tr><th>Resource</th><th>Type</th><th>Format</th><th>Visibility</th><th>Actions</th></tr></thead><tbody id="digitalRows"><tr><td colspan="5" class="ea-empty-inline">Search digital resources.</td></tr></tbody></table></div>
+        </section>
+
+        <section class="ea-grid-3">
+          <article class="ea-card" data-section="papers"><h2>Research Papers</h2><div id="paperList" class="ea-stack"><div class="ea-empty-inline">Load digital resources to view papers.</div></div></article>
+          <article class="ea-card" data-section="journals"><h2>Journals</h2><div id="journalList" class="ea-stack"><div class="ea-empty-inline">Load digital resources to view journals.</div></div></article>
+          <article class="ea-card" data-section="history"><h2>Reading History</h2><p>Digital reading history/download history list endpoints were not found. Progress can be saved against a resource.</p><div class="ea-empty-inline">Backend endpoint not implemented</div></article>
+        </section>
+
+        <section class="ea-grid-2">
+          <article class="ea-card" data-section="fines">
+            <div class="ea-section-head"><div><h2>Fines</h2><p>Outstanding and historical fines by member.</p></div><button class="ea-btn subtle" id="loadFines">Load Fines</button></div>
+            <div id="fineList" class="ea-stack"><div class="ea-empty-inline">Payment endpoint is staff-only; online faculty fine payment is not implemented.</div></div>
+          </article>
+          <article class="ea-card" data-section="notifications">
+            <div class="ea-section-head"><div><h2>Notifications</h2><p>Due dates, reservations, announcements, and fine alerts.</p></div><button class="ea-btn subtle" id="loadNotifications">Load Notifications</button></div>
+            <div id="notificationList" class="ea-stack"></div>
+          </article>
+        </section>
+
+        <section class="ea-grid-2">
+          <article class="ea-card" data-section="profile"><h2>Profile</h2><div id="profileSummary" class="ea-stack"></div></article>
+          <article class="ea-card" data-section="settings"><h2>Settings</h2><p>Notification, reading, download, and privacy preference endpoints were not found.</p><div class="ea-empty-inline">Backend endpoint not implemented</div></article>
+        </section>
+      </section>
+      <footer class="ea-footer">Faculty Portal · backend-bound academic workspace · <span id="footerStatus">Ready</span></footer>
+    </main>
+  </div>
+  <div id="facultyModalRoot"></div>
+  <div class="ea-toast-host" id="facultyToasts"></div>
+  <script src="js/main.js"></script>
+  <script src="js/faculty.js"></script>
+  <script src="js/support-ui.js"></script>
+</body>
+</html>

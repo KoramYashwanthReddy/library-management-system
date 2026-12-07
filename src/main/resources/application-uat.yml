@@ -1,0 +1,51 @@
+spring:
+  config:
+    import: application-dev.yml
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://uat-postgres.internal:5432/library_management_uat}
+  mail:
+    host: ${SMTP_HOST:smtp.uat.example.com}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+app:
+  environment: uat
+  base-url: ${APP_BASE_URL:https://uat-library.example.com}
+  support-email: ${APP_SUPPORT_EMAIL:platform-uat@example.com}
+database:
+  host: ${DATABASE_HOST:uat-postgres.internal}
+  name: ${DATABASE_NAME:library_management_uat}
+jwt:
+  issuer: ${JWT_ISSUER:library-management-system-uat}
+  audience: ${JWT_AUDIENCE:library-management-uat-clients}
+mail:
+  host: ${SMTP_HOST:smtp.uat.example.com}
+  default-sender: ${SMTP_DEFAULT_SENDER:no-reply-uat@example.com}
+storage:
+  minio:
+    endpoint: ${MINIO_ENDPOINT:https://minio.uat.example.com}
+    bucket: ${MINIO_BUCKET:library-assets-uat}
+swagger:
+  description: UAT API surface for enterprise library operations.
+  enabled: ${SWAGGER_ENABLED:true}
+  contact:
+    email: ${SWAGGER_CONTACT_EMAIL:platform-uat@example.com}
+    url: ${SWAGGER_CONTACT_URL:https://uat-library.example.com/support}
+  license:
+    url: ${SWAGGER_LICENSE_URL:https://uat-library.example.com/license}
+enterprise-security:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:https://uat-library.example.com}
+library:
+  description: User acceptance testing environment for enterprise library operations
+  open-api:
+    contact-email: ${SWAGGER_CONTACT_EMAIL:platform-uat@example.com}
+    license-url: ${SWAGGER_LICENSE_URL:https://uat-library.example.com/license}
+  auth:
+    jwt:
+      issuer: ${JWT_ISSUER:library-management-system-uat}
+      audience: ${JWT_AUDIENCE:library-management-uat-clients}
+    cors:
+      allowed-origins: ${CORS_ALLOWED_ORIGINS:https://uat-library.example.com}
+  assets:
+    local-root: ${LOCAL_STORAGE_ROOT:/var/lib/library/uat/assets}

@@ -1,0 +1,10 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="footer" style="padding:26px 40px 34px;background:#f8fafc;border-top:1px solid #e5e7eb;">
+    <p style="margin:0 0 12px;color:#64748b;font-size:13px;line-height:1.6;">
+        Need help? Contact <a th:href="'mailto:' + ${supportEmail}" th:text="${supportEmail}">support@example.com</a>.
+    </p>
+    <p style="margin:0 0 12px;color:#64748b;font-size:13px;line-height:1.6;">
+        <a th:href="${websiteUrl}">Website</a> · <a th:href="${privacyUrl}">Privacy Policy</a> · <a th:href="${termsUrl}">Terms</a>
+    </p>
+    <div th:replace="~{emails/components/social-links :: socialLinks}"></div>
+    <p style="margin:12px 0 0;color:#94a3b8;font-size:12px;">© <span th:text="${currentYear}">2026</span> <span th:text="${applicationName}">Library Platform</span>. All rights reserved.</p>
+</div>

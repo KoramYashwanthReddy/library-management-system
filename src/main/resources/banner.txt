@@ -1,0 +1,5 @@
+============================================================
+  Enterprise Library Management System
+  Modular Monolith | Spring Boot | Java | PostgreSQL
+  Profile: ${spring.profiles.active}
+============================================================

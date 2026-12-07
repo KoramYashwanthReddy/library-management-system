@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="email(titleNode, bodyNode)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <meta name="supported-color-schemes" content="light">
+    <title th:replace="${titleNode}">Library Management System</title>
+    <style>
+        body { margin:0; padding:0; background:#f9f8f6; color:#18181b; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+        table { border-collapse:collapse; }
+        a { color:#18181b; text-decoration:none; }
+        .email-outer { width:100%; background:#f9f8f6; padding:40px 16px; }
+        .email-card { width:100%; max-width:580px; margin:0 auto; background:#ffffff; border-radius:24px; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,0.04), 0 2px 6px rgba(0,0,0,0.02); border:1px solid #f0ede6; }
+        
+        /* Header */
+        .email-header { padding:40px 40px 32px; text-align:center; border-bottom:1px solid #f5f2eb; }
+        .brand-logo-img { display:inline-block; vertical-align:middle; margin-right:12px; }
+        .brand-text-wrap { display:inline-block; text-align:left; vertical-align:middle; }
+        .brand-title { font-size:18px; font-weight:800; letter-spacing:0.04em; color:#09090b; line-height:1.1; margin:0; }
+        .brand-subtitle { font-size:9.5px; font-weight:700; letter-spacing:0.12em; color:#71717a; text-transform:uppercase; margin-top:2px; }
+
+        /* Body Main Content */
+        .email-body { padding:40px 48px 36px; }
+        .main-heading { font-size:26px; font-weight:800; color:#09090b; text-align:center; margin:0 0 28px 0; letter-spacing:-0.02em; }
+        
+        .greeting-p { font-size:15px; color:#27272a; margin:0 0 16px 0; line-height:1.5; }
+        .greeting-p strong { color:#09090b; font-weight:700; }
+        .text-p { font-size:14.5px; color:#52525b; margin:0 0 16px 0; line-height:1.6; }
+
+        /* OTP Code Box */
+        .otp-container { background:#f7f4ee; border:1px solid #ece6da; border-radius:18px; padding:22px 16px; margin:32px 0 20px 0; text-align:center; }
+        .otp-code { font-family:SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; font-size:42px; font-weight:800; letter-spacing:14px; color:#09090b; margin-left:14px; display:inline-block; }
+
+        /* Timer Badge */
+        .expiry-note { text-align:center; font-size:13.5px; color:#52525b; margin:0 0 32px 0; display:flex; align-items:center; justify-content:center; gap:6px; }
+        .expiry-note strong { color:#09090b; font-weight:700; }
+
+        /* Security Box */
+        .security-card { background:#fcfbfa; border:1px solid #f2ece1; border-radius:20px; padding:24px 28px; margin:0 0 36px 0; display:table; width:100%; box-sizing:border-box; }
+        .sec-icon-td { display:table-cell; vertical-align:middle; width:56px; }
+        .sec-icon-circle { width:48px; height:48px; background:#f3ece0; border-radius:50%; display:grid; place-items:center; text-align:center; line-height:48px; }
+        .sec-content-td { display:table-cell; vertical-align:middle; padding-left:16px; }
+        .sec-title { font-size:15px; font-weight:700; color:#09090b; margin:0 0 10px 0; }
+        .sec-list { margin:0; padding:0; list-style:none; }
+        .sec-list li { font-size:13px; color:#52525b; margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+        .sec-list li:last-child { margin-bottom:0; }
+        .sec-check { color:#18181b; font-weight:700; margin-right:6px; }
+
+        /* Divider & Support */
+        .divider { border:0; border-top:1px solid #f0ede6; margin:32px 0 28px 0; }
+        .support-box { text-align:center; margin-bottom:28px; }
+        .support-icon { width:36px; height:36px; background:#f4efe6; border-radius:50%; display:inline-grid; place-items:center; margin-bottom:10px; line-height:36px; text-align:center; }
+        .support-title { font-size:14px; font-weight:700; color:#09090b; margin:0 0 4px 0; }
+        .support-email { font-size:13.5px; color:#a37a54; font-weight:600; text-decoration:none; }
+
+        /* Social Links */
+        .social-row { text-align:center; margin-bottom:12px; }
+        .social-icon { display:inline-block; margin:0 10px; color:#18181b; text-decoration:none; }
+
+        /* Footer Banner */
+        .email-footer { background:#f7f4ee; padding:28px 32px; text-align:center; border-top:1px solid #efe8dc; }
+        .footer-divider { width:36px; height:2px; background:#a37a54; margin:0 auto 14px auto; border-radius:2px; }
+        .footer-brand { font-size:14.5px; font-weight:700; color:#09090b; margin:0 0 4px 0; }
+        .footer-tagline { font-size:12.5px; color:#71717a; margin:0 0 16px 0; }
+        .footer-copy { font-size:12px; color:#71717a; margin:0; line-height:1.5; }
+
+        @media only screen and (max-width: 600px) {
+            .email-outer { padding:16px 8px; }
+            .email-body { padding:28px 20px 24px; }
+            .otp-code { font-size:32px; letter-spacing:8px; margin-left:8px; }
+            .security-card { display:block; padding:18px 20px; }
+            .sec-icon-td, .sec-content-td { display:block; width:100%; padding:0; text-align:center; }
+            .sec-icon-circle { margin:0 auto 12px auto; }
+        }
+    </style>
+</head>
+<body>
+<div class="email-outer" role="article" aria-roledescription="email" th:attr="aria-label=${applicationName}">
+    <table role="presentation" class="email-card">
+        <!-- Header with Open Book Logo -->
+        <tr>
+            <td class="email-header">
+                <table role="presentation" style="margin:0 auto;">
+                    <tr>
+                        <td style="vertical-align:middle; padding-right:12px;">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#09090b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            </svg>
+                        </td>
+                        <td style="vertical-align:middle; text-align:left;">
+                            <div class="brand-title" th:text="${applicationName} ?: 'LIBRARY'">LIBRARY</div>
+                            <div class="brand-subtitle">MANAGEMENT SYSTEM</div>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+        <!-- Email Body Content -->
+        <tr>
+            <td class="email-body" th:replace="${bodyNode}">
+                <!-- Fallback content if bodyNode is not injected -->
+            </td>
+        </tr>
+
+        <!-- Email Footer -->
+        <tr>
+            <td class="email-footer">
+                <div class="footer-divider"></div>
+                <div class="footer-brand" th:text="${applicationName} ?: 'Library Management System'">Library Management System</div>
+                <div class="footer-tagline">Empowering Libraries Digitally</div>
+                <p class="footer-copy">
+                    © <span th:text="${currentYear} ?: '2026'">2026</span> <span th:text="${applicationName} ?: 'Library Management System'">Library Management System</span>.<br>All rights reserved.
+                </p>
+            </td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>

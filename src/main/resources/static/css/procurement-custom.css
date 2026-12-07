@@ -1,0 +1,4801 @@
+/* Custom styles for Procurement Manager Portal */
+
+body[data-procurement-manager] {
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  margin: 0;
+}
+
+body[data-procurement-manager] [data-proc-hidden="true"] {
+  display: none !important;
+}
+
+body[data-procurement-manager] [data-section]:not([data-proc-hidden="false"]) {
+  display: none !important;
+}
+
+/* Shell Layout */
+body[data-procurement-manager] .ea-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+@media (min-width: 901px) {
+  body[data-procurement-manager] .ea-shell {
+    display: block;
+    width: 100%;
+    max-width: 100vw;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body[data-procurement-manager] .ea-sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 288px !important;
+    height: 100vh !important;
+    box-sizing: border-box;
+    overflow-y: auto;
+    transform: none !important;
+  }
+
+  body[data-procurement-manager] .ea-main {
+    margin-left: 288px;
+    width: calc(100% - 288px);
+    max-width: calc(100vw - 288px);
+    min-width: 0;
+    overflow-x: hidden;
+  }
+}
+
+/* Sidebar */
+body[data-procurement-manager] .ea-sidebar {
+  width: 260px;
+  background-color: #0b0f19;
+  color: #94a3b8;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  flex-shrink: 0;
+  border-right: 1px solid #1e293b;
+  justify-content: space-between;
+}
+
+body[data-procurement-manager] .ea-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  text-decoration: none;
+  margin-bottom: 32px;
+  padding: 0 8px;
+}
+
+body[data-procurement-manager] .ea-brand svg {
+  width: 32px;
+  height: 32px;
+  fill: #3b82f6;
+}
+
+body[data-procurement-manager] .ea-brand strong {
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: block;
+}
+
+body[data-procurement-manager] .ea-brand small {
+  font-size: 0.75rem;
+  color: #64748b;
+  display: block;
+  font-weight: 500;
+}
+
+body[data-procurement-manager] .ea-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-grow: 1;
+}
+
+body[data-procurement-manager] .ea-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+body[data-procurement-manager] .ea-nav-item svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  transition: all 0.2s ease;
+}
+
+body[data-procurement-manager] .ea-nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+body[data-procurement-manager] .ea-nav-item.active {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+body[data-procurement-manager] .ea-nav-item.active svg {
+  stroke: #ffffff;
+}
+
+body[data-procurement-manager] .ea-sidebar-card {
+  background-color: #111827;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: auto;
+}
+
+body[data-procurement-manager] .ea-sidebar-card strong {
+  color: #ffffff;
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+body[data-procurement-manager] .ea-sidebar-card span {
+  color: #64748b;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  display: block;
+}
+
+body[data-procurement-manager] .ea-sidebar-footer {
+  padding-top: 16px;
+  margin-top: 18px;
+  border-top: 1px solid #1e293b;
+}
+
+body[data-procurement-manager] .ea-sidebar-logout {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid #263244;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.7);
+  color: #cbd5e1;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+body[data-procurement-manager] .ea-sidebar-logout svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+body[data-procurement-manager] .ea-sidebar-logout strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+body[data-procurement-manager] .ea-sidebar-logout:hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
+
+/* Main Panel */
+body[data-procurement-manager] .ea-main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Header */
+body[data-procurement-manager] .ea-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  gap: 22px;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+body[data-procurement-manager] .ea-header-left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 44px;
+  min-width: 0;
+}
+
+body[data-procurement-manager] .ea-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  height: 34px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #2563eb;
+  background-color: #eff6ff;
+  padding: 0 14px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] .ea-pill .ea-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #3b82f6;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+body[data-procurement-manager] .ea-breadcrumb {
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 500;
+  min-width: 0;
+  max-width: 360px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-procurement-manager] .ea-breadcrumb span {
+  display: inline;
+  color: #0f172a;
+  font-weight: 800;
+}
+
+body[data-procurement-manager] .ea-header-center {
+  flex: 1 1 560px;
+  min-width: 0;
+  max-width: 600px;
+}
+
+body[data-procurement-manager] .ea-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+body[data-procurement-manager] .ea-search svg {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: #94a3b8;
+}
+
+body[data-procurement-manager] .ea-search input {
+  width: 100%;
+  height: 44px;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 0 84px 0 38px;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  color: #0f172a;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+body[data-procurement-manager] .ea-search input:focus {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+body[data-procurement-manager] .ea-search kbd {
+  position: absolute;
+  right: 12px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #64748b;
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+body[data-procurement-manager] .ea-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex: 0 0 auto;
+  min-width: 0;
+  margin-left: auto;
+}
+
+body[data-procurement-manager] .ea-btn {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: 1px solid transparent;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+body[data-procurement-manager] .ea-btn:hover {
+  background-color: #1d4ed8;
+}
+
+body[data-procurement-manager] .ea-btn.subtle {
+  background-color: #ffffff;
+  border-color: #e2e8f0;
+  color: #0f172a;
+}
+
+body[data-procurement-manager] .ea-btn.subtle:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+body[data-procurement-manager] .ea-btn.danger {
+  background-color: #ef4444;
+}
+
+body[data-procurement-manager] .ea-btn.danger:hover {
+  background-color: #dc2626;
+}
+
+body[data-procurement-manager] .ea-icon-btn {
+  background: #ffffff;
+  border: 1px solid transparent;
+  cursor: pointer;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: #64748b;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+body[data-procurement-manager] .ea-icon-btn:hover {
+  background-color: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #0f172a;
+}
+
+body[data-procurement-manager] .notification-bell {
+  position: relative;
+}
+
+body[data-procurement-manager] .notification-badge {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  background-color: #ef4444;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+}
+
+body[data-procurement-manager] .ea-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  min-width: 158px;
+  max-width: 178px;
+  padding-left: 14px;
+  border-left: 1px solid #e2e8f0;
+}
+
+body[data-procurement-manager] .ea-profile strong {
+  color: #0f172a;
+  font-weight: 900;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-procurement-manager] .ea-profile span {
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-procurement-manager] .user-avatar {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  background-color: #3b82f6;
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  margin-left: 0;
+}
+
+body[data-procurement-manager] .signout-btn {
+  color: #ef4444;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  min-height: 42px;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] .signout-btn:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+body[data-procurement-manager] .ea-modal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.42);
+  z-index: 1000;
+}
+
+body[data-procurement-manager] .ea-modal-card {
+  width: min(760px, calc(100vw - 48px));
+  max-height: calc(100vh - 64px);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #dbe4ef;
+  border-radius: 12px;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.24);
+}
+
+body[data-procurement-manager] .ea-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 20px;
+}
+
+body[data-procurement-manager] .ea-modal-head h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+body[data-procurement-manager] .ea-modal-head .ea-icon-btn {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border: 1px solid #dbe4ef;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 1.2rem;
+}
+
+body[data-procurement-manager] .ea-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+
+body[data-procurement-manager] .ea-form-grid label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  color: #1e293b;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+body[data-procurement-manager] .ea-form-grid label:has(input[type="checkbox"]) {
+  min-height: 44px;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  color: #334155;
+}
+
+body[data-procurement-manager] .ea-form-grid input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #2563eb;
+}
+
+body[data-procurement-manager] .ea-input {
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 13px;
+  border: 1px solid #d7dfec;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 650;
+  outline: none;
+}
+
+body[data-procurement-manager] textarea.ea-input {
+  height: auto;
+  min-height: 108px;
+  padding-top: 12px;
+  resize: vertical;
+}
+
+body[data-procurement-manager] .ea-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+body[data-procurement-manager] .inv-span-2 {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 720px) {
+  body[data-procurement-manager] .ea-modal {
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  body[data-procurement-manager] .ea-modal-card {
+    width: 100%;
+    max-height: calc(100vh - 32px);
+    padding: 18px;
+  }
+
+  body[data-procurement-manager] .ea-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Workspace Container */
+body[data-procurement-manager] .ea-workspace {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Hero Section */
+body[data-procurement-manager] .ea-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  background-color: transparent;
+  padding: 0;
+  border: none;
+}
+
+body[data-procurement-manager] .ea-hero > div:first-child {
+  max-width: 70%;
+}
+
+body[data-procurement-manager] .ea-hero h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 8px 0;
+  color: #0f172a;
+}
+
+body[data-procurement-manager] .ea-hero p {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+body[data-procurement-manager] .ea-hero-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* KPI Grid */
+body[data-procurement-manager] .ea-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body[data-procurement-manager] .ea-kpi {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+body[data-procurement-manager] .kpi-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body[data-procurement-manager] .kpi-icon-wrap svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+
+/* Colors for KPI Wrappers */
+body[data-procurement-manager] .kpi-blue { background-color: #eff6ff; color: #2563eb; }
+body[data-procurement-manager] .kpi-green { background-color: #f0fdf4; color: #16a34a; }
+body[data-procurement-manager] .kpi-purple { background-color: #faf5ff; color: #9333ea; }
+body[data-procurement-manager] .kpi-orange { background-color: #fff7ed; color: #ea580c; }
+body[data-procurement-manager] .kpi-blue-light { background-color: #f0fdfa; color: #0d9488; }
+body[data-procurement-manager] .kpi-spend { background-color: #f0fdf4; color: #16a34a; }
+
+body[data-procurement-manager] .kpi-text {
+  display: flex;
+  flex-direction: column;
+}
+
+body[data-procurement-manager] .kpi-text span {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+body[data-procurement-manager] .kpi-text strong {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Middle Layout - 3 Grid */
+body[data-procurement-manager] .ea-grid-3-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+body[data-procurement-manager] .ea-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+body[data-procurement-manager] .card-header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+body[data-procurement-manager] .card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+body[data-procurement-manager] .card-title-wrap .card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563eb;
+}
+
+body[data-procurement-manager] .card-title-wrap .card-icon.blue { background-color: #eff6ff; color: #2563eb; }
+body[data-procurement-manager] .card-title-wrap .card-icon.green { background-color: #f0fdf4; color: #16a34a; }
+body[data-procurement-manager] .card-title-wrap .card-icon.purple { background-color: #faf5ff; color: #9333ea; }
+body[data-procurement-manager] .card-title-wrap .card-icon.orange { background-color: #fff7ed; color: #ea580c; }
+body[data-procurement-manager] .card-title-wrap .card-icon.cyan { background-color: #ecfeff; color: #0891b2; }
+
+body[data-procurement-manager] .card-title-wrap svg {
+  width: 20px;
+  height: 20px;
+}
+
+body[data-procurement-manager] .card-title-wrap h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+body[data-procurement-manager] .status-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 9999px;
+}
+
+body[data-procurement-manager] .status-badge.operational {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+body[data-procurement-manager] .ea-card p {
+  color: #64748b;
+  font-size: 0.85rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Grids and Main Content Cards */
+body[data-procurement-manager] .ea-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+body[data-procurement-manager] .ea-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+body[data-procurement-manager] .ea-section-head h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+}
+
+body[data-procurement-manager] .ea-section-head p {
+  color: #64748b;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* Toolbars & Filters */
+body[data-procurement-manager] .ea-toolbar {
+  display: flex;
+  gap: 12px;
+}
+
+body[data-procurement-manager] .ea-toolbar input,
+body[data-procurement-manager] .ea-toolbar select {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  outline: none;
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+body[data-procurement-manager] .ea-toolbar input {
+  flex-grow: 1;
+}
+
+body[data-procurement-manager] .ea-toolbar input:focus,
+body[data-procurement-manager] .ea-toolbar select:focus {
+  border-color: #2563eb;
+}
+
+/* Tables styling */
+body[data-procurement-manager] .ea-table-wrap {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+body[data-procurement-manager] .ea-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+body[data-procurement-manager] .ea-table th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+body[data-procurement-manager] .ea-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.85rem;
+}
+
+/* Access Denied Center View */
+body[data-procurement-manager] .access-denied-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  color: #64748b;
+  gap: 12px;
+  text-align: center;
+}
+
+body[data-procurement-manager] .access-denied-container svg {
+  width: 40px;
+  height: 40px;
+  stroke: #94a3b8;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+body[data-procurement-manager] .access-denied-container span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* Bottom Grid of Modular Cards (3 columns) */
+body[data-procurement-manager] .ea-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Alert Banner for Goods Receiving */
+body[data-procurement-manager] .receiving-alert {
+  background-color: #fffbeb;
+  border: 1px solid #fef3c7;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 8px;
+}
+
+body[data-procurement-manager] .receiving-alert svg {
+  width: 20px;
+  height: 20px;
+  color: #d97706;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+body[data-procurement-manager] .receiving-alert div {
+  font-size: 0.85rem;
+  color: #b45309;
+  line-height: 1.4;
+}
+
+/* Centered content block styles */
+body[data-procurement-manager] .card-btn-center {
+  margin-top: auto;
+  align-self: center;
+}
+
+/* Footer styling */
+body[data-procurement-manager] .ea-footer {
+  text-align: center;
+  padding: 24px;
+  color: #64748b;
+  font-size: 0.8rem;
+  border-top: 1px solid #e2e8f0;
+  margin-top: auto;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   VENDORS SECTION - Premium Redesign
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Vendor Section Container */
+body[data-procurement-manager] .vendor-section {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  gap: 24px;
+}
+
+body[data-procurement-manager] .vendor-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+body[data-procurement-manager] .vendor-section-header h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0;
+  color: #0f172a;
+}
+
+body[data-procurement-manager] .vendor-section-header p {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Vendor Stats Grid */
+body[data-procurement-manager] .vendor-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+
+body[data-procurement-manager] .vendor-stat-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  min-width: 0;
+}
+
+body[data-procurement-manager] .vendor-stat-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transform: translateY(-1px);
+}
+
+body[data-procurement-manager] .vendor-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body[data-procurement-manager] .vendor-stat-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+
+body[data-procurement-manager] .vendor-stat-icon.blue {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+body[data-procurement-manager] .vendor-stat-icon.green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+body[data-procurement-manager] .vendor-stat-icon.red {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+body[data-procurement-manager] .vendor-stat-icon.orange {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+body[data-procurement-manager] .vendor-stat-icon.gold {
+  background: #fef9c3;
+  color: #ca8a04;
+}
+
+body[data-procurement-manager] .vendor-stat-icon.blue-light {
+  background: #ccfbf1;
+  color: #0d9488;
+}
+
+body[data-procurement-manager] .vendor-stat-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+body[data-procurement-manager] .vendor-stat-text .stat-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-procurement-manager] .vendor-stat-text .stat-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body[data-procurement-manager] .vendor-stat-text .stat-sub {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* Vendor Filter Bar */
+body[data-procurement-manager] .vendor-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+body[data-procurement-manager] .vendor-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 250px;
+}
+
+body[data-procurement-manager] .vendor-search-wrap svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+body[data-procurement-manager] .vendor-search-wrap input {
+  width: 100%;
+  padding: 9px 14px 9px 36px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #0f172a;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+body[data-procurement-manager] .vendor-search-wrap input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+body[data-procurement-manager] .vendor-filter-select {
+  padding: 9px 32px 9px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #0f172a;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 10px center;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+  min-width: 130px;
+}
+
+body[data-procurement-manager] .vendor-filter-select:focus {
+  border-color: #2563eb;
+}
+
+body[data-procurement-manager] .vendor-filter-actions {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+body[data-procurement-manager] .vendor-btn-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f172a;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+body[data-procurement-manager] .vendor-btn-export:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+body[data-procurement-manager] .vendor-btn-export svg {
+  width: 16px;
+  height: 16px;
+}
+
+body[data-procurement-manager] .vendor-btn-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+body[data-procurement-manager] .vendor-btn-new:hover {
+  background: #1d4ed8;
+}
+
+body[data-procurement-manager] .vendor-btn-new svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Vendor Table Card */
+body[data-procurement-manager] .vendor-table-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+body[data-procurement-manager] .vendor-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+body[data-procurement-manager] .vendor-table thead th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] .vendor-table tbody tr {
+  transition: background 0.15s;
+}
+
+body[data-procurement-manager] .vendor-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+body[data-procurement-manager] .vendor-table tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.85rem;
+  color: #334155;
+  vertical-align: middle;
+}
+
+body[data-procurement-manager] .vendor-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Vendor Cell — Avatar + Name + GSTIN */
+body[data-procurement-manager] .vendor-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+body[data-procurement-manager] .vendor-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+body[data-procurement-manager] .vendor-avatar.av-blue { background: #3b82f6; }
+body[data-procurement-manager] .vendor-avatar.av-green { background: #16a34a; }
+body[data-procurement-manager] .vendor-avatar.av-purple { background: #9333ea; }
+body[data-procurement-manager] .vendor-avatar.av-orange { background: #ea580c; }
+body[data-procurement-manager] .vendor-avatar.av-teal { background: #0d9488; }
+body[data-procurement-manager] .vendor-avatar.av-pink { background: #db2777; }
+body[data-procurement-manager] .vendor-avatar.av-indigo { background: #4f46e5; }
+body[data-procurement-manager] .vendor-avatar.av-rose { background: #e11d48; }
+
+body[data-procurement-manager] .vendor-name-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+body[data-procurement-manager] .vendor-name-group .v-name {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 0.88rem;
+}
+
+body[data-procurement-manager] .vendor-name-group .v-gstin {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* Vendor Code */
+body[data-procurement-manager] .vendor-code {
+  font-weight: 600;
+  color: #475569;
+  font-size: 0.82rem;
+}
+
+/* Vendor Type */
+body[data-procurement-manager] .vendor-type {
+  color: #475569;
+  font-size: 0.84rem;
+}
+
+/* Vendor Category */
+body[data-procurement-manager] .vendor-category {
+  color: #475569;
+  font-size: 0.84rem;
+}
+
+/* Vendor Contact */
+body[data-procurement-manager] .vendor-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+body[data-procurement-manager] .vendor-contact .vc-name {
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 0.84rem;
+}
+
+body[data-procurement-manager] .vendor-contact .vc-phone {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+/* Vendor Email */
+body[data-procurement-manager] .vendor-email {
+  color: #2563eb;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+body[data-procurement-manager] .vendor-email:hover {
+  text-decoration: underline;
+}
+
+/* Vendor Status Badges */
+body[data-procurement-manager] .v-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] .v-status.active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+body[data-procurement-manager] .v-status.pending {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+body[data-procurement-manager] .v-status.inactive {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+body[data-procurement-manager] .v-status.blacklisted {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+body[data-procurement-manager] .v-status.suspended {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+/* Vendor Rating Stars */
+body[data-procurement-manager] .vendor-rating {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+}
+
+body[data-procurement-manager] .vendor-rating .vr-score {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+body[data-procurement-manager] .vendor-rating .vr-score svg {
+  width: 14px;
+  height: 14px;
+  fill: #f59e0b;
+  stroke: none;
+}
+
+body[data-procurement-manager] .vendor-rating .vr-stars {
+  display: flex;
+  gap: 2px;
+}
+
+body[data-procurement-manager] .vendor-rating .vr-stars svg {
+  width: 14px;
+  height: 14px;
+}
+
+body[data-procurement-manager] .vendor-rating .vr-stars svg.star-filled {
+  fill: #f59e0b;
+  stroke: #f59e0b;
+}
+
+body[data-procurement-manager] .vendor-rating .vr-stars svg.star-half {
+  fill: url(#halfGrad);
+  stroke: #f59e0b;
+}
+
+body[data-procurement-manager] .vendor-rating .vr-stars svg.star-empty {
+  fill: #e2e8f0;
+  stroke: #e2e8f0;
+}
+
+body[data-procurement-manager] .vendor-rating .vr-unrated {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* Vendor Action Buttons */
+body[data-procurement-manager] .vendor-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+body[data-procurement-manager] .vendor-action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  transition: all 0.15s;
+}
+
+body[data-procurement-manager] .vendor-action-btn:hover {
+  background: #f1f5f9;
+  color: #2563eb;
+}
+
+body[data-procurement-manager] .vendor-action-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Vendor Pagination */
+body[data-procurement-manager] .vendor-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+body[data-procurement-manager] .vendor-pagination .vp-info {
+  font-weight: 500;
+}
+
+body[data-procurement-manager] .vendor-pagination .vp-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body[data-procurement-manager] .vendor-pagination .vp-size-select {
+  padding: 5px 28px 5px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  color: #475569;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 8px center;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  cursor: pointer;
+}
+
+body[data-procurement-manager] .vendor-pagination .vp-pages {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+body[data-procurement-manager] .vendor-pagination .vp-page-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #475569;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+body[data-procurement-manager] .vendor-pagination .vp-page-btn:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+body[data-procurement-manager] .vendor-pagination .vp-page-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+body[data-procurement-manager] .vendor-pagination .vp-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+body[data-procurement-manager] .vendor-pagination .vp-page-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Vendor Table Empty / Loading State */
+body[data-procurement-manager] .vendor-table-empty {
+  text-align: center;
+  padding: 48px 16px;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+body[data-procurement-manager] .invoice-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+body[data-procurement-manager] .invoice-section-header > div:first-child {
+  min-width: 0;
+}
+
+body[data-procurement-manager] #invoiceStatsGrid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-bottom: 24px;
+}
+
+body[data-procurement-manager] #invoiceStatsGrid .vendor-stat-card {
+  min-width: 0;
+}
+
+body[data-procurement-manager] #invoiceStatsGrid .stat-value {
+  font-size: 1rem;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] #invoiceStatsGrid .vendor-stat-icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+}
+
+body[data-procurement-manager] .invoice-filter-bar {
+  margin-top: 20px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: minmax(260px, 2fr) minmax(140px, 0.8fr) minmax(180px, 1.2fr) minmax(170px, 1fr) minmax(160px, 1fr) auto;
+  align-items: center;
+  flex-wrap: initial;
+}
+
+body[data-procurement-manager] .invoice-filter-bar .vendor-search-wrap {
+  flex: initial;
+  min-width: 0;
+}
+
+body[data-procurement-manager] .invoice-filter-bar .vendor-filter-select {
+  min-width: 0;
+  width: 100%;
+}
+
+body[data-procurement-manager] .invoice-clear-btn {
+  margin-left: 0;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] [data-section="invoices"] .vendor-table-card {
+  overflow-x: auto;
+  margin-top: 24px;
+}
+
+body[data-procurement-manager] .invoice-table th,
+body[data-procurement-manager] .invoice-table td {
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] .invoice-table {
+  min-width: 1260px;
+}
+
+body[data-procurement-manager] .invoice-table th:last-child,
+body[data-procurement-manager] .invoice-table td:last-child {
+  min-width: 128px;
+}
+
+body[data-procurement-manager] .invoice-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 28px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+body[data-procurement-manager] .invoice-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-right: 1px solid #e2e8f0;
+}
+
+body[data-procurement-manager] .invoice-summary-item:last-child {
+  border-right: 0;
+}
+
+body[data-procurement-manager] .invoice-summary-item strong {
+  display: block;
+  color: #0f172a;
+  font-size: 1.1rem;
+}
+
+body[data-procurement-manager] .invoice-action-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  cursor: pointer;
+}
+
+body[data-procurement-manager] .invoice-action-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+body[data-procurement-manager] .invoice-action-btn:hover {
+  color: #2563eb;
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+
+body[data-procurement-manager] .contract-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+body[data-procurement-manager] .contract-section-header > div:first-child {
+  min-width: 0;
+}
+
+body[data-procurement-manager] #contractStatsGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 24px;
+}
+
+body[data-procurement-manager] #contractStatsGrid .vendor-stat-card {
+  min-width: 0;
+}
+
+body[data-procurement-manager] #contractStatsGrid .stat-value {
+  font-size: 1rem;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] #contractStatsGrid .vendor-stat-icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+}
+
+body[data-procurement-manager] .contract-filter-bar {
+  margin-top: 20px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: minmax(260px, 2fr) minmax(140px, 0.8fr) minmax(180px, 1.2fr) minmax(170px, 1fr) minmax(170px, 1fr) auto;
+  align-items: center;
+  flex-wrap: initial;
+}
+
+body[data-procurement-manager] .contract-filter-bar .vendor-search-wrap {
+  flex: initial;
+  min-width: 0;
+}
+
+body[data-procurement-manager] .contract-filter-bar .vendor-filter-select {
+  min-width: 0;
+  width: 100%;
+}
+
+body[data-procurement-manager] .contract-clear-btn {
+  margin-left: 0;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] [data-section="contracts"] .vendor-table-card {
+  overflow-x: auto;
+  margin-top: 24px;
+}
+
+body[data-procurement-manager] .contract-table th,
+body[data-procurement-manager] .contract-table td {
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] .contract-table {
+  min-width: 1320px;
+}
+
+body[data-procurement-manager] .contract-table th:last-child,
+body[data-procurement-manager] .contract-table td:last-child {
+  min-width: 128px;
+}
+
+body[data-procurement-manager] .contract-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 28px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+body[data-procurement-manager] .contract-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-right: 1px solid #e2e8f0;
+}
+
+body[data-procurement-manager] .contract-summary-item:last-child {
+  border-right: 0;
+}
+
+body[data-procurement-manager] .contract-summary-item strong {
+  display: block;
+  color: #0f172a;
+  font-size: 1.1rem;
+}
+
+body[data-procurement-manager] .contract-action-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  cursor: pointer;
+}
+
+body[data-procurement-manager] .contract-action-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+body[data-procurement-manager] .contract-action-btn:hover {
+  color: #2563eb;
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+
+body[data-procurement-manager] .budget-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+body[data-procurement-manager] .budget-section-header > div:first-child {
+  min-width: 0;
+}
+
+body[data-procurement-manager] #budgetStatsGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 24px;
+}
+
+body[data-procurement-manager] #budgetStatsGrid .vendor-stat-card {
+  min-width: 0;
+}
+
+body[data-procurement-manager] #budgetStatsGrid .stat-value {
+  font-size: 1rem;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] #budgetStatsGrid .vendor-stat-icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+}
+
+body[data-procurement-manager] .budget-analytics-grid {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.9fr) minmax(520px, 1.55fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+body[data-procurement-manager] .budget-chart-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  min-width: 0;
+}
+
+body[data-procurement-manager] .budget-chart-card h3,
+body[data-procurement-manager] .budget-chart-head h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+body[data-procurement-manager] .budget-donut-layout {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  min-height: 210px;
+  padding-top: 18px;
+}
+
+body[data-procurement-manager] .budget-donut {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: conic-gradient(#22c55e 0 53.1%, #2563eb 53.1% 63.44%, #f6c026 63.44% 100%);
+  display: grid;
+  place-items: center;
+}
+
+body[data-procurement-manager] .budget-donut::before {
+  content: "";
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #ffffff;
+  position: absolute;
+}
+
+body[data-procurement-manager] .budget-donut {
+  position: relative;
+}
+
+body[data-procurement-manager] .budget-donut-center {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+body[data-procurement-manager] .budget-donut-center strong {
+  display: block;
+  color: #0f172a;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+body[data-procurement-manager] .budget-donut-center span {
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+body[data-procurement-manager] .budget-util-list {
+  display: grid;
+  gap: 16px;
+}
+
+body[data-procurement-manager] .budget-util-row {
+  display: grid;
+  grid-template-columns: 10px minmax(90px, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  color: #334155;
+  font-size: 0.82rem;
+}
+
+body[data-procurement-manager] .budget-util-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+}
+
+body[data-procurement-manager] .budget-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+body[data-procurement-manager] .budget-chart-legend {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  color: #334155;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] .legend-dot {
+  display: inline-block;
+  width: 18px;
+  height: 6px;
+  border-radius: 999px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+body[data-procurement-manager] .legend-dot.allocated { background: #22c55e; }
+body[data-procurement-manager] .legend-dot.spent { background: #2563eb; }
+body[data-procurement-manager] .legend-dot.committed { background: #f97316; height: 2px; }
+
+body[data-procurement-manager] .budget-monthly-chart {
+  height: 214px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  padding: 8px 4px 0;
+  border-bottom: 1px solid #cbd5e1;
+  background: repeating-linear-gradient(to top, transparent 0, transparent 41px, #e2e8f0 42px);
+}
+
+body[data-procurement-manager] .budget-month {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100%;
+  align-items: end;
+  justify-items: center;
+  gap: 8px;
+}
+
+body[data-procurement-manager] .budget-bars {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 168px;
+}
+
+body[data-procurement-manager] .budget-bar {
+  width: 9px;
+  border-radius: 3px 3px 0 0;
+}
+
+body[data-procurement-manager] .budget-bar.allocated { background: #22c55e; }
+body[data-procurement-manager] .budget-bar.spent { background: #2563eb; }
+
+body[data-procurement-manager] .budget-committed {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 2px solid #f97316;
+  background: #ffffff;
+  margin-bottom: var(--commit-offset, 0);
+}
+
+body[data-procurement-manager] .budget-month-label {
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+body[data-procurement-manager] .budget-filter-bar {
+  margin-top: 20px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: minmax(260px, 2fr) minmax(170px, 1fr) minmax(170px, 1fr) minmax(140px, 0.85fr) minmax(110px, 0.6fr) auto;
+  align-items: center;
+  flex-wrap: initial;
+}
+
+body[data-procurement-manager] .budget-filter-bar .vendor-search-wrap {
+  flex: initial;
+  min-width: 0;
+}
+
+body[data-procurement-manager] .budget-filter-bar .vendor-filter-select {
+  min-width: 0;
+  width: 100%;
+}
+
+body[data-procurement-manager] .budget-clear-btn {
+  margin-left: 0;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] [data-section="budget"] .vendor-table-card {
+  overflow-x: auto;
+  margin-top: 0;
+}
+
+body[data-procurement-manager] .budget-table th,
+body[data-procurement-manager] .budget-table td {
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] .budget-table {
+  min-width: 1360px;
+}
+
+body[data-procurement-manager] .budget-utilization-cell {
+  display: grid;
+  gap: 5px;
+  min-width: 92px;
+}
+
+body[data-procurement-manager] .budget-util-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+body[data-procurement-manager] .budget-util-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #22c55e;
+}
+
+body[data-procurement-manager] .budget-action-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  cursor: pointer;
+}
+
+body[data-procurement-manager] .budget-action-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+body[data-procurement-manager] .budget-action-btn:hover {
+  color: #2563eb;
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+
+body[data-procurement-manager] .report-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+body[data-procurement-manager] .report-section-header > div:first-child {
+  min-width: 0;
+}
+
+body[data-procurement-manager] #reportStatsGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 24px;
+}
+
+body[data-procurement-manager] #reportStatsGrid .vendor-stat-card {
+  min-width: 0;
+}
+
+body[data-procurement-manager] #reportStatsGrid .stat-value {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+body[data-procurement-manager] #reportStatsGrid .vendor-stat-icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+}
+
+body[data-procurement-manager] .report-analytics-grid {
+  display: grid;
+  grid-template-columns: minmax(420px, 1.35fr) minmax(320px, 1fr) minmax(300px, 0.9fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+body[data-procurement-manager] .report-chart-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  min-width: 0;
+}
+
+body[data-procurement-manager] .report-chart-card h3,
+body[data-procurement-manager] .report-download-head h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+body[data-procurement-manager] .report-line-chart {
+  height: 238px;
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  gap: 14px;
+  padding: 0 12px 0;
+  border-bottom: 1px solid #cbd5e1;
+  background: linear-gradient(to top, rgba(37,99,235,0.12), rgba(37,99,235,0.02)), repeating-linear-gradient(to top, transparent 0, transparent 45px, #e2e8f0 46px);
+}
+
+body[data-procurement-manager] .report-line-point {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  align-items: end;
+  height: 100%;
+  position: relative;
+}
+
+body[data-procurement-manager] .report-line-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #2563eb;
+  box-shadow: 0 0 0 4px #dbeafe;
+  margin-bottom: var(--line-offset, 0);
+  position: relative;
+}
+
+body[data-procurement-manager] .report-line-dot::before {
+  content: attr(data-value);
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #0f172a;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+body[data-procurement-manager] .report-line-label {
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+body[data-procurement-manager] .report-category-layout {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  min-height: 238px;
+  padding-top: 18px;
+}
+
+body[data-procurement-manager] .report-category-donut {
+  width: 158px;
+  height: 158px;
+  border-radius: 50%;
+  background: conic-gradient(#2563eb 0 33.3%, #7c3aed 33.3% 58.3%, #22c55e 58.3% 77.1%, #f6c026 77.1% 89.6%, #ec4899 89.6% 100%);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+body[data-procurement-manager] .report-category-donut::before {
+  content: "";
+  width: 92px;
+  height: 92px;
+  background: #ffffff;
+  border-radius: 50%;
+  position: absolute;
+}
+
+body[data-procurement-manager] .report-category-center {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+body[data-procurement-manager] .report-category-center strong {
+  display: block;
+  color: #0f172a;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+body[data-procurement-manager] .report-category-center span {
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+body[data-procurement-manager] .report-category-list,
+body[data-procurement-manager] .report-download-list {
+  display: grid;
+  gap: 13px;
+}
+
+body[data-procurement-manager] .report-category-row {
+  display: grid;
+  grid-template-columns: 10px minmax(120px, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  color: #334155;
+  font-size: 0.78rem;
+}
+
+body[data-procurement-manager] .report-category-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+}
+
+body[data-procurement-manager] .report-download-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+body[data-procurement-manager] .report-link-btn {
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  font-weight: 800;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+body[data-procurement-manager] .report-download-row {
+  display: grid;
+  grid-template-columns: 18px 34px minmax(0, 1fr) 32px;
+  gap: 10px;
+  align-items: center;
+  color: #334155;
+  font-size: 0.8rem;
+}
+
+body[data-procurement-manager] .report-download-row strong {
+  display: block;
+  color: #0f172a;
+  font-size: 0.8rem;
+}
+
+body[data-procurement-manager] .report-download-row span {
+  color: #64748b;
+  font-size: 0.74rem;
+}
+
+body[data-procurement-manager] .report-filter-bar {
+  margin-top: 12px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px 12px 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px 170px 170px 130px;
+  align-items: end;
+  gap: 12px 14px;
+  overflow: visible;
+}
+
+body[data-procurement-manager] .report-tabs {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 8px;
+  min-width: 0;
+  overflow: visible;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+body[data-procurement-manager] .report-tabs button {
+  min-height: 34px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #334155;
+  cursor: pointer;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-weight: 800;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] .report-tabs button.active {
+  color: #2563eb;
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+body[data-procurement-manager] .report-filter-bar .vendor-filter-select {
+  min-width: 0;
+  width: 100%;
+  height: 40px;
+}
+
+body[data-procurement-manager] .report-clear-btn {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  margin-left: 0;
+  justify-content: center;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] [data-section="reports"] .vendor-table-card {
+  overflow: hidden;
+  margin-top: 0;
+  border-radius: 0 0 12px 12px;
+  border-top: 0;
+}
+
+body[data-procurement-manager] .report-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+body[data-procurement-manager] .report-table-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+body[data-procurement-manager] .report-table-scroll::-webkit-scrollbar-track {
+  background: #eef2f7;
+  border-radius: 999px;
+}
+
+body[data-procurement-manager] .report-table-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+body[data-procurement-manager] .report-table th,
+body[data-procurement-manager] .report-table td {
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] .report-table {
+  min-width: 1320px;
+}
+
+body[data-procurement-manager] .report-file-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body[data-procurement-manager] .report-file-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+body[data-procurement-manager] .report-file-icon.blue {
+  color: #2563eb;
+  background: #dbeafe;
+}
+
+body[data-procurement-manager] .report-file-icon.green {
+  color: #16a34a;
+  background: #dcfce7;
+}
+
+body[data-procurement-manager] .report-file-icon.purple {
+  color: #7c3aed;
+  background: #ede9fe;
+}
+
+body[data-procurement-manager] .report-file-icon.gold {
+  color: #ea580c;
+  background: #ffedd5;
+}
+
+body[data-procurement-manager] .report-file-icon.red {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+body[data-procurement-manager] .report-action-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  cursor: pointer;
+}
+
+body[data-procurement-manager] .report-action-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+body[data-procurement-manager] .report-action-btn:hover {
+  color: #2563eb;
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+
+body[data-procurement-manager] .notification-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+body[data-procurement-manager] .notification-section-header > div:first-child {
+  min-width: 0;
+}
+
+body[data-procurement-manager] .notification-filter-select {
+  min-width: 180px;
+  height: 40px;
+}
+
+body[data-procurement-manager] #notificationStatsGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 24px;
+}
+
+body[data-procurement-manager] #notificationStatsGrid .vendor-stat-card {
+  min-width: 0;
+}
+
+body[data-procurement-manager] #notificationStatsGrid .stat-value {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+body[data-procurement-manager] #notificationStatsGrid .vendor-stat-icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+}
+
+body[data-procurement-manager] .notification-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(560px, 1.85fr) minmax(320px, 0.85fr);
+  gap: 18px;
+}
+
+body[data-procurement-manager] .notification-list-card,
+body[data-procurement-manager] .notification-side-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+body[data-procurement-manager] .notification-list-card {
+  padding-top: 18px;
+}
+
+body[data-procurement-manager] .notification-list-card h3,
+body[data-procurement-manager] .notification-side-card h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+body[data-procurement-manager] .notification-list-card > h3 {
+  padding: 0 20px 14px;
+}
+
+body[data-procurement-manager] .notification-list {
+  display: grid;
+}
+
+body[data-procurement-manager] .notification-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) minmax(120px, auto) 10px 96px;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+body[data-procurement-manager] .notification-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body[data-procurement-manager] .notification-icon svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+body[data-procurement-manager] .notification-main strong {
+  display: block;
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+body[data-procurement-manager] .notification-main p {
+  margin: 0 0 7px;
+  color: #334155;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+body[data-procurement-manager] .notification-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+body[data-procurement-manager] .notification-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #2563eb;
+}
+
+body[data-procurement-manager] .notification-dot.read {
+  background: #94a3b8;
+}
+
+body[data-procurement-manager] .notification-time {
+  color: #334155;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] .notification-view-btn {
+  height: 34px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #2563eb;
+  font-weight: 800;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+body[data-procurement-manager] .notification-view-btn:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+body[data-procurement-manager] .notification-view-all {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #2563eb;
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 18px;
+  cursor: pointer;
+  border-radius: 0 0 12px 12px;
+}
+
+body[data-procurement-manager] .notification-side-stack {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+body[data-procurement-manager] .notification-side-card {
+  padding: 18px;
+}
+
+body[data-procurement-manager] .notification-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+body[data-procurement-manager] .notification-side-head button {
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  font-weight: 800;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+body[data-procurement-manager] .notification-channel-list,
+body[data-procurement-manager] .notification-pref-list,
+body[data-procurement-manager] .notification-action-list {
+  display: grid;
+  gap: 15px;
+}
+
+body[data-procurement-manager] .notification-channel-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+body[data-procurement-manager] .notification-channel-row strong,
+body[data-procurement-manager] .notification-pref-row strong,
+body[data-procurement-manager] .notification-action-row strong {
+  display: block;
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+body[data-procurement-manager] .notification-channel-row span {
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+body[data-procurement-manager] .notification-pref-row,
+body[data-procurement-manager] .notification-action-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 12px;
+  color: #334155;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+body[data-procurement-manager] .notification-action-row {
+  grid-template-columns: 18px minmax(0, 1fr);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+}
+
+body[data-procurement-manager] .notification-pref-row svg,
+body[data-procurement-manager] .notification-action-row svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+body[data-procurement-manager] .profile-page-header {
+  margin-bottom: 22px;
+}
+
+body[data-procurement-manager] .profile-page-header h2 {
+  margin: 0 0 8px;
+  color: #0f172a;
+  font-size: 1.55rem;
+  font-weight: 900;
+}
+
+body[data-procurement-manager] .profile-page-header p {
+  margin: 0;
+  color: #334155;
+  font-size: 0.9rem;
+}
+
+body[data-procurement-manager] .profile-hero-card,
+body[data-procurement-manager] .profile-form-card,
+body[data-procurement-manager] .profile-side-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+body[data-procurement-manager] .profile-hero-card {
+  display: grid;
+  grid-template-columns: minmax(380px, 0.9fr) minmax(520px, 1.15fr);
+  gap: 28px;
+  padding: 26px;
+  margin-bottom: 22px;
+}
+
+body[data-procurement-manager] .profile-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+body[data-procurement-manager] .profile-avatar-large {
+  width: 104px;
+  height: 104px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4f46e5, #2563eb);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  font-weight: 800;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+body[data-procurement-manager] .profile-avatar-large span {
+  position: absolute;
+  right: 4px;
+  bottom: 12px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #22c55e;
+  border: 3px solid #ffffff;
+}
+
+body[data-procurement-manager] .profile-identity-main h3 {
+  margin: 8px 0 8px;
+  color: #0f172a;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+body[data-procurement-manager] .profile-role-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #dbeafe;
+  color: #2563eb;
+  font-size: 0.72rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+body[data-procurement-manager] .profile-contact-list {
+  display: grid;
+  gap: 11px;
+  margin-bottom: 28px;
+}
+
+body[data-procurement-manager] .profile-contact-list span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #334155;
+  font-size: 0.82rem;
+  font-style: normal;
+}
+
+body[data-procurement-manager] .profile-contact-list em {
+  font-style: normal;
+}
+
+body[data-procurement-manager] .profile-contact-list svg,
+body[data-procurement-manager] .profile-tabs svg,
+body[data-procurement-manager] .profile-edit-btn svg,
+body[data-procurement-manager] #saveProfileButton svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+body[data-procurement-manager] .profile-edit-btn {
+  width: fit-content;
+}
+
+body[data-procurement-manager] .profile-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 34px;
+}
+
+body[data-procurement-manager] .profile-meta-item {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+body[data-procurement-manager] .profile-meta-item strong {
+  display: block;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 900;
+  margin-bottom: 5px;
+}
+
+body[data-procurement-manager] .profile-meta-item span {
+  color: #334155;
+  font-size: 0.78rem;
+}
+
+body[data-procurement-manager] .profile-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 18px;
+  overflow-x: auto;
+}
+
+body[data-procurement-manager] .profile-tabs button {
+  border: 0;
+  background: transparent;
+  color: #334155;
+  cursor: pointer;
+  padding: 16px 22px 15px;
+  border-bottom: 3px solid transparent;
+  font-weight: 800;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+body[data-procurement-manager] .profile-tabs button.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+}
+
+body[data-procurement-manager] .profile-content-grid {
+  display: grid;
+  grid-template-columns: minmax(560px, 1.25fr) minmax(360px, 0.75fr);
+  gap: 18px;
+}
+
+body[data-procurement-manager] .profile-form-card,
+body[data-procurement-manager] .profile-side-card {
+  padding: 20px;
+}
+
+body[data-procurement-manager] .profile-form-card h3,
+body[data-procurement-manager] .profile-side-card h3 {
+  margin: 0 0 18px;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+body[data-procurement-manager] .profile-form-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+
+body[data-procurement-manager] .profile-form-grid label {
+  display: grid;
+  grid-column: span 3;
+  gap: 8px;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+body[data-procurement-manager] .profile-form-grid label.profile-third {
+  grid-column: span 2;
+}
+
+body[data-procurement-manager] .profile-form-grid .ea-input {
+  height: 40px;
+}
+
+body[data-procurement-manager] .profile-span-all {
+  grid-column: 1 / -1;
+}
+
+body[data-procurement-manager] #saveProfileButton {
+  width: fit-content;
+}
+
+body[data-procurement-manager] .profile-side-stack {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+body[data-procurement-manager] .profile-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+body[data-procurement-manager] .profile-card-head button {
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  font-weight: 800;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+body[data-procurement-manager] .profile-role-card {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+body[data-procurement-manager] .profile-role-card strong {
+  display: block;
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 900;
+  margin-bottom: 7px;
+}
+
+body[data-procurement-manager] .profile-role-card p {
+  margin: 0;
+  color: #334155;
+  font-size: 0.78rem;
+}
+
+body[data-procurement-manager] .profile-permission-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid #e2e8f0;
+}
+
+body[data-procurement-manager] .profile-permission-grid > div {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border-right: 1px solid #e2e8f0;
+}
+
+body[data-procurement-manager] .profile-permission-grid > div:last-child {
+  border-right: 0;
+}
+
+body[data-procurement-manager] .profile-permission-grid strong {
+  color: #0f172a;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+body[data-procurement-manager] .profile-permission-grid span {
+  grid-column: 2;
+  color: #334155;
+  font-size: 0.74rem;
+}
+
+body[data-procurement-manager] .profile-activity-list {
+  display: grid;
+  gap: 14px;
+}
+
+body[data-procurement-manager] .profile-activity-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+body[data-procurement-manager] .profile-activity-row strong {
+  display: block;
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+body[data-procurement-manager] .profile-activity-row span {
+  color: #334155;
+  font-size: 0.74rem;
+}
+
+body[data-procurement-manager] .profile-activity-row time {
+  color: #334155;
+  font-size: 0.74rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] .settings-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+body[data-procurement-manager] .settings-page-header h2 {
+  margin: 0 0 8px;
+  color: #0f172a;
+  font-size: 1.55rem;
+  font-weight: 900;
+}
+
+body[data-procurement-manager] .settings-page-header p {
+  margin: 0;
+  color: #334155;
+  font-size: 0.9rem;
+}
+
+body[data-procurement-manager] .settings-page-header svg,
+body[data-procurement-manager] .settings-main-head svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+body[data-procurement-manager] .settings-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.42fr) minmax(680px, 1.58fr);
+  gap: 18px;
+}
+
+body[data-procurement-manager] .settings-left-stack {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+body[data-procurement-manager] .settings-category-card,
+body[data-procurement-manager] .settings-help-card,
+body[data-procurement-manager] .settings-main-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+body[data-procurement-manager] .settings-category-card {
+  overflow: hidden;
+}
+
+body[data-procurement-manager] .settings-category-card h3 {
+  margin: 0;
+  padding: 18px 18px 14px;
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+body[data-procurement-manager] .settings-category-list {
+  display: grid;
+  gap: 0;
+  padding: 0 12px 12px;
+}
+
+body[data-procurement-manager] .settings-category-list button {
+  border: 0;
+  background: transparent;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  padding: 12px;
+  color: #334155;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+
+body[data-procurement-manager] .settings-category-list button.active {
+  background: #eff6ff;
+  border-left-color: #2563eb;
+}
+
+body[data-procurement-manager] .settings-category-list strong {
+  display: block;
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+body[data-procurement-manager] .settings-category-list button.active strong {
+  color: #2563eb;
+}
+
+body[data-procurement-manager] .settings-category-list em {
+  display: block;
+  color: #64748b;
+  font-style: normal;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  margin-top: 3px;
+}
+
+body[data-procurement-manager] .settings-help-card {
+  padding: 18px;
+}
+
+body[data-procurement-manager] .settings-help-card h3 {
+  margin: 0 0 12px;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+body[data-procurement-manager] .settings-help-card p {
+  margin: 0 0 14px;
+  color: #334155;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+body[data-procurement-manager] .settings-help-card .vendor-btn-export {
+  width: 100%;
+  justify-content: space-between;
+}
+
+body[data-procurement-manager] .settings-main-card {
+  overflow: hidden;
+}
+
+body[data-procurement-manager] .settings-main-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+body[data-procurement-manager] .settings-main-head h3 {
+  margin: 0 0 8px;
+  color: #0f172a;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+body[data-procurement-manager] .settings-main-head p {
+  margin: 0;
+  color: #334155;
+  font-size: 0.82rem;
+}
+
+body[data-procurement-manager] .settings-panel {
+  display: none;
+}
+
+body[data-procurement-manager] .settings-panel.active {
+  display: block;
+}
+
+body[data-procurement-manager] .settings-group {
+  padding: 20px 22px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+body[data-procurement-manager] .settings-group:last-child {
+  border-bottom: 0;
+}
+
+body[data-procurement-manager] .settings-group h4 {
+  margin: 0 0 16px;
+  color: #0f172a;
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+
+body[data-procurement-manager] .settings-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+body[data-procurement-manager] .settings-form-grid.settings-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+body[data-procurement-manager] .settings-form-grid label {
+  display: grid;
+  gap: 8px;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+body[data-procurement-manager] .settings-form-grid .ea-input {
+  height: 40px;
+}
+
+body[data-procurement-manager] .settings-toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+body[data-procurement-manager] .settings-toggle-grid label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+body[data-procurement-manager] .settings-toggle-grid strong {
+  display: block;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 900;
+  margin-bottom: 5px;
+}
+
+body[data-procurement-manager] .settings-toggle-grid em {
+  display: block;
+  color: #64748b;
+  font-style: normal;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+body[data-procurement-manager] .settings-toggle {
+  width: 32px;
+  height: 18px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+body[data-procurement-manager] .settings-toggle::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
+  transition: transform 0.15s ease;
+}
+
+body[data-procurement-manager] .settings-toggle.on {
+  background: #2563eb;
+}
+
+body[data-procurement-manager] .settings-toggle.on::before {
+  transform: translateX(14px);
+}
+
+body[data-procurement-manager] .settings-placeholder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body[data-procurement-manager] .settings-option-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+  background: #ffffff;
+  display: grid;
+  gap: 10px;
+}
+
+body[data-procurement-manager] .settings-option-card strong {
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+body[data-procurement-manager] .settings-option-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+body[data-procurement-manager] .vendor-stat-icon.slate,
+body[data-procurement-manager] .report-file-icon.slate {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+body[data-procurement-manager] .support-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+body[data-procurement-manager] .support-section-header h2 {
+  margin: 0 0 8px;
+  color: #0f172a;
+  font-size: 1.55rem;
+  font-weight: 900;
+}
+
+body[data-procurement-manager] .support-section-header p {
+  margin: 0;
+  color: #334155;
+  font-size: 0.9rem;
+}
+
+body[data-procurement-manager] .support-section-header svg,
+body[data-procurement-manager] .support-live-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+body[data-procurement-manager] .support-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(680px, 1.7fr) minmax(300px, 0.58fr);
+  gap: 18px;
+  align-items: start;
+}
+
+body[data-procurement-manager] .support-main-stack,
+body[data-procurement-manager] .support-side-stack,
+body[data-procurement-manager] .support-contact-list,
+body[data-procurement-manager] .support-link-list,
+body[data-procurement-manager] .support-faq-list {
+  display: grid;
+  gap: 18px;
+}
+
+body[data-procurement-manager] .support-card,
+body[data-procurement-manager] .support-side-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+body[data-procurement-manager] .support-card {
+  padding: 18px;
+}
+
+body[data-procurement-manager] .support-side-card {
+  padding: 18px;
+}
+
+body[data-procurement-manager] .support-card-head,
+body[data-procurement-manager] .support-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+body[data-procurement-manager] .support-card-head-compact {
+  justify-content: flex-start;
+}
+
+body[data-procurement-manager] .support-card h3,
+body[data-procurement-manager] .support-side-card h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+body[data-procurement-manager] .support-card-head p,
+body[data-procurement-manager] .support-side-card p {
+  margin: 6px 0 0;
+  color: #334155;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+body[data-procurement-manager] #supportStatsGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+body[data-procurement-manager] #supportStatsGrid .vendor-stat-card {
+  min-width: 0;
+}
+
+body[data-procurement-manager] #supportStatsGrid .stat-value {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+body[data-procurement-manager] .support-option-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body[data-procurement-manager] .support-option-card {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+body[data-procurement-manager] .support-option-card:hover {
+  border-color: #bfdbfe;
+  background: #f8fbff;
+}
+
+body[data-procurement-manager] .support-option-card strong {
+  display: block;
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+body[data-procurement-manager] .support-option-card em {
+  display: block;
+  color: #334155;
+  font-style: normal;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+
+body[data-procurement-manager] .support-option-card > svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  justify-self: end;
+}
+
+body[data-procurement-manager] .support-table-card {
+  margin-top: 0;
+  overflow-x: auto;
+}
+
+body[data-procurement-manager] .support-table-card .vendor-table td:nth-child(2) {
+  min-width: 260px;
+}
+
+body[data-procurement-manager] .support-table-card .vendor-table td strong {
+  display: block;
+  color: #0f172a;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+body[data-procurement-manager] .support-table-card .vendor-table td small {
+  display: block;
+  color: #334155;
+  max-width: 420px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-procurement-manager] .support-inline-link {
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  font-weight: 900;
+}
+
+body[data-procurement-manager] .support-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 22px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] .support-chip.blue { background: #dbeafe; color: #2563eb; }
+body[data-procurement-manager] .support-chip.green { background: #dcfce7; color: #15803d; }
+body[data-procurement-manager] .support-chip.purple { background: #ede9fe; color: #7c3aed; }
+body[data-procurement-manager] .support-chip.orange { background: #ffedd5; color: #ea580c; }
+body[data-procurement-manager] .support-chip.red { background: #fee2e2; color: #dc2626; }
+body[data-procurement-manager] .support-chip.slate { background: #e2e8f0; color: #475569; }
+
+body[data-procurement-manager] .support-contact-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+body[data-procurement-manager] .support-contact-row strong {
+  display: block;
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+body[data-procurement-manager] .support-contact-row em {
+  display: block;
+  color: #334155;
+  font-style: normal;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+body[data-procurement-manager] .support-live-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+body[data-procurement-manager] .support-link-list,
+body[data-procurement-manager] .support-faq-list {
+  gap: 0;
+  margin-top: 12px;
+}
+
+body[data-procurement-manager] .support-link-list button,
+body[data-procurement-manager] .support-faq-list button {
+  border: 0;
+  border-bottom: 1px solid #f1f5f9;
+  background: #ffffff;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+body[data-procurement-manager] .support-faq-list button {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0 12px;
+  margin-bottom: 10px;
+}
+
+body[data-procurement-manager] .support-link-list button svg,
+body[data-procurement-manager] .support-faq-list button svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+@media (max-width: 1320px) {
+  body[data-procurement-manager] .ea-header {
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  body[data-procurement-manager] .ea-header-center {
+    flex-basis: 420px;
+    max-width: 460px;
+  }
+
+  body[data-procurement-manager] .ea-header-actions {
+    gap: 8px;
+  }
+
+  body[data-procurement-manager] .ea-header-actions .ea-btn {
+    padding: 0 12px;
+  }
+
+  body[data-procurement-manager] .ea-profile {
+    max-width: 150px;
+    min-width: 136px;
+    padding-left: 10px;
+  }
+
+  body[data-procurement-manager] #invoiceStatsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body[data-procurement-manager] #contractStatsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body[data-procurement-manager] #budgetStatsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body[data-procurement-manager] #reportStatsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body[data-procurement-manager] #notificationStatsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body[data-procurement-manager] #supportStatsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body[data-procurement-manager] .support-option-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-procurement-manager] .invoice-filter-bar {
+    grid-template-columns: minmax(260px, 1fr) minmax(150px, 0.7fr) minmax(180px, 0.9fr);
+  }
+
+  body[data-procurement-manager] .contract-filter-bar {
+    grid-template-columns: minmax(260px, 1fr) minmax(150px, 0.7fr) minmax(180px, 0.9fr);
+  }
+
+  body[data-procurement-manager] .budget-filter-bar {
+    grid-template-columns: minmax(260px, 1fr) minmax(150px, 0.7fr) minmax(180px, 0.9fr);
+  }
+
+  body[data-procurement-manager] .budget-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-procurement-manager] .report-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-procurement-manager] .report-filter-bar {
+    grid-template-columns: 1fr minmax(150px, 0.45fr) minmax(140px, 0.4fr);
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  body[data-procurement-manager] .notification-layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-procurement-manager] .support-layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-procurement-manager] .profile-hero-card,
+  body[data-procurement-manager] .profile-content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-procurement-manager] .settings-layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-procurement-manager] .settings-form-grid,
+  body[data-procurement-manager] .settings-form-grid.settings-four,
+  body[data-procurement-manager] .settings-toggle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-procurement-manager] .invoice-clear-btn {
+    justify-content: center;
+  }
+
+  body[data-procurement-manager] .contract-clear-btn {
+    justify-content: center;
+  }
+
+  body[data-procurement-manager] .budget-clear-btn {
+    justify-content: center;
+  }
+
+  body[data-procurement-manager] .report-clear-btn {
+    justify-content: center;
+  }
+
+  body[data-procurement-manager] .invoice-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-procurement-manager] .contract-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  body[data-procurement-manager] .ea-header {
+    height: auto;
+    min-height: 70px;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 16px;
+    overflow: visible;
+  }
+
+  body[data-procurement-manager] .ea-header-left,
+  body[data-procurement-manager] .ea-header-actions {
+    justify-content: space-between;
+  }
+
+  body[data-procurement-manager] .ea-breadcrumb {
+    max-width: none;
+  }
+
+  body[data-procurement-manager] .ea-header-actions {
+    flex-wrap: wrap;
+  }
+
+  body[data-procurement-manager] .ea-profile {
+    align-items: flex-start;
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  body[data-procurement-manager] .invoice-section-header {
+    flex-direction: column;
+  }
+
+  body[data-procurement-manager] .contract-section-header {
+    flex-direction: column;
+  }
+
+  body[data-procurement-manager] .budget-section-header,
+  body[data-procurement-manager] .budget-chart-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  body[data-procurement-manager] .report-section-header,
+  body[data-procurement-manager] .report-download-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  body[data-procurement-manager] .notification-section-header {
+    flex-direction: column;
+  }
+
+  body[data-procurement-manager] .profile-meta-grid,
+  body[data-procurement-manager] .profile-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-procurement-manager] .profile-form-grid label,
+  body[data-procurement-manager] .profile-form-grid label.profile-third {
+    grid-column: 1 / -1;
+  }
+
+  body[data-procurement-manager] .profile-identity {
+    flex-direction: column;
+  }
+
+  body[data-procurement-manager] .settings-page-header,
+  body[data-procurement-manager] .settings-main-head,
+  body[data-procurement-manager] .support-section-header,
+  body[data-procurement-manager] .support-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  body[data-procurement-manager] .settings-form-grid,
+  body[data-procurement-manager] .settings-form-grid.settings-four,
+  body[data-procurement-manager] .settings-toggle-grid,
+  body[data-procurement-manager] .settings-placeholder-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-procurement-manager] .budget-donut-layout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  body[data-procurement-manager] .budget-chart-legend {
+    flex-wrap: wrap;
+  }
+
+  body[data-procurement-manager] .report-category-layout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  body[data-procurement-manager] .notification-row {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  body[data-procurement-manager] .notification-time,
+  body[data-procurement-manager] .notification-dot,
+  body[data-procurement-manager] .notification-view-btn {
+    justify-self: start;
+  }
+
+  body[data-procurement-manager] #invoiceStatsGrid,
+  body[data-procurement-manager] .invoice-filter-bar,
+  body[data-procurement-manager] .invoice-summary-strip,
+  body[data-procurement-manager] #contractStatsGrid,
+  body[data-procurement-manager] .contract-filter-bar,
+  body[data-procurement-manager] .contract-summary-strip,
+  body[data-procurement-manager] #budgetStatsGrid,
+  body[data-procurement-manager] .budget-filter-bar,
+  body[data-procurement-manager] #reportStatsGrid,
+  body[data-procurement-manager] .report-filter-bar,
+  body[data-procurement-manager] #notificationStatsGrid,
+  body[data-procurement-manager] #supportStatsGrid,
+  body[data-procurement-manager] .support-option-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  body[data-procurement-manager] .vendor-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  body[data-procurement-manager] .vendor-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  body[data-procurement-manager] .vendor-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  body[data-procurement-manager] .vendor-filter-actions {
+    margin-left: 0;
+  }
+  body[data-procurement-manager] .vendor-table-card {
+    overflow-x: auto;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DASHBOARD LAYOUT RULES
+   ═══════════════════════════════════════════════════════════════ */
+
+body[data-procurement-manager] .ea-hero,
+.ea-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+body[data-procurement-manager] .ea-hero .ea-hero-actions,
+.ea-hero .ea-hero-actions,
+.ea-hero-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+body[data-procurement-manager] .ea-kpi-grid,
+.ea-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body[data-procurement-manager] .ea-kpi-grid .ea-kpi,
+.ea-kpi-grid .ea-kpi {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+body[data-procurement-manager] .ea-kpi-grid .kpi-icon-wrap,
+.ea-kpi-grid .kpi-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body[data-procurement-manager] .ea-kpi-grid .kpi-text,
+.ea-kpi-grid .kpi-text {
+  display: flex;
+  flex-direction: column;
+}
+
+body[data-procurement-manager] .ea-kpi-grid .kpi-text span,
+.ea-kpi-grid .kpi-text span {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+body[data-procurement-manager] .ea-kpi-grid .kpi-text strong,
+.ea-kpi-grid .kpi-text strong {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+body[data-procurement-manager] .ea-grid-3-cards,
+.ea-grid-3-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card,
+.ea-dashboard-mid-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card .card-icon,
+.ea-dashboard-mid-card .card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card .card-content-wrap,
+.ea-dashboard-mid-card .card-content-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card .card-content-wrap h3,
+.ea-dashboard-mid-card .card-content-wrap h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card .card-content-wrap span,
+body[data-procurement-manager] .ea-dashboard-mid-card .card-content-wrap p,
+.ea-dashboard-mid-card .card-content-wrap span,
+.ea-dashboard-mid-card .card-content-wrap p {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card.system-health-card,
+.ea-dashboard-mid-card.system-health-card,
+.system-health-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card.system-health-card .status-badge.operational,
+.ea-dashboard-mid-card.system-health-card .status-badge.operational,
+.system-health-card .status-badge.operational,
+body[data-procurement-manager] .status-badge.operational,
+.status-badge.operational {
+  margin-left: auto;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+/* Procurement dashboard reference layout */
+body[data-procurement-manager] .ea-backend-status {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  border: 1px solid #263244;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+body[data-procurement-manager] .ea-backend-status strong {
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+body[data-procurement-manager] .ea-backend-status span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+}
+
+body[data-procurement-manager] .ea-backend-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #34d399;
+}
+
+body[data-procurement-manager] .ea-backend-status small {
+  color: #94a3b8;
+  font-size: 0.72rem;
+}
+
+body[data-procurement-manager] .ea-workspace {
+  gap: 22px;
+}
+
+body[data-procurement-manager] .ea-hero {
+  min-height: 150px;
+  align-items: center;
+  padding: 16px 0 20px;
+  border-bottom: 1px solid #e5edf6;
+}
+
+body[data-procurement-manager] .ea-hero > div:first-child {
+  max-width: 760px;
+}
+
+body[data-procurement-manager] .ea-hero h1 {
+  margin: 10px 0 8px;
+  font-size: 1.78rem;
+  line-height: 1.18;
+}
+
+body[data-procurement-manager] .ea-hero p {
+  max-width: 820px;
+  font-size: 0.92rem;
+}
+
+body[data-procurement-manager] .ea-hero-actions .ea-btn {
+  min-width: 138px;
+  height: 42px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+body[data-procurement-manager] .ea-kpi-grid {
+  grid-template-columns: repeat(6, minmax(150px, 1fr));
+  gap: 18px;
+}
+
+body[data-procurement-manager] .ea-kpi-grid .ea-kpi {
+  min-height: 126px;
+  align-items: center;
+  padding: 18px 20px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+body[data-procurement-manager] .ea-kpi-grid .kpi-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+
+body[data-procurement-manager] .ea-kpi-grid .kpi-icon-wrap svg {
+  width: 22px;
+  height: 22px;
+}
+
+body[data-procurement-manager] .ea-kpi-grid .kpi-text {
+  gap: 7px;
+  min-width: 0;
+}
+
+body[data-procurement-manager] .ea-kpi-grid .kpi-text span {
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+body[data-procurement-manager] .ea-kpi-grid .kpi-text strong {
+  color: #020617;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+body[data-procurement-manager] .ea-kpi-grid .kpi-text small {
+  font-size: 0.72rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] .ea-kpi-grid .kpi-text small.up {
+  color: #16a34a;
+}
+
+body[data-procurement-manager] .ea-kpi-grid .kpi-text small.down {
+  color: #ef4444;
+}
+
+body[data-procurement-manager] .ea-grid-3-cards {
+  grid-template-columns: 1fr 1fr 1.12fr;
+  gap: 18px;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card {
+  min-height: 150px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px 16px;
+  padding: 22px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card .card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card .card-icon.blue {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card .card-icon.green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card .card-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card .card-content-wrap {
+  gap: 5px;
+  align-self: center;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card .card-content-wrap h3 {
+  font-size: 0.92rem;
+  font-weight: 850;
+}
+
+body[data-procurement-manager] .dashboard-progress {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 12px;
+}
+
+body[data-procurement-manager] .dashboard-progress::before {
+  content: "";
+  height: 6px;
+  border-radius: 999px;
+  background: #e9eef5;
+}
+
+body[data-procurement-manager] .dashboard-progress span {
+  display: none;
+}
+
+body[data-procurement-manager] .dashboard-progress strong {
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 850;
+}
+
+body[data-procurement-manager] .dashboard-detail-btn {
+  grid-column: 1 / -1;
+  width: min(180px, 100%);
+  height: 36px;
+  border-radius: 5px;
+  background: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+body[data-procurement-manager] .dashboard-detail-btn.blue {
+  border: 1px solid #2563eb;
+  color: #2563eb;
+}
+
+body[data-procurement-manager] .dashboard-detail-btn.green {
+  border: 1px solid #22c55e;
+  color: #16a34a;
+}
+
+body[data-procurement-manager] .dashboard-detail-btn.purple {
+  border: 1px solid #8b5cf6;
+  color: #6d28d9;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card.system-health-card {
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card.system-health-card .card-icon {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card.system-health-card .status-badge.operational {
+  margin: 0;
+  align-self: center;
+}
+
+body[data-procurement-manager] .dashboard-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1.1fr);
+  gap: 18px;
+}
+
+body[data-procurement-manager] .dashboard-overview-card,
+body[data-procurement-manager] .dashboard-activity-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+body[data-procurement-manager] .dashboard-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+body[data-procurement-manager] .dashboard-card-head h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 850;
+}
+
+body[data-procurement-manager] .dashboard-period-select {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid #dbe4ef;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+body[data-procurement-manager] .dashboard-overview-body {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 26px;
+  align-items: stretch;
+}
+
+body[data-procurement-manager] .dashboard-legend-list {
+  display: grid;
+  gap: 12px;
+  align-self: center;
+  padding: 16px;
+  border: 1px solid #e5edf6;
+  border-radius: 8px;
+}
+
+body[data-procurement-manager] .dashboard-legend-list div {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  color: #334155;
+  font-size: 0.78rem;
+}
+
+body[data-procurement-manager] .dashboard-legend-list strong {
+  font-weight: 750;
+}
+
+body[data-procurement-manager] .dashboard-legend-list b {
+  color: #0f172a;
+  font-weight: 850;
+}
+
+body[data-procurement-manager] .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+body[data-procurement-manager] .dot.blue { background: #2563eb; }
+body[data-procurement-manager] .dot.green { background: #10b981; }
+body[data-procurement-manager] .dot.emerald { background: #22c55e; }
+body[data-procurement-manager] .dot.orange { background: #f97316; }
+body[data-procurement-manager] .dot.teal { background: #0ea5a8; }
+
+body[data-procurement-manager] .dashboard-chart {
+  position: relative;
+  min-height: 260px;
+  padding: 10px 0 28px 38px;
+}
+
+body[data-procurement-manager] .dashboard-chart svg {
+  width: 100%;
+  height: 230px;
+  overflow: visible;
+}
+
+body[data-procurement-manager] .dashboard-chart .grid line {
+  stroke: #e5edf6;
+  stroke-width: 1;
+}
+
+body[data-procurement-manager] .dashboard-chart .line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body[data-procurement-manager] .dashboard-chart .line.blue { stroke: #2563eb; }
+body[data-procurement-manager] .dashboard-chart .line.green { stroke: #10b981; }
+body[data-procurement-manager] .dashboard-chart .line.purple { stroke: #7c3aed; }
+body[data-procurement-manager] .dashboard-chart .line.orange { stroke: #f97316; }
+body[data-procurement-manager] .dashboard-chart .line.teal { stroke: #0ea5a8; }
+
+body[data-procurement-manager] .chart-y {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #64748b;
+  font-size: 0.72rem;
+}
+
+body[data-procurement-manager] .chart-x {
+  position: absolute;
+  left: 38px;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  color: #64748b;
+  font-size: 0.72rem;
+}
+
+body[data-procurement-manager] .dashboard-link-btn {
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  font-size: 0.78rem;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+body[data-procurement-manager] .dashboard-activity-list {
+  display: grid;
+  gap: 14px;
+}
+
+body[data-procurement-manager] .dashboard-activity-list > div {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+body[data-procurement-manager] .activity-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+}
+
+body[data-procurement-manager] .activity-icon svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+body[data-procurement-manager] .activity-icon.blue { background: #dbeafe; color: #2563eb; }
+body[data-procurement-manager] .activity-icon.green { background: #dcfce7; color: #16a34a; }
+body[data-procurement-manager] .activity-icon.orange { background: #ffedd5; color: #ea580c; }
+body[data-procurement-manager] .activity-icon.purple { background: #ede9fe; color: #7c3aed; }
+body[data-procurement-manager] .activity-icon.teal { background: #ccfbf1; color: #0f766e; }
+
+body[data-procurement-manager] .dashboard-activity-list p {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+body[data-procurement-manager] .dashboard-activity-list strong {
+  color: #0f172a;
+  font-size: 0.8rem;
+  font-weight: 850;
+}
+
+body[data-procurement-manager] .dashboard-activity-list small,
+body[data-procurement-manager] .dashboard-activity-list time {
+  color: #64748b;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 1300px) {
+  body[data-procurement-manager] .ea-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body[data-procurement-manager] .dashboard-bottom-grid,
+  body[data-procurement-manager] .ea-grid-3-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-procurement-manager] .ea-hero {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  body[data-procurement-manager] .ea-hero > div:first-child,
+  body[data-procurement-manager] .ea-hero-actions {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  body[data-procurement-manager] .ea-kpi-grid,
+  body[data-procurement-manager] .dashboard-overview-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Final dashboard alignment pass */
+body[data-procurement-manager] .ea-workspace {
+  padding: 28px 32px 36px;
+}
+
+body[data-procurement-manager] .ea-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 28px;
+  padding: 22px 0 24px;
+}
+
+body[data-procurement-manager] .ea-hero-actions {
+  align-self: center;
+}
+
+body[data-procurement-manager] .ea-hero-actions .ea-btn {
+  min-width: 150px;
+}
+
+body[data-procurement-manager] .ea-kpi-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+body[data-procurement-manager] .ea-kpi-grid .ea-kpi {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-height: 118px;
+  padding: 18px 22px;
+  overflow: hidden;
+}
+
+body[data-procurement-manager] .ea-kpi-grid .kpi-icon-wrap {
+  width: 52px;
+  height: 52px;
+}
+
+body[data-procurement-manager] .ea-kpi-grid .kpi-text span,
+body[data-procurement-manager] .ea-kpi-grid .kpi-text small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-procurement-manager] .ea-kpi-grid .kpi-text strong {
+  font-size: 1.48rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] .ea-grid-3-cards {
+  grid-template-columns: repeat(3, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card {
+  display: grid !important;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  gap: 14px 16px;
+  min-height: 174px;
+  padding: 22px 24px;
+  overflow: hidden;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card .card-icon {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card .card-content-wrap {
+  grid-column: 2 / -1;
+  grid-row: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card .card-content-wrap h3 {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card .card-content-wrap span,
+body[data-procurement-manager] .ea-dashboard-mid-card .card-content-wrap p {
+  max-width: 100%;
+  color: #64748b;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card .dashboard-progress {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card .dashboard-detail-btn {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  width: min(220px, 100%);
+  min-width: 0;
+  white-space: nowrap;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card.system-health-card {
+  grid-template-columns: 48px minmax(0, 1fr);
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card.system-health-card .card-content-wrap {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  padding-top: 2px;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card.system-health-card .status-badge.operational {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  justify-self: start;
+}
+
+body[data-procurement-manager] .ea-dashboard-mid-card.system-health-card .dashboard-detail-btn {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  width: min(220px, 100%);
+  justify-self: start;
+}
+
+body[data-procurement-manager] .dashboard-bottom-grid {
+  grid-template-columns: minmax(0, 2fr) minmax(340px, 0.95fr);
+  align-items: stretch;
+}
+
+body[data-procurement-manager] .dashboard-overview-card,
+body[data-procurement-manager] .dashboard-activity-card {
+  min-height: 390px;
+}
+
+body[data-procurement-manager] .dashboard-overview-body {
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: 30px;
+}
+
+body[data-procurement-manager] .dashboard-chart {
+  min-width: 0;
+}
+
+body[data-procurement-manager] .dashboard-activity-list {
+  gap: 16px;
+}
+
+body[data-procurement-manager] .dashboard-activity-list > div {
+  grid-template-columns: 44px minmax(0, 1fr) 48px;
+}
+
+body[data-procurement-manager] .dashboard-activity-list strong {
+  font-size: 0.84rem;
+}
+
+body[data-procurement-manager] .dashboard-activity-list time {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+@media (max-width: 1500px) {
+  body[data-procurement-manager] .ea-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1180px) {
+  body[data-procurement-manager] .ea-hero,
+  body[data-procurement-manager] .ea-grid-3-cards,
+  body[data-procurement-manager] .dashboard-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-procurement-manager] .ea-hero-actions {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-procurement-manager] .ea-workspace {
+    padding: 18px;
+  }
+
+  body[data-procurement-manager] .ea-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reports section final layout fixes */
+body[data-procurement-manager] [data-section="reports"] {
+  overflow: visible;
+}
+
+body[data-procurement-manager] [data-section="reports"] .report-filter-bar {
+  grid-template-columns: minmax(0, 1fr) 180px 180px 180px 136px;
+  overflow: visible !important;
+}
+
+body[data-procurement-manager] [data-section="reports"] .report-tabs {
+  overflow: visible !important;
+}
+
+body[data-procurement-manager] [data-section="reports"] .vendor-table-card {
+  overflow: hidden !important;
+}
+
+body[data-procurement-manager] [data-section="reports"] .vendor-pagination {
+  min-width: 0;
+  overflow: visible;
+  border-top: 1px solid #e2e8f0;
+}
+
+body[data-procurement-manager] [data-section="reports"] .vp-controls,
+body[data-procurement-manager] [data-section="reports"] .vp-pages {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1320px) {
+  body[data-procurement-manager] [data-section="reports"] .report-filter-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-procurement-manager] [data-section="reports"] .report-tabs {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-procurement-manager] [data-section="reports"] .report-filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-procurement-manager] [data-section="reports"] .vendor-pagination {
+    align-items: stretch;
+  }
+
+  body[data-procurement-manager] [data-section="reports"] .vp-controls {
+    justify-content: flex-start;
+  }
+}

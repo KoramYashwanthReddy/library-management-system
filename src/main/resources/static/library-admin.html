@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Admin Console | Enterprise Library Management</title>
+  <link rel="stylesheet" href="css/style.css?v=20260726">
+  <link rel="stylesheet" href="css/library-admin-custom.css?v=20260727-logout">
+</head>
+<body class="ea-body">
+  <a class="ea-skip" href="#eaWorkspace">Skip to workspace</a>
+  <div class="ea-shell" id="libraryAdminApp">
+    <aside class="ea-sidebar" id="eaSidebar" aria-label="Library admin navigation">
+      <div class="ea-brand">
+        <div class="ea-mark" aria-hidden="true">LA</div>
+        <div><strong>Library Admin</strong><span>Branch Operations Console</span></div>
+      </div>
+      <div class="ea-side-tools">
+        <button class="ea-icon-btn" id="collapseSidebar" aria-label="Collapse sidebar" title="Collapse sidebar">☰</button>
+        <button class="ea-icon-btn" aria-label="Pinned menus" title="Pinned menus">⌖</button>
+      </div>
+      <nav class="ea-nav" id="eaNav"></nav>
+      <div class="ea-sidebar-card">
+        <span class="ea-status-dot"></span>
+        <div><strong>Branch Scoped</strong><span>Global platform and system ownership controls are unavailable.</span></div>
+      </div>
+    </aside>
+
+    <main class="ea-main">
+      <header class="ea-header">
+        <div class="ea-header-left">
+          <button class="ea-icon-btn ea-mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+          <div><div class="ea-breadcrumb" id="breadcrumb">Home / Dashboard</div><h1 id="pageTitle" class="hidden">Dashboard</h1></div>
+          <select class="ea-input ea-branch-select hidden" id="branchSelector" aria-label="Branch selector"><option value="">Assigned branches</option></select>
+        </div>
+        <div class="ea-header-center">
+          <label class="ea-search" aria-label="Branch search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search books, members, reservations..."><kbd>Ctrl + K</kbd></label>
+        </div>
+        <div class="ea-header-actions">
+          <button class="header-icon-btn" id="notificationToggle" title="Notifications" aria-label="Open notifications">
+            <span>🔔</span>
+            <span class="badge">4</span>
+          </button>
+          <button class="header-icon-btn" title="Help" aria-label="Help" id="helpButton">
+            <span>❓</span>
+          </button>
+          <button class="ea-profile-btn" id="profileButton">
+            <span class="avatar" id="profileInitials">KC</span>
+            <span class="user-details">
+              <strong data-user-name>Koram Sharanya</strong>
+              <span>Library Admin</span>
+            </span>
+            <span class="chevron">▼</span>
+          </button>
+          <button class="ea-logout" type="button" data-logout title="Logout" aria-label="Logout">Logout</button>
+        </div>
+      </header>
+      <section class="ea-alert-strip" id="alertStrip" aria-live="polite"></section>
+      <section class="ea-workspace" id="eaWorkspace" tabindex="-1"></section>
+      <footer class="ea-footer"><span><span class="ea-status-dot"></span> Branch-aware workspace</span><span id="footerStatus">Ready</span><span>JWT protected</span></footer>
+    </main>
+  </div>
+
+  <div class="ea-drawer hidden" id="notificationDrawer" aria-hidden="true">
+    <div class="ea-drawer-panel">
+      <div class="ea-drawer-head"><h2>Notifications</h2><button class="ea-icon-btn" data-close-drawer aria-label="Close notifications">×</button></div>
+      <div id="notificationList" class="ea-stack"></div>
+    </div>
+  </div>
+
+  <div class="ea-command hidden" id="commandPalette" role="dialog" aria-modal="true" aria-labelledby="commandTitle">
+    <div class="ea-command-panel">
+      <h2 id="commandTitle">Command Palette</h2>
+      <input id="commandInput" class="ea-command-input" type="search" placeholder="Type a command or page name">
+      <div id="commandResults" class="ea-command-results"></div>
+    </div>
+  </div>
+
+  <div class="ea-modal hidden" id="entityModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="ea-modal-card" id="entityForm">
+      <div class="ea-modal-head"><h2 id="modalTitle">Create</h2><button class="ea-icon-btn" type="button" data-close-modal aria-label="Close dialog">×</button></div>
+      <div id="modalBody" class="ea-form-grid"></div>
+      <div class="form-note hidden" id="modalMessage"></div>
+      <div class="ea-modal-actions"><button class="ea-btn" type="button" data-close-modal>Cancel</button><button class="ea-btn ea-btn-primary" type="submit">Save</button></div>
+    </form>
+  </div>
+
+  <div class="ea-toast-host" id="toastHost" aria-live="polite"></div>
+  <script src="js/main.js?v=20260726"></script>
+  <script src="js/library-admin.js?v=20260727-logout"></script>
+  <script src="js/support-ui.js"></script>
+</body>
+</html>

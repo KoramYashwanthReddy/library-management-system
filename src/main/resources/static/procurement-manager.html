@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Procurement Manager Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/procurement-custom.css">
+</head>
+<body data-procurement-manager>
+  <div class="ea-shell">
+    <aside class="ea-sidebar" id="procSidebar">
+      <div>
+        <a href="/" class="ea-brand">
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <div><strong>Library PMS</strong><small>Procurement Manager</small></div>
+        </a>
+        <nav class="ea-nav">
+          <a class="ea-nav-item active" href="#dashboard" data-section-link="dashboard">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <strong>Dashboard</strong>
+          </a>
+          <a class="ea-nav-item" href="#vendors" data-section-link="vendors">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M17 21v-2aa4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <strong>Vendors</strong>
+          </a>
+          <a class="ea-nav-item" href="#requests" data-section-link="requests">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <strong>Purchase Requests</strong>
+          </a>
+          <a class="ea-nav-item" href="#orders" data-section-link="orders">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <strong>Purchase Orders</strong>
+          </a>
+          <a class="ea-nav-item" href="#receiving" data-section-link="receiving">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <strong>Goods Receiving</strong>
+          </a>
+          <a class="ea-nav-item" href="#invoices" data-section-link="invoices">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            <strong>Invoices</strong>
+          </a>
+          <a class="ea-nav-item" href="#contracts" data-section-link="contracts">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <strong>Contracts</strong>
+          </a>
+          <a class="ea-nav-item" href="#budget" data-section-link="budget">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            <strong>Budget</strong>
+          </a>
+          <a class="ea-nav-item" href="#reports" data-section-link="reports">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <strong>Reports</strong>
+          </a>
+          <a class="ea-nav-item" href="#notifications" data-section-link="notifications">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <strong>Notifications</strong>
+          </a>
+          <a class="ea-nav-item" href="#profile" data-section-link="profile">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <strong>Profile</strong>
+          </a>
+          <a class="ea-nav-item" href="#settings" data-section-link="settings">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <strong>Settings</strong>
+          </a>
+          <a class="ea-nav-item" href="#support" data-section-link="support">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <strong>Support</strong>
+          </a>
+        </nav>
+      </div>
+      <div class="ea-sidebar-footer">
+        <div class="ea-backend-status">
+          <strong>Backend Status</strong>
+          <span><i></i> Operational</span>
+          <small>Last sync: 2 min ago</small>
+        </div>
+        <button class="ea-sidebar-logout" type="button" data-logout>
+          <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <strong>Logout</strong>
+        </button>
+      </div>
+    </aside>
+
+    <main class="ea-main">
+      <header class="ea-header">
+        <button class="ea-icon-btn ea-mobile-menu" id="procMenu" title="Open menu">☰</button>
+        <div class="ea-header-left">
+        </div>
+        <div class="ea-header-center">
+          <label class="ea-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="quickSearch" placeholder="Search Vendor, request, PO, invoice...">
+            <kbd>Ctrl + K</kbd>
+          </label>
+        </div>
+        <div class="ea-header-actions">
+          <button class="ea-btn subtle" data-modal="vendor">New Vendor</button>
+          <button class="ea-btn subtle" data-modal="request">New Request</button>
+          <button class="ea-icon-btn notification-bell" id="openNotifications" title="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notification-badge">4</span>
+          </button>
+          <div class="ea-profile">
+            <strong data-user-name>Koram Yashwanth Reddy</strong>
+            <span>PROCUREMENT_MANAGER</span>
+          </div>
+          <div class="user-avatar">KY</div>
+        </div>
+      </header>
+
+      <section class="ea-workspace">
+        <section class="ea-hero" data-proc-view="dashboard">
+          <div>
+            <p>Good Morning, Koram! <span aria-hidden="true">&#128075;</span></p>
+            <h1>Enterprise Procurement Command Center</h1>
+            <p>Manage vendors, purchase requests, orders, goods receiving, invoices, contracts, and procurement analytics against the implemented backend.</p>
+          </div>
+          <div class="ea-hero-actions">
+            <button class="ea-btn subtle" data-section-jump="requests">Review Requests</button>
+            <button class="ea-btn" data-section-jump="orders">Track Orders</button>
+          </div>
+        </section>
+
+        <!-- KPI Metrics Grid (Populated dynamically) -->
+        <section class="ea-kpi-grid" id="procKpis" data-proc-view="dashboard"></section>
+
+        <!-- Mid Row cards -->
+        <section class="ea-grid-3-cards" data-proc-view="dashboard">
+          <article class="ea-dashboard-mid-card">
+            <div class="card-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div class="card-content-wrap">
+              <h3>Invoices</h3>
+              <span id="dashboardInvoiceStatus">Loading invoice data</span>
+            </div>
+            <div class="dashboard-progress"><span id="dashboardInvoiceProgress" style="width:0%"></span><strong id="dashboardInvoicePercent">0%</strong></div>
+            <button class="dashboard-detail-btn blue" data-section-jump="invoices">View Details</button>
+          </article>
+
+          <article class="ea-dashboard-mid-card">
+            <div class="card-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            </div>
+            <div class="card-content-wrap">
+              <h3>Budget</h3>
+              <span id="dashboardBudgetStatus">Loading budget data</span>
+            </div>
+            <div class="dashboard-progress"><span id="dashboardBudgetProgress" style="width:0%"></span><strong id="dashboardBudgetPercent">0%</strong></div>
+            <button class="dashboard-detail-btn green" data-section-jump="budget">View Details</button>
+          </article>
+
+          <article class="ea-dashboard-mid-card system-health-card">
+            <div class="card-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="card-content-wrap">
+              <h3>System Health ⓘ</h3>
+              <p>All systems operational. Backend integrations are running smoothly.</p>
+            </div>
+            <span class="status-badge operational">Operational</span>
+            <button class="dashboard-detail-btn purple" data-section-jump="support">View System Status</button>
+          </article>
+        </section>
+
+        <section class="dashboard-bottom-grid" data-proc-view="dashboard">
+          <article class="dashboard-overview-card">
+            <div class="dashboard-card-head">
+              <h2>Procurement Overview</h2>
+              <select class="dashboard-period-select" aria-label="Overview period">
+                <option>This Month</option>
+              </select>
+            </div>
+            <div class="dashboard-overview-body">
+              <div class="dashboard-legend-list" id="dashboardOverviewLegend">
+                <div><span class="dot blue"></span><strong>Purchase Requests</strong><b>34</b></div>
+                <div><span class="dot green"></span><strong>Purchase Orders</strong><b>56</b></div>
+                <div><span class="dot emerald"></span><strong>Goods Received</strong><b>42</b></div>
+                <div><span class="dot orange"></span><strong>Invoices Processed</strong><b>28</b></div>
+                <div><span class="dot teal"></span><strong>Pending Deliveries</strong><b>22</b></div>
+              </div>
+              <div class="dashboard-chart" aria-label="Procurement overview chart">
+                <svg viewBox="0 0 640 260" preserveAspectRatio="none">
+                  <g class="grid">
+                    <line x1="0" y1="20" x2="640" y2="20"/><line x1="0" y1="68" x2="640" y2="68"/><line x1="0" y1="116" x2="640" y2="116"/><line x1="0" y1="164" x2="640" y2="164"/><line x1="0" y1="212" x2="640" y2="212"/>
+                  </g>
+                  <polyline class="line blue" points="0,92 80,120 160,88 240,78 320,54 400,84 480,48 560,62 640,40"/>
+                  <polyline class="line green" points="0,148 80,132 160,136 240,112 320,124 400,104 480,76 560,88 640,72"/>
+                  <polyline class="line purple" points="0,124 80,98 160,148 240,120 320,136 400,164 480,120 560,104 640,132"/>
+                  <polyline class="line orange" points="0,166 80,148 160,160 240,146 320,156 400,164 480,142 560,126 640,108"/>
+                  <polyline class="line teal" points="0,198 80,184 160,188 240,180 320,170 400,176 480,164 560,170 640,160"/>
+                </svg>
+                <div class="chart-y"><span>100</span><span>80</span><span>60</span><span>40</span><span>20</span><span>0</span></div>
+                <div class="chart-x"><span>01 May</span><span>07 May</span><span>13 May</span><span>19 May</span><span>25 May</span><span>31 May</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dashboard-activity-card">
+            <div class="dashboard-card-head">
+              <h2>Recent Activity</h2>
+              <button class="dashboard-link-btn" data-section-jump="reports">View All</button>
+            </div>
+            <div class="dashboard-activity-list" id="dashboardActivityList">
+              <div><p><strong>Loading recent procurement activity</strong><small>Live records will appear here.</small></p><time>Live</time></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ═══════ VENDORS SECTION ═══════ -->
+        <section class="ea-card vendor-section" data-section="vendors">
+          <div class="vendor-section-header">
+            <h2>Vendors</h2>
+            <p>Manage and maintain vendor information, performance, and compliance.</p>
+          </div>
+
+          <!-- Vendor Stats Cards -->
+          <div class="vendor-stats-grid" id="vendorStatsGrid">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Filter Toolbar -->
+          <div class="vendor-filter-bar">
+            <div class="vendor-search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="vendorQuery" placeholder="Search vendors by name, code, email, GSTIN...">
+            </div>
+            <select id="vendorStatus" class="vendor-filter-select">
+              <option value="">All Statuses</option>
+              <option value="ACTIVE">Active</option>
+              <option value="INACTIVE">Inactive</option>
+              <option value="BLACKLISTED">Blacklisted</option>
+              <option value="SUSPENDED">Suspended</option>
+              <option value="PENDING_APPROVAL">Pending Approval</option>
+            </select>
+            <select id="vendorType" class="vendor-filter-select">
+              <option value="">All Vendor Types</option>
+              <option value="BOOK_SUPPLIER">Book Supplier</option>
+              <option value="PUBLISHER">Publisher</option>
+              <option value="DIGITAL_PROVIDER">Digital Provider</option>
+              <option value="SERVICE_PROVIDER">Service Provider</option>
+              <option value="STATIONERY">Stationery</option>
+              <option value="EQUIPMENT">Equipment</option>
+              <option value="OTHER">Other</option>
+            </select>
+            <select id="vendorCategory" class="vendor-filter-select">
+              <option value="">All Categories</option>
+              <option value="Books & Journals">Books & Journals</option>
+              <option value="E-Resources">E-Resources</option>
+              <option value="Books & E-Resources">Books & E-Resources</option>
+              <option value="Software & IT">Software & IT</option>
+              <option value="Journals & Periodicals">Journals & Periodicals</option>
+              <option value="General Supplies">General Supplies</option>
+              <option value="Books">Books</option>
+            </select>
+            <div class="vendor-filter-actions">
+              <button class="vendor-btn-export" id="exportVendorCsv" title="Export CSV">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export CSV
+              </button>
+              <button class="vendor-btn-new" data-modal="vendor">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                New Vendor
+              </button>
+            </div>
+          </div>
+
+          <!-- Vendor Table -->
+          <div class="vendor-table-card">
+            <!-- SVG defs for half-star gradient -->
+            <svg style="position:absolute;width:0;height:0;overflow:hidden">
+              <defs>
+                <linearGradient id="halfGrad">
+                  <stop offset="50%" stop-color="#f59e0b"/>
+                  <stop offset="50%" stop-color="#e2e8f0"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <table class="vendor-table">
+              <thead>
+                <tr>
+                  <th>Vendor</th>
+                  <th>Code</th>
+                  <th>Type</th>
+                  <th>Category</th>
+                  <th>Contact</th>
+                  <th>Email</th>
+                  <th>Status</th>
+                  <th>Performance</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="vendorRows">
+                <tr><td colspan="9" class="vendor-table-empty">Loading vendors...</td></tr>
+              </tbody>
+            </table>
+            <div class="vendor-pagination" id="vendorPagination">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════ PURCHASE REQUESTS SECTION ═══════ -->
+        <section class="ea-card vendor-section" data-section="requests">
+          <div class="vendor-section-header" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; width: 100%;">
+            <div>
+              <h2 style="font-size: 1.5rem; font-weight: 800; margin: 0; color: #0f172a;">Purchase Requests</h2>
+              <p style="font-size: 0.9rem; color: #64748b; margin: 4px 0 0 0;">Create, submit, approve, reject, cancel, and track request items.</p>
+            </div>
+            <div class="vendor-filter-actions" style="display: flex; gap: 10px;">
+              <button class="vendor-btn-export" id="exportRequestCsv" title="Export CSV">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export CSV
+              </button>
+              <button class="vendor-btn-new" data-modal="request" style="background: #2563eb;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Create Request
+              </button>
+            </div>
+          </div>
+
+          <!-- Purchase Requests Stats Cards -->
+          <div class="vendor-stats-grid" id="requestStatsGrid" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px;">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Filter Toolbar -->
+          <div class="vendor-filter-bar" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <div class="vendor-search-wrap" style="flex: 1; min-width: 250px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="requestQuery" placeholder="Search requests by title, ID, department...">
+            </div>
+            <select id="requestStatus" class="vendor-filter-select">
+              <option value="">All Statuses</option>
+              <option value="DRAFT">Draft</option>
+              <option value="SUBMITTED">Pending Approval</option>
+              <option value="APPROVED">Approved</option>
+              <option value="REJECTED">Rejected</option>
+              <option value="CANCELLED">Cancelled</option>
+            </select>
+            <select id="requestPriority" class="vendor-filter-select">
+              <option value="">All Priorities</option>
+              <option value="LOW">Low</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="HIGH">High</option>
+              <option value="URGENT">Urgent</option>
+            </select>
+            <select id="requestDepartment" class="vendor-filter-select">
+              <option value="">All Departments</option>
+              <option value="Library Services">Library Services</option>
+              <option value="Collections">Collections</option>
+              <option value="Administration">Administration</option>
+              <option value="IT Services">IT Services</option>
+            </select>
+            <div style="position: relative; display: flex; align-items: center;">
+              <input type="text" id="requestDateRange" placeholder="From - To" class="vendor-filter-select" style="padding-right: 32px; min-width: 150px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position: absolute; right: 10px; width: 14px; height: 14px; color: #94a3b8;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <button id="clearRequestFilters" class="vendor-btn-export" style="border: none; background: transparent; color: #2563eb; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 14px; height: 14px;"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              Clear Filters
+            </button>
+          </div>
+
+          <!-- Purchase Requests Table -->
+          <div class="vendor-table-card">
+            <table class="vendor-table">
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Title</th>
+                  <th>Department</th>
+                  <th>Requested By</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Request Date</th>
+                  <th>Est. Value</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="requestRows">
+                <tr><td colspan="9" class="vendor-table-empty">Loading requests...</td></tr>
+              </tbody>
+            </table>
+            <div class="vendor-pagination" id="requestPagination">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════ PURCHASE ORDERS SECTION ═══════ -->
+        <section class="ea-card vendor-section" data-section="orders">
+          <div class="vendor-section-header" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; width: 100%;">
+            <div>
+              <h2 style="font-size: 1.5rem; font-weight: 800; margin: 0; color: #0f172a;">Purchase Orders</h2>
+              <p style="font-size: 0.9rem; color: #64748b; margin: 4px 0 0 0;">Create purchase orders from approved requests, send to vendor, and track fulfillment.</p>
+            </div>
+            <div class="vendor-filter-actions" style="display: flex; gap: 10px;">
+              <button class="vendor-btn-export" id="exportOrderCsv" title="Export CSV">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export CSV
+              </button>
+              <button class="vendor-btn-new" data-modal="order" style="background: #2563eb;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Create Order
+              </button>
+            </div>
+          </div>
+
+          <!-- Purchase Orders Stats Cards -->
+          <div class="vendor-stats-grid" id="orderStatsGrid" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px;">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Filter Toolbar -->
+          <div class="vendor-filter-bar" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <div class="vendor-search-wrap" style="flex: 1; min-width: 250px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="orderQuery" placeholder="Search orders by PO No., vendor, request ID...">
+            </div>
+            <select id="orderStatus" class="vendor-filter-select">
+              <option value="">All Statuses</option>
+              <option value="CREATED">Created</option>
+              <option value="SENT">Sent to Vendor</option>
+              <option value="PARTIALLY_RECEIVED">Partially Received</option>
+              <option value="RECEIVED">Fully Received</option>
+              <option value="CANCELLED">Cancelled</option>
+            </select>
+            <select id="orderVendor" class="vendor-filter-select">
+              <option value="">All Vendors</option>
+              <!-- Populated dynamically / static options matching mockup -->
+            </select>
+            <select id="orderDepartment" class="vendor-filter-select">
+              <option value="">All Departments</option>
+              <option value="Library Services">Library Services</option>
+              <option value="Collections">Collections</option>
+              <option value="Administration">Administration</option>
+              <option value="IT Services">IT Services</option>
+            </select>
+            <div style="position: relative; display: flex; align-items: center;">
+              <input type="text" id="orderDateRange" placeholder="From - To" class="vendor-filter-select" style="padding-right: 32px; min-width: 150px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position: absolute; right: 10px; width: 14px; height: 14px; color: #94a3b8;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <button id="clearOrderFilters" class="vendor-btn-export" style="border: none; background: transparent; color: #2563eb; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 14px; height: 14px;"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              Clear Filters
+            </button>
+          </div>
+
+          <!-- Purchase Orders Table -->
+          <div class="vendor-table-card">
+            <table class="vendor-table">
+              <thead>
+                <tr>
+                  <th>PO Number ⇅</th>
+                  <th>Request ID</th>
+                  <th>Vendor</th>
+                  <th>Department</th>
+                  <th>Order Date ⇅</th>
+                  <th>Expected Date</th>
+                  <th>Total ⇅</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="orderRows">
+                <tr><td colspan="9" class="vendor-table-empty">Loading orders...</td></tr>
+              </tbody>
+            </table>
+            <div class="vendor-pagination" id="orderPagination">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </section>
+        <!-- ═══════ GOODS RECEIVING SECTION ═══════ -->
+        <section class="ea-card vendor-section" data-section="receiving">
+          <div class="vendor-section-header" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; width: 100%;">
+            <div>
+              <h2 style="font-size: 1.5rem; font-weight: 800; margin: 0; color: #0f172a;">Goods Receiving</h2>
+              <p style="font-size: 0.9rem; color: #64748b; margin: 4px 0 0 0;">Receive goods against purchase orders, verify items and quantities, and update inventory.</p>
+            </div>
+            <div class="vendor-filter-actions" style="display: flex; gap: 10px;">
+              <button class="vendor-btn-export" id="exportReceivingCsv" title="Export CSV">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export CSV
+              </button>
+              <button class="vendor-btn-new" data-modal="receipt" style="background: #2563eb;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+                Receive Goods
+              </button>
+            </div>
+          </div>
+
+          <!-- Goods Receiving Stats Cards -->
+          <div class="vendor-stats-grid" id="receivingStatsGrid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Filter Toolbar -->
+          <div class="vendor-filter-bar" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <div class="vendor-search-wrap" style="flex: 1; min-width: 250px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="receivingQuery" placeholder="Search by GRN No., PO No., vendor, item...">
+            </div>
+            <select id="receivingStatus" class="vendor-filter-select">
+              <option value="">All Statuses</option>
+              <option value="COMPLETED">Completed</option>
+              <option value="IN_PROGRESS">In Progress</option>
+              <option value="PENDING">Pending</option>
+              <option value="CANCELLED">Cancelled</option>
+            </select>
+            <select id="receivingVendor" class="vendor-filter-select">
+              <option value="">All Vendors</option>
+            </select>
+            <select id="receivingDepartment" class="vendor-filter-select">
+              <option value="">All Departments</option>
+              <option value="Library Services">Library Services</option>
+              <option value="Collections">Collections</option>
+              <option value="Administration">Administration</option>
+              <option value="IT Services">IT Services</option>
+            </select>
+            <div style="position: relative; display: flex; align-items: center;">
+              <input type="text" id="receivingDateRange" placeholder="From - To" class="vendor-filter-select" style="padding-right: 32px; min-width: 150px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position: absolute; right: 10px; width: 14px; height: 14px; color: #94a3b8;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <button id="clearReceivingFilters" class="vendor-btn-export" style="border: none; background: transparent; color: #2563eb; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 14px; height: 14px;"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              Clear Filters
+            </button>
+          </div>
+
+          <!-- Goods Receiving Table -->
+          <div class="vendor-table-card">
+            <table class="vendor-table">
+              <thead>
+                <tr>
+                  <th>GRN NO.</th>
+                  <th>PO NUMBER</th>
+                  <th>VENDOR</th>
+                  <th>DEPARTMENT</th>
+                  <th>RECEIPT DATE ⇅</th>
+                  <th>STATUS</th>
+                  <th>RECEIVED ITEMS</th>
+                  <th>RECEIVED QTY</th>
+                  <th>RECEIVED VALUE</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="receivingRows">
+                <tr><td colspan="10" class="vendor-table-empty">Loading receipts...</td></tr>
+              </tbody>
+            </table>
+            <div class="vendor-pagination" id="receivingPagination">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </section>
+
+        <section class="ea-card vendor-section" data-section="invoices">
+          <div class="vendor-section-header invoice-section-header">
+            <div>
+              <h2>Invoices</h2>
+              <p>Record invoices against purchase orders, track payment status, and manage vendor billing.</p>
+            </div>
+            <div class="vendor-filter-actions">
+              <button class="vendor-btn-export" id="exportInvoiceCsv" title="Export CSV">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export CSV
+              </button>
+              <button class="vendor-btn-new" data-modal="invoice">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Record Invoice
+              </button>
+            </div>
+          </div>
+
+          <div class="vendor-stats-grid" id="invoiceStatsGrid"></div>
+
+          <div class="vendor-filter-bar invoice-filter-bar">
+            <div class="vendor-search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="invoiceQuery" placeholder="Search by invoice no., vendor, PO no., GSTIN...">
+            </div>
+            <select id="invoiceStatus" class="vendor-filter-select">
+              <option value="">All Statuses</option>
+              <option value="PAID">Paid</option>
+              <option value="PARTIALLY_PAID">Partially Paid</option>
+              <option value="UNPAID">Unpaid</option>
+              <option value="OVERDUE">Overdue</option>
+            </select>
+            <select id="invoiceVendor" class="vendor-filter-select">
+              <option value="">All Vendors</option>
+              <option>Book Supply India Pvt. Ltd.</option>
+              <option>Global Books & More</option>
+              <option>LearnTech Solutions</option>
+              <option>Scientific Publishers</option>
+            </select>
+            <select id="invoiceDepartment" class="vendor-filter-select">
+              <option value="">All Departments</option>
+              <option>Library Services</option>
+              <option>Collections</option>
+              <option>Digital Assets</option>
+              <option>Administration</option>
+            </select>
+            <input id="invoiceDateRange" class="vendor-filter-select" placeholder="From - To">
+            <button class="vendor-btn-export invoice-clear-btn" id="clearInvoiceFilters">Clear Filters</button>
+          </div>
+
+          <div class="vendor-table-card">
+            <table class="vendor-table invoice-table">
+              <thead>
+                <tr>
+                  <th>Invoice No.</th>
+                  <th>PO Number</th>
+                  <th>Vendor</th>
+                  <th>Invoice Date</th>
+                  <th>Due Date</th>
+                  <th>Invoice Amount</th>
+                  <th>Paid Amount</th>
+                  <th>Balance Amount</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="invoiceRows">
+                <tr><td colspan="10" class="vendor-table-empty">Loading invoices...</td></tr>
+              </tbody>
+            </table>
+            <div class="vendor-pagination" id="invoicePagination"></div>
+          </div>
+
+          <div class="invoice-summary-strip" id="invoiceSummaryStrip"></div>
+        </section>
+
+        <section class="ea-card vendor-section" data-section="contracts">
+          <div class="vendor-section-header contract-section-header">
+            <div>
+              <h2>Contracts</h2>
+              <p>Manage vendor contracts, terms, validity, renewals, and compliance.</p>
+            </div>
+            <div class="vendor-filter-actions">
+              <button class="vendor-btn-export" id="exportContractCsv" title="Export CSV">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export CSV
+              </button>
+              <button class="vendor-btn-new" data-modal="contract">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                New Contract
+              </button>
+            </div>
+          </div>
+
+          <div class="vendor-stats-grid" id="contractStatsGrid"></div>
+
+          <div class="vendor-filter-bar contract-filter-bar">
+            <div class="vendor-search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="contractQuery" placeholder="Search contracts by title, vendor, status...">
+            </div>
+            <select id="contractStatus" class="vendor-filter-select">
+              <option value="">All Statuses</option>
+              <option value="ACTIVE">Active</option>
+              <option value="EXPIRING_SOON">Expiring Soon</option>
+              <option value="EXPIRED">Expired</option>
+            </select>
+            <select id="contractVendor" class="vendor-filter-select">
+              <option value="">All Vendors</option>
+              <option>Book Supply India Pvt. Ltd.</option>
+              <option>Global Books & More</option>
+              <option>LearnTech Solutions</option>
+              <option>Scientific Publishers</option>
+              <option>Star Library Supplies</option>
+              <option>E-Digital Resources</option>
+              <option>Newage Reading World</option>
+            </select>
+            <select id="contractDepartment" class="vendor-filter-select">
+              <option value="">All Departments</option>
+              <option>Collections</option>
+              <option>IT Services</option>
+              <option>Library Services</option>
+              <option>Administration</option>
+            </select>
+            <select id="contractCategory" class="vendor-filter-select">
+              <option value="">All Categories</option>
+              <option>Digital Resources</option>
+              <option>Software</option>
+              <option>Periodicals</option>
+              <option>Hardware</option>
+              <option>Supplies</option>
+              <option>Maintenance</option>
+            </select>
+            <button class="vendor-btn-export contract-clear-btn" id="clearContractFilters">Clear Filters</button>
+          </div>
+
+          <div class="vendor-table-card">
+            <table class="vendor-table contract-table">
+              <thead>
+                <tr>
+                  <th>Contract ID</th>
+                  <th>Contract Title</th>
+                  <th>Vendor</th>
+                  <th>Department</th>
+                  <th>Start Date</th>
+                  <th>End Date</th>
+                  <th>Value (₹)</th>
+                  <th>Status</th>
+                  <th>Renewal Reminder</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="contractRows">
+                <tr><td colspan="10" class="vendor-table-empty">Loading contracts...</td></tr>
+              </tbody>
+            </table>
+            <div class="vendor-pagination" id="contractPagination"></div>
+          </div>
+
+          <div class="contract-summary-strip" id="contractSummaryStrip"></div>
+        </section>
+
+        <section class="ea-card vendor-section" data-section="budget">
+          <div class="vendor-section-header budget-section-header">
+            <div>
+              <h2>Budgets</h2>
+              <p>Plan, allocate, monitor, and analyze procurement budgets across departments and categories.</p>
+            </div>
+            <div class="vendor-filter-actions">
+              <button class="vendor-btn-export" id="exportBudgetCsv" title="Export CSV">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export CSV
+              </button>
+              <button class="vendor-btn-new" data-modal="budget">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Create Budget
+              </button>
+            </div>
+          </div>
+
+          <div class="vendor-stats-grid" id="budgetStatsGrid"></div>
+
+          <div class="budget-analytics-grid">
+            <article class="budget-chart-card">
+              <h3>Budget Utilization Overview</h3>
+              <div class="budget-donut-layout" id="budgetUtilizationOverview"></div>
+            </article>
+            <article class="budget-chart-card">
+              <div class="budget-chart-head">
+                <h3>Budget vs Actual (Monthly)</h3>
+                <div class="budget-chart-legend">
+                  <span><i class="legend-dot allocated"></i>Allocated Budget</span>
+                  <span><i class="legend-dot spent"></i>Actual Spent</span>
+                  <span><i class="legend-dot committed"></i>Committed</span>
+                </div>
+              </div>
+              <div class="budget-monthly-chart" id="budgetMonthlyChart"></div>
+            </article>
+          </div>
+
+          <div class="vendor-filter-bar budget-filter-bar">
+            <div class="vendor-search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="budgetQuery" placeholder="Search budgets by name, department, category...">
+            </div>
+            <select id="budgetDepartment" class="vendor-filter-select">
+              <option value="">All Departments</option>
+              <option>Collections</option>
+              <option>IT Services</option>
+              <option>Administration</option>
+              <option>Research</option>
+              <option>HR</option>
+            </select>
+            <select id="budgetCategory" class="vendor-filter-select">
+              <option value="">All Categories</option>
+              <option>Books & E-Resources</option>
+              <option>IT & Software</option>
+              <option>Infrastructure</option>
+              <option>Maintenance</option>
+              <option>Research Support</option>
+              <option>Training</option>
+              <option>Contingency</option>
+            </select>
+            <select id="budgetStatus" class="vendor-filter-select">
+              <option value="">All Status</option>
+              <option value="ACTIVE">Active</option>
+              <option value="OVER_BUDGET">Over Budget</option>
+              <option value="CLOSED">Closed</option>
+            </select>
+            <input id="budgetYear" class="vendor-filter-select" value="2025" placeholder="2025">
+            <button class="vendor-btn-export budget-clear-btn" id="clearBudgetFilters">Clear Filters</button>
+          </div>
+
+          <div class="vendor-table-card">
+            <table class="vendor-table budget-table">
+              <thead>
+                <tr>
+                  <th>Budget ID</th>
+                  <th>Budget Name</th>
+                  <th>Department</th>
+                  <th>Category</th>
+                  <th>Total Budget (₹)</th>
+                  <th>Allocated (₹)</th>
+                  <th>Spent (₹)</th>
+                  <th>Available (₹)</th>
+                  <th>Utilization</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="budgetRows">
+                <tr><td colspan="11" class="vendor-table-empty">Loading budgets...</td></tr>
+              </tbody>
+            </table>
+            <div class="vendor-pagination" id="budgetPagination"></div>
+          </div>
+        </section>
+
+        <section class="ea-card vendor-section" data-section="reports">
+          <div class="vendor-section-header report-section-header">
+            <div>
+              <h2>Reports</h2>
+              <p>Generate, analyze, and export procurement reports and insights.</p>
+            </div>
+            <div class="vendor-filter-actions">
+              <button class="vendor-btn-new" data-modal="report">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Create Custom Report
+              </button>
+            </div>
+          </div>
+
+          <div class="vendor-stats-grid" id="reportStatsGrid"></div>
+
+          <div class="report-analytics-grid">
+            <article class="report-chart-card report-line-card">
+              <h3>Reports Generated (Last 6 Months)</h3>
+              <div class="report-line-chart" id="reportLineChart"></div>
+            </article>
+            <article class="report-chart-card">
+              <h3>Reports by Category</h3>
+              <div class="report-category-layout" id="reportCategoryChart"></div>
+            </article>
+            <article class="report-chart-card">
+              <div class="report-download-head">
+                <h3>Top Report Downloads</h3>
+                <button class="report-link-btn" type="button">View all</button>
+              </div>
+              <div class="report-download-list" id="topReportDownloads"></div>
+            </article>
+          </div>
+
+          <div class="vendor-filter-bar report-filter-bar">
+            <div class="report-tabs" id="reportTabs">
+              <button class="active" data-report-category="">All Reports</button>
+              <button data-report-category="Financial">Financial</button>
+              <button data-report-category="Procurement">Procurement</button>
+              <button data-report-category="Inventory">Inventory</button>
+              <button data-report-category="Vendor">Vendor</button>
+              <button data-report-category="Compliance">Compliance</button>
+            </div>
+            <select id="reportDepartment" class="vendor-filter-select">
+              <option value="">All Departments</option>
+              <option>Collections</option>
+              <option>IT Services</option>
+              <option>Administration</option>
+              <option>Procurement</option>
+            </select>
+            <select id="reportStatus" class="vendor-filter-select">
+              <option value="">All Status</option>
+              <option value="SCHEDULED">Scheduled</option>
+              <option value="ON_DEMAND">On Demand</option>
+            </select>
+            <input id="reportDateRange" class="vendor-filter-select" placeholder="From - To">
+            <button class="vendor-btn-export report-clear-btn" id="clearReportFilters">Clear Filters</button>
+          </div>
+
+          <div class="vendor-table-card">
+            <div class="report-table-scroll">
+              <table class="vendor-table report-table">
+                <thead>
+                  <tr>
+                    <th>Report Name</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Generated By</th>
+                    <th>Last Generated</th>
+                    <th>Frequency</th>
+                    <th>Format</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="reportRows">
+                  <tr><td colspan="9" class="vendor-table-empty">Loading reports...</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="vendor-pagination" id="reportPagination"></div>
+          </div>
+        </section>
+
+        <section class="ea-card vendor-section" data-section="notifications">
+          <div class="vendor-section-header notification-section-header">
+            <div>
+              <h2>Notifications</h2>
+              <p>Stay updated with important alerts, tasks, and system notifications.</p>
+            </div>
+            <div class="vendor-filter-actions">
+              <button class="vendor-btn-export" id="markNotificationsRead" title="Mark all as read">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                Mark all as read
+              </button>
+              <select id="notificationFilter" class="vendor-filter-select notification-filter-select">
+                <option value="">All Notifications</option>
+                <option value="UNREAD">Unread</option>
+                <option value="IMPORTANT">Important</option>
+                <option value="ARCHIVED">Archived</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="vendor-stats-grid" id="notificationStatsGrid"></div>
+
+          <div class="notification-layout-grid">
+            <article class="notification-list-card">
+              <h3>Recent Notifications</h3>
+              <div class="notification-list" id="notificationList"></div>
+              <button class="notification-view-all" type="button">View all notifications</button>
+            </article>
+
+            <aside class="notification-side-stack">
+              <article class="notification-side-card">
+                <div class="notification-side-head">
+                  <h3>Notification Channels</h3>
+                  <button type="button">Manage</button>
+                </div>
+                <div class="notification-channel-list" id="notificationChannels"></div>
+              </article>
+
+              <article class="notification-side-card">
+                <div class="notification-side-head">
+                  <h3>Notification Preferences</h3>
+                  <button type="button">Manage</button>
+                </div>
+                <div class="notification-pref-list" id="notificationPreferences"></div>
+              </article>
+
+              <article class="notification-side-card">
+                <h3>Quick Actions</h3>
+                <div class="notification-action-list" id="notificationActions"></div>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="ea-card vendor-section" data-section="profile">
+          <div class="profile-page-header">
+            <h2>My Profile</h2>
+            <p>View and manage your personal information and account settings.</p>
+          </div>
+
+          <div class="profile-hero-card">
+            <div class="profile-identity">
+              <div class="profile-avatar-large">KY<span></span></div>
+              <div class="profile-identity-main">
+                <h3 data-profile-name>Koram Yashwanth Reddy</h3>
+                <span class="profile-role-pill">PROCUREMENT_MANAGER</span>
+                <div class="profile-contact-list">
+                  <span><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 7l8 6 8-6"/></svg><em data-profile-email>koramyashwanthreddy@librarypms.com</em></span>
+                  <span><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.08 5.18 2 2 0 0 1 5.06 3h3a2 2 0 0 1 2 1.72c.12.91.33 1.8.62 2.65a2 2 0 0 1-.45 2.11L9 10.7a16 16 0 0 0 4.3 4.3l1.22-1.23a2 2 0 0 1 2.11-.45c.85.29 1.74.5 2.65.62A2 2 0 0 1 22 16.92z"/></svg><em>+91 98765 43210</em></span>
+                  <span><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><em>Hyderabad, Telangana, India</em></span>
+                </div>
+                <button class="vendor-btn-export profile-edit-btn" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  Edit Profile
+                </button>
+              </div>
+            </div>
+
+            <div class="profile-meta-grid">
+              <div class="profile-meta-item"><div class="report-file-icon blue"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg></div><div><strong>Employee ID</strong><span>EMP-PR-00056</span></div></div>
+              <div class="profile-meta-item"><div class="report-file-icon blue"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg></div><div><strong>Department</strong><span>Procurement</span></div></div>
+              <div class="profile-meta-item"><div class="report-file-icon blue"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><div><strong>Designation</strong><span>Procurement Manager</span></div></div>
+              <div class="profile-meta-item"><div class="report-file-icon blue"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><strong>Reporting To</strong><span>System Admin</span></div></div>
+              <div class="profile-meta-item"><div class="report-file-icon blue"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><strong>Role</strong><span>PROCUREMENT_MANAGER</span></div></div>
+              <div class="profile-meta-item"><div class="report-file-icon blue"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div><strong>Member Since</strong><span>15 Jan 2024</span></div></div>
+              <div class="profile-meta-item"><div class="report-file-icon blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><strong>Last Login</strong><span>24 May 2025, 10:32 AM</span></div></div>
+              <div class="profile-meta-item"><div class="report-file-icon green"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div><div><strong>Status</strong><span class="v-status active">Active</span></div></div>
+            </div>
+          </div>
+
+          <div class="profile-tabs">
+            <button class="active"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg>Personal Information</button>
+            <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-2.83 2.83-.06-.06a1.65 1.65 0 0 0-1.82-.33"/></svg>Account Settings</button>
+            <button><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Security</button>
+            <button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24"/></svg>Preferences</button>
+            <button><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Sessions</button>
+            <button><svg viewBox="0 0 24 24"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/></svg>Activity Log</button>
+          </div>
+
+          <div class="profile-content-grid">
+            <article class="profile-form-card">
+              <h3>Personal Information</h3>
+              <form class="profile-form-grid">
+                <label>Full Name<input class="ea-input" id="profileFullName" value="Koram Yashwanth Reddy"></label>
+                <label>Email Address<input class="ea-input" id="profileEmailInput" value="koramyashwanthreddy@librarypms.com"></label>
+                <label>Phone Number<input class="ea-input" value="+91 98765 43210"></label>
+                <label>Alternate Email (Optional)<input class="ea-input" value="koram.yashwanth@gmail.com"></label>
+                <label class="profile-third">Date of Birth<input class="ea-input" value="14 Aug 2001"></label>
+                <label class="profile-third">Gender<select class="ea-input"><option>Male</option><option>Female</option><option>Other</option></select></label>
+                <label class="profile-third">Location<input class="ea-input" value="Hyderabad, Telangana, India"></label>
+                <label class="profile-span-all">Address<input class="ea-input" value="Hitech City, Hyderabad, Telangana, India - 500081"></label>
+                <div class="profile-span-all"><button class="vendor-btn-new" type="button" id="saveProfileButton"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>Save Changes</button></div>
+              </form>
+            </article>
+
+            <aside class="profile-side-stack">
+              <article class="profile-side-card">
+                <div class="profile-card-head"><h3>Roles and Permissions</h3><button type="button">View all</button></div>
+                <div class="profile-role-card"><div class="report-file-icon blue"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><strong>PROCUREMENT_MANAGER <span class="v-status active">Primary</span></strong><p>Full access to procurement operations and vendor management.</p></div></div>
+                <div class="profile-permission-grid">
+                  <div><div class="report-file-icon blue"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div><strong>36</strong><span>Permissions</span></div>
+                  <div><div class="report-file-icon purple"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div><strong>8</strong><span>Modules</span></div>
+                  <div><div class="report-file-icon green"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M9 12l2 2 4-4"/></svg></div><strong>All</strong><span>Access Level</span></div>
+                </div>
+              </article>
+              <article class="profile-side-card">
+                <div class="profile-card-head"><h3>Account Activity Summary</h3><button type="button">View all</button></div>
+                <div class="profile-activity-list" id="profileActivityList"></div>
+                <button class="notification-view-all" type="button">View all activity</button>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="ea-card vendor-section" data-section="settings">
+          <div class="settings-page-header">
+            <div>
+              <h2>Settings</h2>
+              <p>Manage system preferences and configurations.</p>
+            </div>
+            <button class="vendor-btn-export" id="resetSettingsButton" type="button">
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              Reset to Default
+            </button>
+          </div>
+
+          <div class="settings-layout-grid">
+            <aside class="settings-left-stack">
+              <article class="settings-category-card">
+                <h3>Settings Categories</h3>
+                <div class="settings-category-list" id="settingsCategoryList">
+                  <button class="active" data-settings-tab="general"><span class="report-file-icon blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82"/></svg></span><strong>General Settings</strong><em>System name, locale, timezone</em></button>
+                  <button data-settings-tab="library"><span class="report-file-icon blue"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg></span><strong>Library Settings</strong><em>Library details, branches, policies</em></button>
+                  <button data-settings-tab="users"><span class="report-file-icon blue"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span><strong>Users & Roles</strong><em>User management and permissions</em></button>
+                  <button data-settings-tab="circulation"><span class="report-file-icon blue"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><strong>Circulation Settings</strong><em>Issue rules, due dates, fines</em></button>
+                  <button data-settings-tab="acquisition"><span class="report-file-icon blue"><svg viewBox="0 0 24 24"><path d="M6 2h12v20H6z"/><path d="M9 6h6M9 10h6M9 14h4"/></svg></span><strong>Acquisition Settings</strong><em>Vendors, procurement, approvals</em></button>
+                  <button data-settings-tab="email"><span class="report-file-icon blue"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><strong>Email & Notifications</strong><em>SMTP, templates, notification rules</em></button>
+                  <button data-settings-tab="security"><span class="report-file-icon blue"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><strong>Security Settings</strong><em>Passwords, 2FA, session settings</em></button>
+                  <button data-settings-tab="backup"><span class="report-file-icon blue"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5-5 5 5"/><path d="M12 5v12"/></svg></span><strong>Backup & Restore</strong><em>Backup schedule, restore data</em></button>
+                  <button data-settings-tab="integrations"><span class="report-file-icon blue"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><strong>Integrations</strong><em>Third-party services and APIs</em></button>
+                  <button data-settings-tab="preferences"><span class="report-file-icon blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24"/></svg></span><strong>System Preferences</strong><em>UI, language, date & time formats</em></button>
+                  <button data-settings-tab="logs"><span class="report-file-icon blue"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><strong>Logs & Audit</strong><em>Activity logs and audit trails</em></button>
+                </div>
+              </article>
+              <article class="settings-help-card">
+                <h3>Need Help?</h3>
+                <p>Check our documentation or contact support for assistance.</p>
+                <button class="vendor-btn-export" type="button" data-section-jump="support">Go to Support <span>↗</span></button>
+              </article>
+            </aside>
+
+            <article class="settings-main-card">
+              <div class="settings-main-head">
+                <div>
+                  <h3 id="settingsPanelTitle">General Settings</h3>
+                  <p id="settingsPanelSubtitle">Configure basic system settings and preferences.</p>
+                </div>
+                <button class="vendor-btn-new" id="saveSettingsButton" type="button">
+                  <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>
+                  Save Changes
+                </button>
+              </div>
+
+              <div class="settings-panel active" data-settings-panel="general">
+                <div class="settings-group"><h4>System Information</h4><div class="settings-form-grid"><label>System Name<input class="ea-input" value="Library Management System"></label><label>System Short Name<input class="ea-input" value="Library PMS"></label><label>Version<input class="ea-input" value="v1.0.0"></label><label>Organization Name<input class="ea-input" value="Loyola Academy Library"></label><label>Organization Email<input class="ea-input" value="library@loyola.edu.in"></label><label>Organization Phone<input class="ea-input" value="+91 40 1234 5678"></label></div></div>
+                <div class="settings-group"><h4>Locale & Regional Settings</h4><div class="settings-form-grid settings-four"><label>Language<select class="ea-input"><option>English (India)</option></select></label><label>Date Format<select class="ea-input"><option>DD MMM YYYY (25 May 2025)</option></select></label><label>Time Format<select class="ea-input"><option>12 Hour (hh:mm AM/PM)</option></select></label><label>Timezone<select class="ea-input"><option>(GMT +05:30) Asia/Kolkata</option></select></label></div></div>
+                <div class="settings-group"><h4>Financial Settings</h4><div class="settings-form-grid settings-four"><label>Currency<select class="ea-input"><option>INR - Indian Rupee (₹)</option></select></label><label>Currency Symbol Position<select class="ea-input"><option>Before Amount (₹100.00)</option></select></label><label>Decimal Places<select class="ea-input"><option>2</option></select></label><label>Thousands Separator<span class="settings-toggle on" data-toggle-setting></span></label></div></div>
+                <div class="settings-group"><h4>System Preferences</h4><div class="settings-toggle-grid"><label><span><strong>Enable System Maintenance Mode</strong><em>System will be unavailable for users</em></span><span class="settings-toggle" data-toggle-setting></span></label><label><span><strong>Allow Public Member Registration</strong><em>Members can self-register</em></span><span class="settings-toggle on" data-toggle-setting></span></label><label><span><strong>Email Verification for New Users</strong><em>Verify email during registration</em></span><span class="settings-toggle on" data-toggle-setting></span></label><label><span><strong>Enable Two-Factor Authentication</strong><em>Add extra security for users</em></span><span class="settings-toggle" data-toggle-setting></span></label></div></div>
+                <div class="settings-group"><h4>Session Settings</h4><div class="settings-form-grid settings-four"><label>Session Timeout (Minutes)<input class="ea-input" value="30"></label><label>Idle Timeout Warning (Minutes)<input class="ea-input" value="5"></label><label>Maximum Login Attempts<input class="ea-input" value="5"></label><label>Lockout Duration (Minutes)<input class="ea-input" value="15"></label></div></div>
+                <div class="settings-group"><h4>File & Upload Settings</h4><div class="settings-form-grid settings-four"><label>Maximum Upload Size<select class="ea-input"><option>10 MB</option></select></label><label>Allowed File Types<input class="ea-input" value="pdf, doc, docx, xls, xlsx, jpg, png"></label><label>Storage Location<select class="ea-input"><option>Local Storage</option></select></label><label>Preview Files Online<span class="settings-toggle on" data-toggle-setting></span></label></div></div>
+              </div>
+
+              <div class="settings-panel" data-settings-panel="library"></div>
+              <div class="settings-panel" data-settings-panel="users"></div>
+              <div class="settings-panel" data-settings-panel="circulation"></div>
+              <div class="settings-panel" data-settings-panel="acquisition"></div>
+              <div class="settings-panel" data-settings-panel="email"></div>
+              <div class="settings-panel" data-settings-panel="security"></div>
+              <div class="settings-panel" data-settings-panel="backup"></div>
+              <div class="settings-panel" data-settings-panel="integrations"></div>
+              <div class="settings-panel" data-settings-panel="preferences"></div>
+              <div class="settings-panel" data-settings-panel="logs"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="ea-card vendor-section" data-section="support">
+          <div class="support-section-header">
+            <div>
+              <h2>Support Center</h2>
+              <p>We're here to help! Find answers, submit requests, and track your support tickets.</p>
+            </div>
+            <button class="vendor-btn-new" type="button" data-modal="support">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              New Support Ticket
+            </button>
+          </div>
+
+          <div class="support-layout-grid">
+            <div class="support-main-stack">
+              <article class="support-card">
+                <div class="support-card-head support-card-head-compact">
+                  <div>
+                    <h3>How can we help you?</h3>
+                    <p>Choose an option below to get started.</p>
+                  </div>
+                </div>
+                <div class="support-option-grid">
+                  <button class="support-option-card" type="button" data-modal="support">
+                    <span class="report-file-icon blue"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg></span>
+                    <span><strong>Submit a Ticket</strong><em>Report an issue or request help from our support team.</em></span>
+                    <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+                  </button>
+                  <button class="support-option-card" type="button" data-support-toast="Knowledge base opened">
+                    <span class="report-file-icon green"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg></span>
+                    <span><strong>Knowledge Base</strong><em>Search our articles and guides for quick answers.</em></span>
+                    <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+                  </button>
+                  <button class="support-option-card" type="button" data-support-toast="Video tutorials opened">
+                    <span class="report-file-icon purple"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span>
+                    <span><strong>Video Tutorials</strong><em>Watch step-by-step videos to learn the system.</em></span>
+                    <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+                  </button>
+                  <button class="support-option-card" type="button" data-support-toast="System status is operational">
+                    <span class="report-file-icon orange"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+                    <span><strong>System Status</strong><em>Check the current status of our system and services.</em></span>
+                    <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+                  </button>
+                </div>
+              </article>
+
+              <article class="support-card">
+                <div class="support-card-head">
+                  <h3>Your Ticket Summary</h3>
+                  <select class="notification-filter-select" id="supportPeriod"><option>All Time</option><option>This Month</option><option>This Week</option></select>
+                </div>
+                <div class="vendor-stats-grid" id="supportStatsGrid"></div>
+              </article>
+
+              <article class="support-card support-ticket-card">
+                <div class="support-card-head">
+                  <h3>Recent Support Tickets</h3>
+                  <button type="button" class="notification-view-all support-inline-link" data-support-toast="All support tickets opened">View All Tickets</button>
+                </div>
+                <div class="vendor-table-card support-table-card">
+                  <table class="vendor-table">
+                    <thead>
+                      <tr>
+                        <th>Ticket ID</th>
+                        <th>Subject</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Last Updated</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="supportTicketRows"></tbody>
+                  </table>
+                  <div class="vendor-pagination" id="supportTicketPagination"></div>
+                </div>
+              </article>
+            </div>
+
+            <aside class="support-side-stack">
+              <article class="support-side-card">
+                <h3>Contact Support</h3>
+                <p>Our support team is available through multiple channels.</p>
+                <div class="support-contact-list">
+                  <div class="support-contact-row"><span class="report-file-icon blue"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><strong>Email Support</strong><em>support@librarypms.com</em></div></div>
+                  <div class="support-contact-row"><span class="report-file-icon blue"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.77.59 2.61a2 2 0 0 1-.45 2.11L8 9.69a16 16 0 0 0 6.31 6.31l1.25-1.25a2 2 0 0 1 2.11-.45c.84.27 1.71.47 2.61.59A2 2 0 0 1 22 16.92z"/></svg></span><div><strong>Phone Support</strong><em>+91 40 1234 5678<br>(Mon - Fri, 9:00 AM to 6:00 PM IST)</em></div></div>
+                  <div class="support-contact-row"><span class="report-file-icon blue"><svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg></span><div><strong>Live Chat</strong><em>Available during business hours</em></div></div>
+                </div>
+                <button class="vendor-btn-export support-live-btn" type="button" id="startLiveChat"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Start Live Chat</button>
+              </article>
+
+              <article class="support-side-card">
+                <div class="support-side-head"><h3>Knowledge Base</h3></div>
+                <p>Browse our most helpful articles.</p>
+                <div class="support-link-list">
+                  <button type="button" data-support-toast="Getting Started Guide opened"><span>Getting Started Guide</span><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+                  <button type="button" data-support-toast="User Manual opened"><span>User Manual</span><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+                  <button type="button" data-support-toast="FAQs opened"><span>FAQs</span><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+                  <button type="button" data-support-toast="Troubleshooting opened"><span>Troubleshooting</span><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+                  <button type="button" data-support-toast="System Configuration opened"><span>System Configuration</span><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+                </div>
+                <button class="notification-view-all" type="button" data-support-toast="All articles opened">View All Articles</button>
+              </article>
+
+              <article class="support-side-card">
+                <h3>Frequently Asked Questions</h3>
+                <div class="support-faq-list">
+                  <button type="button" data-support-toast="Password reset instructions opened"><span>How do I reset my password?</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                  <button type="button" data-support-toast="New member guide opened"><span>How can I add a new member?</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+                </div>
+                <button class="notification-view-all" type="button" data-support-toast="All FAQs opened">View All FAQs</button>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Bottom Grid (5 equal columns) -->
+        <section class="ea-grid-5" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px;">
+
+        </section>
+
+        <section class="ea-grid-2"></section>
+      </section>
+
+      <footer class="ea-footer">© 2025 Library PMS. All rights reserved.</footer>
+    </main>
+  </div>
+  <div id="procModalRoot"></div>
+  <div class="ea-toast-host" id="procToasts"></div>
+  <script src="js/main.js"></script>
+  <script src="js/procurement-manager.js"></script>
+  <script src="js/support-ui.js"></script>
+</body>
+</html>

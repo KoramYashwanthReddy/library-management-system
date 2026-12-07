@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Portal | Enterprise Library</title>
+  <script>document.documentElement.classList.add('member-hydrating');</script>
+  <style>html.member-hydrating .mem-layout{visibility:hidden;}</style>
+  <link rel="stylesheet" href="css/style.css?v=20260723-member-live-data">
+</head>
+<body data-role-page="MEMBER">
+  <div class="mem-layout">
+    <!-- Sidebar Navigation (Dark Navy) -->
+    <aside class="mem-sidebar" id="memberSidebar">
+      <div class="mem-brand-header">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <div>
+          <div style="font-size:18px; font-weight:800; color:#ffffff; letter-spacing:0.02em; line-height:1;">Library</div>
+          <div style="font-size:10.5px; font-weight:600; color:#64748b; margin-top:2px;">Member Portal</div>
+        </div>
+      </div>
+
+      <nav style="padding:14px 0;" id="memberNav">
+        <button class="mem-nav-item active" data-section-link="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="mem-nav-item" data-section-link="catalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Catalog</span>
+        </button>
+
+        <button class="mem-nav-item" data-section-link="digital">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>Digital Library</span>
+        </button>
+
+        <button class="mem-nav-item" data-section-link="borrowed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>My Borrowed Books</span>
+        </button>
+
+        <button class="mem-nav-item" data-section-link="reservations">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Reservations</span>
+        </button>
+
+        <button class="mem-nav-item" data-section-link="wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>Wishlist</span>
+        </button>
+
+        <button class="mem-nav-item" data-section-link="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Reading History</span>
+        </button>
+
+        <button class="mem-nav-item" data-section-link="downloads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Downloads</span>
+        </button>
+
+        <button class="mem-nav-item" data-section-link="fines">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          <span>Fines</span>
+        </button>
+
+        <button class="mem-nav-item" data-section-link="notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Notifications</span>
+        </button>
+
+        <button class="mem-nav-item" data-section-link="messages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>Messages</span>
+        </button>
+
+        <button class="mem-nav-item" data-section-link="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Profile</span>
+        </button>
+
+        <button class="mem-nav-item" data-section-link="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+        <button class="mem-nav-item" data-section-link="support">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Support</span>
+        </button>
+      </nav>
+
+      <!-- Bottom Sign Out -->
+      <a href="#" data-logout class="mem-signout-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Sign Out</span>
+      </a>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="mem-main">
+      <!-- Topbar Header -->
+      <header class="mem-topbar">
+        <button id="memberMenu" style="background:none; border:none; color:#64748b; cursor:pointer;" aria-label="Toggle Navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <div class="mem-search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="quickSearch" placeholder="Search eBooks, journals, research papers...">
+          <span style="font-size:10.5px; font-weight:700; color:#94a3b8; background:#ffffff; border:1px solid #cbd5e1; padding:2px 6px; border-radius:4px;">Ctrl + K</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:16px;">
+          <div style="position:relative; cursor:pointer;" id="memberNotify">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span style="position:absolute; top:-4px; right:-4px; background:#ef4444; color:#ffffff; font-size:10px; font-weight:800; border-radius:50%; width:16px; height:16px; display:grid; place-items:center;">2</span>
+          </div>
+
+          <div style="width:1px; height:24px; background:#e2e8f0;"></div>
+
+          <div style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+            <div style="text-align:right;">
+              <div style="font-size:13px; font-weight:700; color:#0f172a;" data-user-name>Koram Yashwanth</div>
+              <div style="font-size:11px; color:#64748b; margin-top:-1px;">Member</div>
+            </div>
+            <div style="width:32px; height:32px; border-radius:50%; background:#0f172a; color:#ffffff; font-weight:700; font-size:12px; display:grid; place-items:center;">KY</div>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Container Content -->
+      <div class="mem-content">
+        <!-- ==========================================
+             SECTION 1: DASHBOARD PANEL
+             ========================================== -->
+        <div data-mem-section="dashboard">
+          <div class="mem-hero-row">
+            <div>
+              <h1>Welcome back, <span data-user-name>Koram Yashwanth</span>! 👋</h1>
+              <p>Here's an overview of your library activity.</p>
+            </div>
+
+            <div class="mem-id-card">
+              <div>
+                <div class="mem-id-label">Member ID</div>
+                <input class="mem-id-val" id="memberIdInput" readonly value="d32737a1-cd02-4f03-81bc-bb87409c64df">
+              </div>
+              <button id="saveMemberId" style="background:none; border:none; color:#64748b; cursor:pointer;" title="Copy Member ID">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- 6 Stat Summary Cards Grid -->
+          <div class="mem-stats-grid">
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+              <div class="mem-stat-val">2</div>
+              <div class="mem-stat-label">Borrowed Books</div>
+              <div class="mem-stat-sub">Currently borrowed</div>
+            </div>
+
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon orange"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div class="mem-stat-val">1</div>
+              <div class="mem-stat-label">Due Soon</div>
+              <div class="mem-stat-sub">Next 7 days</div>
+            </div>
+
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div class="mem-stat-val">1</div>
+              <div class="mem-stat-label">Reservations</div>
+              <div class="mem-stat-sub">Active reservations</div>
+            </div>
+
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+              <div class="mem-stat-val">0</div>
+              <div class="mem-stat-label">Digital Downloads</div>
+              <div class="mem-stat-sub">This month</div>
+            </div>
+
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon red"><span style="font-size:18px; font-weight:800;">₹</span></div>
+              <div class="mem-stat-val">₹0.00</div>
+              <div class="mem-stat-label">Outstanding Fines</div>
+              <div class="mem-stat-sub">Total due</div>
+            </div>
+
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+              <div class="mem-stat-val">0</div>
+              <div class="mem-stat-label">Wishlist Items</div>
+              <div class="mem-stat-sub">Saved for later</div>
+            </div>
+          </div>
+
+          <div id="memberKpis" class="hidden"></div>
+
+          <!-- Quick Actions Row -->
+          <div class="mem-quick-section">
+            <div style="font-size:15px; font-weight:700; color:#0f172a; display:flex; align-items:center; gap:8px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>Quick Actions</span>
+            </div>
+
+            <div class="mem-quick-grid">
+              <a class="mem-quick-card" data-section-link="catalog">
+                <div class="mem-quick-icon" style="background:#eff6ff; color:#2563eb;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+                <div class="mem-quick-title">Search Catalog</div>
+                <div class="mem-quick-desc">Find books &amp; resources</div>
+              </a>
+              <a class="mem-quick-card" data-section-link="reservations">
+                <div class="mem-quick-icon" style="background:#f0fdf4; color:#16a34a;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+                <div class="mem-quick-title">Reserve Book</div>
+                <div class="mem-quick-desc">Reserve your desired book</div>
+              </a>
+              <a class="mem-quick-card" data-section-link="borrowed">
+                <div class="mem-quick-icon" style="background:#fff7ed; color:#ea580c;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg></div>
+                <div class="mem-quick-title">Renew Book</div>
+                <div class="mem-quick-desc">Extend due date</div>
+              </a>
+              <a class="mem-quick-card" data-section-link="digital">
+                <div class="mem-quick-icon" style="background:#f3e8ff; color:#9333ea;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+                <div class="mem-quick-title">Digital Library</div>
+                <div class="mem-quick-desc">Access e-books &amp; journals</div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Middle 2-Column Grid -->
+          <div class="mem-mid-grid">
+            <div class="mem-card">
+              <div class="mem-card-head">
+                <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> <span>Reading Progress</span></h3>
+              </div>
+              <div class="mem-progress-box">
+                <div class="mem-progress-left">
+                  <div style="display:flex; justify-content:space-between; font-size:12.5px;"><span style="color:#64748b; font-weight:600;">Monthly Goal</span><span style="font-weight:700; color:#0f172a;">2 / 10 books</span></div>
+                  <div class="mem-bar-bg"><div class="mem-bar-fill"></div></div>
+                  <div style="font-size:11.5px; color:#64748b;">Keep reading to achieve your goal!</div>
+                </div>
+                <div class="mem-progress-right">
+                  <div style="font-size:12px; font-weight:600; color:#64748b; margin-bottom:4px;">Reading Streak</div>
+                  <div style="display:flex; align-items:center; justify-content:center; gap:4px;"><span style="font-size:20px;">🔥</span><span style="font-size:24px; font-weight:800; color:#0f172a;">3</span></div>
+                  <div style="font-size:11.5px; color:#64748b; margin-top:2px;">days</div>
+                  <div style="font-size:11px; color:#64748b; margin-top:6px;">Keep it going!</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mem-card">
+              <div class="mem-card-head">
+                <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> <span>Recent Activity</span></h3>
+                <a href="#" style="font-size:12.5px; font-weight:700; color:#2563eb; text-decoration:none;">View All</a>
+              </div>
+              <div>
+                <div class="mem-act-item">
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="mem-act-icon" style="background:#eff6ff; color:#2563eb;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+                    <div style="font-size:13px; font-weight:600; color:#0f172a;">Borrowed "Clean Code"</div>
+                  </div>
+                  <div style="font-size:12px; color:#64748b;">2 days ago</div>
+                </div>
+                <div class="mem-act-item">
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="mem-act-icon" style="background:#f3e8ff; color:#9333ea;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                    <div style="font-size:13px; font-weight:600; color:#0f172a;">Reserved "System Design Interview"</div>
+                  </div>
+                  <div style="font-size:12px; color:#64748b;">3 days ago</div>
+                </div>
+                <div class="mem-act-item">
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="mem-act-icon" style="background:#f0fdf4; color:#16a34a;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+                    <div style="font-size:13px; font-weight:600; color:#0f172a;">Downloaded "Data Structures eBook"</div>
+                  </div>
+                  <div style="font-size:12px; color:#64748b;">5 days ago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom 2-Column Grid -->
+          <div class="mem-bottom-grid">
+            <div class="mem-card">
+              <div class="mem-card-head">
+                <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> <span>Due Soon</span></h3>
+                <a href="#" style="font-size:12.5px; font-weight:700; color:#2563eb; text-decoration:none;">View All</a>
+              </div>
+              <div id="dueSoonList">
+                <div class="mem-due-book-card">
+                  <div class="mem-book-thumb">Clean Code</div>
+                  <div style="flex:1;">
+                    <div style="font-size:14px; font-weight:700; color:#0f172a;">Clean Code</div>
+                    <div style="font-size:12px; color:#64748b;">Robert C. Martin</div>
+                    <div style="font-size:12.5px; font-weight:700; color:#dc2626; margin-top:4px;">Due on 28 May 2025</div>
+                  </div>
+                  <span style="font-size:11.5px; font-weight:700; background:#fff7ed; color:#c2410c; padding:4px 10px; border-radius:99px;">3 days left</span>
+                </div>
+              </div>
+              <button class="btn btn-outline" style="width:100%; border-color:#e2e8f0; font-size:13px; font-weight:600; color:#334155; padding:9px;">View All Due Books</button>
+            </div>
+
+            <div class="mem-card">
+              <div class="mem-card-head">
+                <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> <span>Announcements</span></h3>
+                <a href="#" style="font-size:12.5px; font-weight:700; color:#2563eb; text-decoration:none;">View All</a>
+              </div>
+              <div id="dashboardNotes" style="margin-bottom:16px;">
+                <div class="mem-announcement-item"><div style="font-weight:500; color:#334155; flex:1; padding-right:12px;">Library will remain closed on 25 May 2025 on account of Sunday.</div><div style="font-size:11.5px; color:#94a3b8; white-space:nowrap;">2 days ago</div></div>
+                <div class="mem-announcement-item"><div style="font-weight:500; color:#334155; flex:1; padding-right:12px;">New collection of AI &amp; ML books is now available.</div><div style="font-size:11.5px; color:#94a3b8; white-space:nowrap;">5 days ago</div></div>
+                <div class="mem-announcement-item"><div style="font-weight:500; color:#334155; flex:1; padding-right:12px;">Workshop on Research Writing on 30 May 2025.</div><div style="font-size:11.5px; color:#94a3b8; white-space:nowrap;">1 week ago</div></div>
+              </div>
+              <button class="btn btn-outline" style="width:100%; border-color:#e2e8f0; font-size:13px; font-weight:600; color:#334155; padding:9px;">View All Announcements</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 2: LIBRARY CATALOG PANEL
+             ========================================== -->
+        <div data-mem-section="catalog" class="hidden" data-section="catalog">
+          <div class="sa-breadcrumbs" style="margin-bottom:6px;">Home &nbsp;&gt;&nbsp; <span style="font-weight:600; color:#0f172a;">Catalog</span></div>
+          <div class="mem-hero-row">
+            <div>
+              <h1>Library Catalog</h1>
+              <p>Find books, journals and research papers across the library.</p>
+            </div>
+            <button class="btn btn-outline" id="openAdvancedSearchBtn" style="background:#ffffff; border-color:#e2e8f0; font-size:13px; padding:9px 14px; font-weight:600; color:#334155; display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Advanced Search
+            </button>
+          </div>
+
+          <div class="mem-stats-grid">
+            <div class="mem-stat-card"><div class="mem-stat-icon blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div class="mem-stat-val">12,458</div><div class="mem-stat-label">Total Books</div><div class="mem-stat-sub">All formats</div></div>
+            <div class="mem-stat-card"><div class="mem-stat-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><div class="mem-stat-val">3,245</div><div class="mem-stat-label">eBooks</div><div class="mem-stat-sub">Digital collection</div></div>
+            <div class="mem-stat-card"><div class="mem-stat-icon purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="mem-stat-val">2,824</div><div class="mem-stat-label">Journals</div><div class="mem-stat-sub">Research journals</div></div>
+            <div class="mem-stat-card"><div class="mem-stat-icon purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div class="mem-stat-val">6,389</div><div class="mem-stat-label">Research Papers</div><div class="mem-stat-sub">Academic papers</div></div>
+            <div class="mem-stat-card"><div class="mem-stat-icon blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div><div class="mem-stat-val">48</div><div class="mem-stat-label">Categories</div><div class="mem-stat-sub">Subjects</div></div>
+            <div class="mem-stat-card"><div class="mem-stat-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div class="mem-stat-val">2,156</div><div class="mem-stat-label">Authors</div><div class="mem-stat-sub">In collection</div></div>
+          </div>
+
+          <!-- Main 2-Column Split Section -->
+          <div class="cat-split-grid" style="grid-template-columns: 1fr;">
+            <div class="cat-table-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <div style="font-size:13px; color:#64748b; font-weight:600;">Showing 1 – 10 of 12,458 results</div>
+                <div style="display:flex; gap:12px; align-items:center; position:relative;">
+                  
+                  <!-- Filter Trigger Button -->
+                  <button class="btn btn-outline" id="toggleFiltersBtn" style="padding:6px 14px; font-size:12.5px; font-weight:600; display:flex; align-items:center; gap:6px; background:#ffffff; cursor:pointer;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                    Filters
+                  </button>
+
+                  <!-- Slide-Out Drawer and Backdrop Overlay -->
+                  <div class="ea-modal" id="catalogFiltersBackdrop" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.4); backdrop-filter:blur(4px); z-index:999; transition:opacity 0.25s ease;">
+                    <div class="cat-filter-card" id="catalogFilterCard" style="position:fixed; top:0; right:-380px; width:360px; height:100vh; background:#ffffff; box-shadow:-10px 0 25px rgba(0,0,0,0.1); border-left:1px solid #e2e8f0; padding:28px; z-index:1000; display:flex; flex-direction:column; gap:20px; transition:right 0.25s ease-in-out; border-radius:0;">
+                      
+                      <!-- Drawer Header -->
+                      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f1f5f9; padding-bottom:16px;">
+                        <h3 style="margin:0; font-size:16px; font-weight:750; color:#0f172a; display:flex; align-items:center; gap:8px;">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                          Refine Results
+                        </h3>
+                        <button class="ea-icon-btn" id="closeFiltersBtn" type="button" style="background:transparent; border:none; font-size:24px; color:#64748b; cursor:pointer; padding:4px; line-height:1;">&times;</button>
+                      </div>
+
+                      <!-- Scrollable Filter Content -->
+                      <div style="flex:1; overflow-y:auto; padding-right:4px; display:flex; flex-direction:column; gap:20px;">
+                        <div class="cat-filter-group" style="border-bottom:1px solid #f1f5f9; padding-bottom:16px;">
+                          <div style="font-size:12.5px; font-weight:700; color:#475569; margin-bottom:8px;">Search within results</div>
+                          <div class="mem-search-box" style="width:100%;">
+                            <input type="text" id="bookQuery" placeholder="Type to filter results..." style="font-size:13px; font-family:inherit;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                          </div>
+                        </div>
+                        
+                        <div class="cat-filter-group" style="border-bottom: 1px solid #f1f5f9; padding-bottom: 16px;">
+                          <div class="cat-filter-head" style="font-weight:700; color:#334155; font-size:13.5px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; user-select:none; padding:4px 0;">
+                            <span>Format</span>
+                            <span class="cat-filter-arrow" style="transition:transform 0.2s ease; display:inline-block; font-size:11px;">▲</span>
+                          </div>
+                          <div class="cat-filter-content" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;">
+                            <label class="cat-checkbox-item"><input type="checkbox"> <span>Books (7,245)</span></label>
+                            <label class="cat-checkbox-item"><input type="checkbox"> <span>eBooks (2,156)</span></label>
+                            <label class="cat-checkbox-item"><input type="checkbox"> <span>Journals (1,832)</span></label>
+                            <label class="cat-checkbox-item"><input type="checkbox"> <span>Research Papers (1,225)</span></label>
+                          </div>
+                          <input type="hidden" id="bookFormat" value="">
+                        </div>
+                        
+                        <div class="cat-filter-group" style="border-bottom: 1px solid #f1f5f9; padding-bottom: 16px;">
+                          <div class="cat-filter-head" style="font-weight:700; color:#334155; font-size:13.5px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; user-select:none; padding:4px 0;">
+                            <span>Availability</span>
+                            <span class="cat-filter-arrow" style="transition:transform 0.2s ease; display:inline-block; font-size:11px;">▲</span>
+                          </div>
+                          <div class="cat-filter-content" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;">
+                            <label class="cat-checkbox-item"><input type="checkbox"> <span>Available (3,245)</span></label>
+                            <label class="cat-checkbox-item"><input type="checkbox"> <span>Checked Out (9,213)</span></label>
+                          </div>
+                        </div>
+                        
+                        <div class="cat-filter-group" style="border-bottom: 1px solid #f1f5f9; padding-bottom: 16px;">
+                          <div class="cat-filter-head" style="font-weight:700; color:#334155; font-size:13.5px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; user-select:none; padding:4px 0;">
+                            <span>Subject</span>
+                            <span class="cat-filter-arrow" style="transition:transform 0.2s ease; display:inline-block; font-size:11px;">▲</span>
+                          </div>
+                          <div class="cat-filter-content" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;">
+                            <input class="input" placeholder="Search subject..." style="font-size:12.5px; padding:8px 12px; margin-bottom:8px; width:100%; border-radius:8px; border:1px solid #e2e8f0; outline:none; background:#f8fafc; font-family:inherit;">
+                            <div class="cat-checkbox-list" style="display:flex; flex-direction:column; gap:8px;">
+                              <label class="cat-checkbox-item"><input type="checkbox"> <span>Computer Science (2,156)</span></label>
+                              <label class="cat-checkbox-item"><input type="checkbox"> <span>Engineering (1,845)</span></label>
+                              <label class="cat-checkbox-item"><input type="checkbox"> <span>Management (1,256)</span></label>
+                              <label class="cat-checkbox-item"><input type="checkbox"> <span>Data Science (1,024)</span></label>
+                              <label class="cat-checkbox-item"><input type="checkbox"> <span>Mathematics (932)</span></label>
+                            </div>
+                            <a href="#" style="font-size:12px; font-weight:600; color:#2563eb; text-decoration:none; display:inline-block; margin-top:8px;">+ View More</a>
+                          </div>
+                        </div>
+                        
+                        <div class="cat-filter-group" style="padding-bottom: 16px;">
+                          <div class="cat-filter-head" style="font-weight:700; color:#334155; font-size:13.5px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; user-select:none; padding:4px 0;">
+                            <span>Publication Year</span>
+                            <span class="cat-filter-arrow" style="transition:transform 0.2s ease; display:inline-block; font-size:11px;">▲</span>
+                          </div>
+                          <div class="cat-filter-content" style="margin-top:12px; display:flex; gap:8px;">
+                            <select class="select" style="font-size:12.5px; padding:6px; flex:1; height:38px; border-radius:8px; border:1px solid #e2e8f0; background:#ffffff;"><option>From Year ▾</option></select>
+                            <select class="select" style="font-size:12.5px; padding:6px; flex:1; height:38px; border-radius:8px; border:1px solid #e2e8f0; background:#ffffff;"><option>To Year ▾</option></select>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Fixed Footer -->
+                      <div style="display:flex; gap:12px; border-top:1px solid #f1f5f9; padding-top:20px;">
+                        <button class="btn btn-outline" id="clearAllFiltersBtn" style="flex:1; padding:10px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; background:#ffffff; border:1px solid #cbd5e1; color:#334155; transition:all 0.2s;" onmouseover="this.style.backgroundColor='#f8fafc'" onmouseout="this.style.backgroundColor='#ffffff'">Clear All</button>
+                        <button class="btn btn-primary" id="searchBooks" style="flex:1; padding:10px; border-radius:8px; font-size:13px; font-weight:600; background:#2563eb; border:none; color:#ffffff; cursor:pointer; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); transition:all 0.2s;" onmouseover="this.style.backgroundColor='#1d4ed8'" onmouseout="this.style.backgroundColor='#2563eb'">Apply</button>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <select class="select" style="font-size:12.5px; padding:6px 12px; width:auto;"><option>Sort by: Relevance</option><option>Title A-Z</option><option>Newest First</option></select>
+                  <div style="display:flex; gap:4px;"><button style="width:32px; height:32px; border-radius:6px; border:1px solid #0f172a; background:#0f172a; color:#ffffff; font-size:14px; cursor:pointer;">☰</button><button style="width:32px; height:32px; border-radius:6px; border:1px solid #e2e8f0; background:#ffffff; color:#64748b; font-size:14px; cursor:pointer;">☖</button></div>
+                </div>
+              </div>
+
+              <table class="cat-table">
+                <thead><tr><th>Title &amp; Author</th><th>Format</th><th>Category</th><th>Availability</th><th>Action</th><th style="width:20px;"></th></tr></thead>
+                <tbody id="bookRows">
+                  <tr>
+                    <td><div style="display:flex; gap:12px; align-items:center;"><div class="mem-book-thumb" style="width:40px; height:54px; font-size:8px;">Clean Code</div><div><div style="font-weight:700; color:#0f172a; font-size:14px;">Clean Code</div><div style="font-size:12px; color:#64748b;">Robert C. Martin</div><div style="font-size:11px; color:#94a3b8; margin-top:2px;">ISBN: 978-0132350884</div></div></div></td>
+                    <td><span class="cat-format-badge book">Book</span></td>
+                    <td style="font-size:13px; color:#475569;">Computer Science</td>
+                    <td><div style="font-size:13px; font-weight:700; color:#16a34a; display:flex; align-items:center; gap:6px;">🟢 Available</div><div style="font-size:11.5px; color:#94a3b8; margin-top:2px;"># PLB-10023</div></td>
+                    <td><button class="btn btn-outline" style="padding:6px 14px; font-size:12.5px; font-weight:600;">View Details</button></td>
+                    <td style="color:#94a3b8; cursor:pointer;">⋮</td>
+                  </tr>
+                  <tr>
+                    <td><div style="display:flex; gap:12px; align-items:center;"><div class="mem-book-thumb" style="width:40px; height:54px; font-size:8px; background:#1e293b;">Database Concepts</div><div><div style="font-weight:700; color:#0f172a; font-size:14px;">Database System Concepts</div><div style="font-size:12px; color:#64748b;">Abraham Silberschatz, Henry F. Korth</div><div style="font-size:11px; color:#94a3b8; margin-top:2px;">ISBN: 978-0078022159</div></div></div></td>
+                    <td><span class="cat-format-badge book">Book</span></td>
+                    <td style="font-size:13px; color:#475569;">Computer Science</td>
+                    <td><div style="font-size:13px; font-weight:700; color:#16a34a; display:flex; align-items:center; gap:6px;">🟢 Available</div><div style="font-size:11.5px; color:#94a3b8; margin-top:2px;"># PLB-10045</div></td>
+                    <td><button class="btn btn-outline" style="padding:6px 14px; font-size:12.5px; font-weight:600;">View Details</button></td>
+                    <td style="color:#94a3b8; cursor:pointer;">⋮</td>
+                  </tr>
+                  <tr>
+                    <td><div style="display:flex; gap:12px; align-items:center;"><div class="mem-book-thumb" style="width:40px; height:54px; font-size:8px; background:#4c1d95;">Machine Learning</div><div><div style="font-weight:700; color:#0f172a; font-size:14px;">Introduction to Machine Learning</div><div style="font-size:12px; color:#64748b;">Ethem Alpaydin</div><div style="font-size:11px; color:#94a3b8; margin-top:2px;">ISBN: 978-0262018029</div></div></div></td>
+                    <td><span class="cat-format-badge ebook">eBook</span></td>
+                    <td style="font-size:13px; color:#475569;">Data Science</td>
+                    <td><div style="font-size:13px; font-weight:700; color:#16a34a; display:flex; align-items:center; gap:6px;">🟢 Available</div><div style="font-size:11.5px; color:#94a3b8; margin-top:2px;">Online Access</div></td>
+                    <td><button class="btn btn-outline" style="padding:6px 14px; font-size:12.5px; font-weight:600;">Read Now</button></td>
+                    <td style="color:#94a3b8; cursor:pointer;">⋮</td>
+                  </tr>
+                  <tr>
+                    <td><div style="display:flex; gap:12px; align-items:center;"><div class="mem-book-thumb" style="width:40px; height:54px; font-size:8px; background:#1e3a8a;">Engineering Math</div><div><div style="font-weight:700; color:#0f172a; font-size:14px;">Engineering Mathematics</div><div style="font-size:12px; color:#64748b;">K.A. Stroud</div><div style="font-size:11px; color:#94a3b8; margin-top:2px;">ISBN: 978-8173719550</div></div></div></td>
+                    <td><span class="cat-format-badge book">Book</span></td>
+                    <td style="font-size:13px; color:#475569;">Mathematics</td>
+                    <td><div style="font-size:13px; font-weight:700; color:#dc2626; display:flex; align-items:center; gap:6px;">🔴 Checked Out</div><div style="font-size:11.5px; color:#94a3b8; margin-top:2px;">Due on 28 May 2025</div></td>
+                    <td><button class="btn btn-outline" style="padding:6px 14px; font-size:12.5px; font-weight:600;">Reserve</button></td>
+                    <td style="color:#94a3b8; cursor:pointer;">⋮</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="cat-pagination">
+                <div style="display:flex; gap:6px;"><button class="cat-page-btn">&lt;</button><button class="cat-page-btn active">1</button><button class="cat-page-btn">2</button><button class="cat-page-btn">3</button><button class="cat-page-btn">4</button><button class="cat-page-btn">5</button><span style="padding:4px; color:#94a3b8;">...</span><button class="cat-page-btn" style="width:auto; padding:0 8px;">1,246</button><button class="cat-page-btn">&gt;</button></div>
+                <div style="font-size:12.5px; color:#64748b; display:flex; align-items:center; gap:6px;">Show <select class="select" style="font-size:12px; padding:4px 8px; width:auto;"><option>10</option><option>25</option><option>50</option></select> per page</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 3: DIGITAL LIBRARY PANEL (MOCKUP SPEC)
+             ========================================== -->
+        <div data-mem-section="digital" class="hidden" data-section="digital">
+          <div class="sa-breadcrumbs" style="margin-bottom:6px;">Home &nbsp;&gt;&nbsp; <span style="font-weight:600; color:#0f172a;">Digital Library</span></div>
+          <div class="mem-hero-row">
+            <div>
+              <h1>Digital Library</h1>
+              <p>Access eBooks, journals, research papers and digital resources from anywhere.</p>
+            </div>
+          </div>
+
+          <!-- 6 Stat Summary Cards -->
+          <div class="mem-stats-grid">
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+              <div class="mem-stat-val">3,245</div>
+              <div class="mem-stat-label">eBooks</div>
+              <div class="mem-stat-sub">Available</div>
+            </div>
+
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+              <div class="mem-stat-val">2,824</div>
+              <div class="mem-stat-label">Journals</div>
+              <div class="mem-stat-sub">Available</div>
+            </div>
+
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon orange"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+              <div class="mem-stat-val">6,389</div>
+              <div class="mem-stat-label">Research Papers</div>
+              <div class="mem-stat-sub">Available</div>
+            </div>
+
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+              <div class="mem-stat-val">1,245</div>
+              <div class="mem-stat-label">Multimedia</div>
+              <div class="mem-stat-sub">Available</div>
+            </div>
+
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+              <div class="mem-stat-val">12</div>
+              <div class="mem-stat-label">My Downloads</div>
+              <div class="mem-stat-sub">Items</div>
+            </div>
+
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+              <div class="mem-stat-val">28</div>
+              <div class="mem-stat-label">Saved Items</div>
+              <div class="mem-stat-sub">Items</div>
+            </div>
+          </div>
+
+          <!-- Category Filter Tabs Bar -->
+          <!-- Category Filter Tabs Bar -->
+          <div class="dig-filter-tabs">
+            <input type="hidden" id="digitalType" value="">
+            <button class="dig-tab-btn active" data-asset-type="">All Resources</button>
+            <button class="dig-tab-btn" data-asset-type="EBOOK"><span>📄</span> eBooks</button>
+            <button class="dig-tab-btn" data-asset-type="JOURNAL"><span>📖</span> Journals</button>
+            <button class="dig-tab-btn" data-asset-type="RESEARCH_PAPER"><span>📝</span> Research Papers</button>
+            <button class="dig-tab-btn" data-asset-type="THESIS"><span>🎓</span> Theses</button>
+            <button class="dig-tab-btn" data-asset-type="MULTIMEDIA"><span>🎥</span> Multimedia</button>
+            <button class="dig-tab-btn" data-asset-type="AUDIO_BOOK"><span>🎧</span> Audio Books</button>
+            <button class="dig-tab-btn" data-asset-type="MAGAZINE"><span>📰</span> Magazines</button>
+            <button class="dig-tab-btn" id="openDigitalFiltersBtn" style="margin-left:auto; background:#ffffff; border-color:#e2e8f0; color:#334155; cursor:pointer;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              Filters
+            </button>
+          </div>
+
+          <!-- Featured Collections Section -->
+          <div class="mem-card" style="margin-bottom:28px;">
+            <div class="mem-card-head">
+              <h3>Featured Collections</h3>
+              <div style="display:flex; gap:12px; align-items:center;">
+                <a href="#" style="font-size:12.5px; font-weight:700; color:#2563eb; text-decoration:none;">View All</a>
+                <div style="display:flex; gap:4px;">
+                  <button style="width:28px; height:28px; border-radius:50%; border:1px solid #e2e8f0; background:#ffffff; color:#64748b; font-size:12px; cursor:pointer;">&lt;</button>
+                  <button style="width:28px; height:28px; border-radius:50%; border:1px solid #e2e8f0; background:#ffffff; color:#64748b; font-size:12px; cursor:pointer;">&gt;</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="dig-collections-grid">
+              <!-- Collection 1 -->
+              <div class="dig-collection-card">
+                <div class="dig-collection-icon" style="background:#f3e8ff; color:#9333ea;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="15" x2="22" y2="15"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="15" x2="4" y2="15"/></svg>
+                </div>
+                <div class="dig-collection-title">Artificial Intelligence</div>
+                <div class="dig-collection-desc">Latest research and books on AI and ML</div>
+                <div class="dig-collection-count">128 Items</div>
+              </div>
+
+              <!-- Collection 2 -->
+              <div class="dig-collection-card">
+                <div class="dig-collection-icon" style="background:#f0fdf4; color:#16a34a;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                </div>
+                <div class="dig-collection-title">Computer Science</div>
+                <div class="dig-collection-desc">Popular books and papers in computer science</div>
+                <div class="dig-collection-count">256 Items</div>
+              </div>
+
+              <!-- Collection 3 -->
+              <div class="dig-collection-card">
+                <div class="dig-collection-icon" style="background:#fff7ed; color:#ea580c;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <div class="dig-collection-title">Data Science</div>
+                <div class="dig-collection-desc">Data analysis, statistics and machine learning</div>
+                <div class="dig-collection-count">186 Items</div>
+              </div>
+
+              <!-- Collection 4 -->
+              <div class="dig-collection-card">
+                <div class="dig-collection-icon" style="background:#eff6ff; color:#2563eb;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31L4.75 18.1A2 2 0 0 0 6.47 21h11.06a2 2 0 0 0 1.72-2.9L14 9.31V2"/></svg>
+                </div>
+                <div class="dig-collection-title">Engineering</div>
+                <div class="dig-collection-desc">Engineering concepts and technical documents</div>
+                <div class="dig-collection-count">312 Items</div>
+              </div>
+
+              <!-- Collection 5 -->
+              <div class="dig-collection-card">
+                <div class="dig-collection-icon" style="background:#fdf2f8; color:#db2777;">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+                <div class="dig-collection-title">Management</div>
+                <div class="dig-collection-desc">Business, management and leadership resources</div>
+                <div class="dig-collection-count">154 Items</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recently Added Digital Assets Section -->
+          <div class="cat-table-card">
+            <div class="sa-card-head" style="margin-bottom:16px;">
+              <h3>Recently Added</h3>
+              <a href="#" style="font-size:12.5px; font-weight:700; color:#2563eb; text-decoration:none;">View All</a>
+            </div>
+
+            <table class="cat-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Type</th>
+                  <th>Author</th>
+                  <th>Added On</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                  <th style="width:20px;"></th>
+                </tr>
+              </thead>
+              <tbody id="digitalRows">
+                <tr>
+                  <td>
+                    <div style="display:flex; gap:12px; align-items:center;">
+                      <div class="mem-book-thumb" style="width:40px; height:54px; font-size:8px; background:#1e1b4b;">Deep Learning</div>
+                      <div>
+                        <div style="font-weight:700; color:#0f172a; font-size:14px;">Deep Learning with Python</div>
+                        <div style="font-size:12px; color:#64748b;">A Hands-on Introduction</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="cat-format-badge ebook">eBook</span></td>
+                  <td style="font-size:13px; color:#475569;">Francois Chollet</td>
+                  <td style="font-size:12.5px; color:#64748b;">20 May 2025</td>
+                  <td><div style="font-size:13px; font-weight:700; color:#16a34a; display:flex; align-items:center; gap:6px;">🟢 Available</div></td>
+                  <td><button class="btn btn-outline" style="padding:6px 14px; font-size:12.5px; font-weight:600;">Read Now</button></td>
+                  <td style="color:#94a3b8; cursor:pointer;">⋮</td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div style="display:flex; gap:12px; align-items:center;">
+                      <div class="mem-book-thumb" style="width:40px; height:54px; font-size:8px; background:#065f46;">JMLR Journal</div>
+                      <div>
+                        <div style="font-weight:700; color:#0f172a; font-size:14px;">Journal of Machine Learning Research</div>
+                        <div style="font-size:12px; color:#64748b;">Vol. 26, Issue 1 (2025)</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="cat-format-badge journal">Journal</span></td>
+                  <td style="font-size:13px; color:#475569;">JMLR.org</td>
+                  <td style="font-size:12.5px; color:#64748b;">19 May 2025</td>
+                  <td><div style="font-size:13px; font-weight:700; color:#16a34a; display:flex; align-items:center; gap:6px;">🟢 Available</div></td>
+                  <td><button class="btn btn-outline" style="padding:6px 14px; font-size:12.5px; font-weight:600;">View</button></td>
+                  <td style="color:#94a3b8; cursor:pointer;">⋮</td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div style="display:flex; gap:12px; align-items:center;">
+                      <div class="mem-book-thumb" style="width:40px; height:54px; font-size:8px; background:#1e3a8a;">NLP Introduction</div>
+                      <div>
+                        <div style="font-weight:700; color:#0f172a; font-size:14px;">Natural Language Processing</div>
+                        <div style="font-size:12px; color:#64748b;">An Introduction</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="cat-format-badge ebook">eBook</span></td>
+                  <td style="font-size:13px; color:#475569;">James Allen</td>
+                  <td style="font-size:12.5px; color:#64748b;">18 May 2025</td>
+                  <td><div style="font-size:13px; font-weight:700; color:#16a34a; display:flex; align-items:center; gap:6px;">🟢 Available</div></td>
+                  <td><button class="btn btn-outline" style="padding:6px 14px; font-size:12.5px; font-weight:600;">Read Now</button></td>
+                  <td style="color:#94a3b8; cursor:pointer;">⋮</td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div style="display:flex; gap:12px; align-items:center;">
+                      <div class="mem-book-thumb" style="width:40px; height:54px; font-size:8px; background:#854d0e;">Computer Vision</div>
+                      <div>
+                        <div style="font-weight:700; color:#0f172a; font-size:14px;">Advances in Computer Vision</div>
+                        <div style="font-size:12px; color:#64748b;">Research Paper</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="cat-format-badge orange">Paper</span></td>
+                  <td style="font-size:13px; color:#475569;">Arxiv</td>
+                  <td style="font-size:12.5px; color:#64748b;">17 May 2025</td>
+                  <td><div style="font-size:13px; font-weight:700; color:#16a34a; display:flex; align-items:center; gap:6px;">🟢 Available</div></td>
+                  <td><button class="btn btn-outline" style="padding:6px 14px; font-size:12.5px; font-weight:600;">Download</button></td>
+                  <td style="color:#94a3b8; cursor:pointer;">⋮</td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div style="display:flex; gap:12px; align-items:center;">
+                      <div class="mem-book-thumb" style="width:40px; height:54px; font-size:8px; background:#0284c7;">Data Structures</div>
+                      <div>
+                        <div style="font-weight:700; color:#0f172a; font-size:14px;">Data Structures and Algorithms</div>
+                        <div style="font-size:12px; color:#64748b;">in Python</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="cat-format-badge ebook">eBook</span></td>
+                  <td style="font-size:13px; color:#475569;">Benjamin Baka</td>
+                  <td style="font-size:12.5px; color:#64748b;">16 May 2025</td>
+                  <td><div style="font-size:13px; font-weight:700; color:#16a34a; display:flex; align-items:center; gap:6px;">🟢 Available</div></td>
+                  <td><button class="btn btn-outline" style="padding:6px 14px; font-size:12.5px; font-weight:600;">Read Now</button></td>
+                  <td style="color:#94a3b8; cursor:pointer;">⋮</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="text-align:center; font-size:12.5px; color:#64748b; margin-top:20px; padding-top:16px; border-top:1px solid #f1f5f9;">
+              Showing 1 to 5 of 25 results
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 4: MY BORROWED BOOKS
+             ========================================== -->
+        <div data-mem-section="borrowed" class="hidden">
+          <div class="sa-breadcrumbs" style="margin-bottom:6px;">Home &nbsp;&gt;&nbsp; <span style="font-weight:600; color:#0f172a;">My Borrowed Books</span></div>
+          <div class="mem-hero-row">
+            <div>
+              <h1>My Borrowed Books</h1>
+              <p>View and manage all the books you have borrowed from the library.</p>
+            </div>
+            <button class="btn btn-primary" style="background:#0f172a; padding:9px 18px; font-size:13px; font-weight:700; display:flex; align-items:center; gap:8px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              Renew All Eligible
+            </button>
+          </div>
+
+          <!-- 5 Stat Summary Cards -->
+          <div class="mem-stats-grid" style="grid-template-columns: repeat(5, 1fr);">
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+              <div style="font-size:11.5px; color:#64748b; font-weight:600; margin-bottom:2px;">Total Borrowed</div>
+              <div class="mem-stat-val">4</div>
+              <div class="mem-stat-sub">Books</div>
+            </div>
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon orange"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div style="font-size:11.5px; color:#64748b; font-weight:600; margin-bottom:2px;">Due Soon</div>
+              <div class="mem-stat-val">1</div>
+              <div class="mem-stat-sub">Book</div>
+            </div>
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+              <div style="font-size:11.5px; color:#64748b; font-weight:600; margin-bottom:2px;">Overdue</div>
+              <div class="mem-stat-val">0</div>
+              <div class="mem-stat-sub">Books</div>
+            </div>
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div style="font-size:11.5px; color:#64748b; font-weight:600; margin-bottom:2px;">Eligible for Renewal</div>
+              <div class="mem-stat-val">3</div>
+              <div class="mem-stat-sub">Books</div>
+            </div>
+            <div class="mem-stat-card">
+              <div class="mem-stat-icon purple"><span style="font-size:18px; font-weight:800;">₹</span></div>
+              <div style="font-size:11.5px; color:#64748b; font-weight:600; margin-bottom:2px;">Total Fines</div>
+              <div class="mem-stat-val">₹0.00</div>
+              <div class="mem-stat-sub">Outstanding</div>
+            </div>
+          </div>
+
+          <!-- Tab Filter Bar + Filter Button -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; position:relative;">
+            <input type="hidden" id="loanTabFilter" value="ALL">
+            <input type="hidden" id="loanSearchQuery" value="">
+            <input type="hidden" id="loanStatusFilter" value="ALL">
+            
+            <div class="dig-filter-tabs" id="loanTabs" style="margin-bottom:0; display:flex; gap:4px;">
+              <button class="dig-tab-btn active" data-loan-filter="ALL" style="background:transparent; border:none; border-bottom:2px solid #2563eb; border-radius:0; padding:8px 14px; color:#2563eb; font-weight:700; cursor:pointer;">All Books (0)</button>
+              <button class="dig-tab-btn" data-loan-filter="DUE_SOON" style="background:transparent; border:none; border-bottom:2px solid transparent; border-radius:0; padding:8px 14px; cursor:pointer;">Due Soon (0)</button>
+              <button class="dig-tab-btn" data-loan-filter="RENEWABLE" style="background:transparent; border:none; border-bottom:2px solid transparent; border-radius:0; padding:8px 14px; cursor:pointer;">Eligible for Renewal (0)</button>
+              <button class="dig-tab-btn" data-loan-filter="RETURNED" style="background:transparent; border:none; border-bottom:2px solid transparent; border-radius:0; padding:8px 14px; cursor:pointer;">Returned (0)</button>
+              <button class="dig-tab-btn" data-loan-filter="OVERDUE" style="background:transparent; border:none; border-bottom:2px solid transparent; border-radius:0; padding:8px 14px; cursor:pointer;">Overdue (0)</button>
+            </div>
+            
+            <div style="position:relative;">
+              <button class="btn btn-outline" id="toggleBorrowedFiltersBtn" style="padding:7.5px 14px; font-size:12.5px; font-weight:600; display:flex; align-items:center; gap:6px; border-color:#e2e8f0; color:#334155; cursor:pointer; background:#ffffff; transition:all 0.2s;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                Filter
+              </button>
+              
+              <!-- Dropdown Card -->
+              <div class="cat-filter-card" id="borrowedFilterCard" style="display:none; position:absolute; top:calc(100% + 8px); right:0; width:280px; z-index:150; box-shadow:0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04); background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:20px; text-align:left;">
+                <h4 style="margin:0 0 14px; font-size:13.5px; font-weight:750; color:#0f172a;">Filter Loans</h4>
+                <div style="display:flex; flex-direction:column; gap:14px; margin-bottom:16px;">
+                  <div>
+                    <label style="font-size:12px; font-weight:600; color:#475569; display:block; margin-bottom:6px;">Search Title / ISBN</label>
+                    <input class="input" id="loanSearchInput" placeholder="Type to search..." style="width:100%; height:36px; border-radius:8px; border:1px solid #e2e8f0; padding:0 10px; font-size:13px; outline:none; background:#f8fafc; font-family:inherit;">
+                  </div>
+                  <div>
+                    <label style="font-size:12px; font-weight:600; color:#475569; display:block; margin-bottom:6px;">Circulation Status</label>
+                    <select class="select" id="loanStatusSelect" style="width:100%; height:36px; border-radius:8px; border:1px solid #e2e8f0; padding:0 10px; font-size:13px; outline:none; background:#ffffff; cursor:pointer; font-family:inherit;">
+                      <option value="ALL">Any Status</option>
+                      <option value="ISSUED">Issued / Active</option>
+                      <option value="RETURNED">Returned</option>
+                      <option value="OVERDUE">Overdue</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="display:flex; gap:8px; border-top:1px solid #f1f5f9; padding-top:14px;">
+                  <button class="btn btn-outline" id="clearLoanFiltersBtn" style="flex:1; padding:7px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; background:#ffffff; border:1px solid #cbd5e1; color:#334155; transition:all 0.2s;" onmouseover="this.style.backgroundColor='#f8fafc'" onmouseout="this.style.backgroundColor='#ffffff'">Reset</button>
+                  <button class="btn btn-primary" id="applyLoanFiltersBtn" style="flex:1; padding:7px; border-radius:8px; font-size:12px; font-weight:600; background:#2563eb; color:#ffffff; border:none; cursor:pointer; transition:all 0.2s;" onmouseover="this.style.backgroundColor='#1d4ed8'" onmouseout="this.style.backgroundColor='#2563eb'">Apply</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Borrowed Books Table -->
+          <div class="cat-table-card">
+            <table class="cat-table">
+              <thead>
+                <tr>
+                  <th>Book Details</th>
+                  <th>Borrowed On</th>
+                  <th>Due Date ↓</th>
+                  <th>Status</th>
+                  <th>Renewal</th>
+                  <th>Actions</th>
+                  <th style="width:20px;"></th>
+                </tr>
+              </thead>
+              <tbody id="loanList">
+                <!-- Row 1: Clean Code — DUE SOON -->
+                <tr>
+                  <td>
+                    <div style="display:flex; gap:14px; align-items:center;">
+                      <div class="mem-book-thumb" style="width:48px; height:64px; font-size:7px; border-radius:6px;">Clean Code</div>
+                      <div>
+                        <div style="font-weight:700; color:#0f172a; font-size:14px;">Clean Code</div>
+                        <div style="font-size:12px; color:#64748b;">Robert C. Martin</div>
+                        <div style="font-size:11px; color:#94a3b8; margin-top:3px;">ISBN: 978-0132350884</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div style="font-size:13px; color:#0f172a; font-weight:600;">15 May 2025</div>
+                    <div style="font-size:11.5px; color:#94a3b8;">10:30 AM</div>
+                  </td>
+                  <td>
+                    <div style="font-size:13px; color:#dc2626; font-weight:700;">29 May 2025</div>
+                    <div style="font-size:11.5px; color:#dc2626;">3 days left</div>
+                  </td>
+                  <td><span style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; background:#fff7ed; color:#c2410c; padding:4px 10px; border-radius:4px;">Due Soon</span></td>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      <span style="font-size:12.5px; color:#475569;">Eligible</span>
+                    </div>
+                  </td>
+                  <td>
+                    <button class="btn btn-outline" style="padding:6px 14px; font-size:12px; font-weight:600; display:flex; align-items:center; gap:6px;">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                      Renew
+                    </button>
+                  </td>
+                  <td style="color:#94a3b8; cursor:pointer; font-size:16px;">⋮</td>
+                </tr>
+
+                <!-- Row 2: Database System Concepts — ELIGIBLE -->
+                <tr>
+                  <td>
+                    <div style="display:flex; gap:14px; align-items:center;">
+                      <div class="mem-book-thumb" style="width:48px; height:64px; font-size:7px; background:#1e293b; border-radius:6px;">Database Systems</div>
+                      <div>
+                        <div style="font-weight:700; color:#0f172a; font-size:14px;">Database System Concepts</div>
+                        <div style="font-size:12px; color:#64748b;">Abraham Silberschatz, Henry F. Korth</div>
+                        <div style="font-size:11px; color:#94a3b8; margin-top:3px;">ISBN: 978-0078022159</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div style="font-size:13px; color:#0f172a; font-weight:600;">10 May 2025</div>
+                    <div style="font-size:11.5px; color:#94a3b8;">11:15 AM</div>
+                  </td>
+                  <td>
+                    <div style="font-size:13px; color:#475569;">24 May 2025</div>
+                    <div style="font-size:11.5px; color:#94a3b8;">Due tomorrow</div>
+                  </td>
+                  <td><span style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; background:#f0fdf4; color:#16a34a; padding:4px 10px; border-radius:4px;">Eligible</span></td>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      <span style="font-size:12.5px; color:#475569;">Eligible</span>
+                    </div>
+                  </td>
+                  <td>
+                    <button class="btn btn-outline" style="padding:6px 14px; font-size:12px; font-weight:600; display:flex; align-items:center; gap:6px;">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                      Renew
+                    </button>
+                  </td>
+                  <td style="color:#94a3b8; cursor:pointer; font-size:16px;">⋮</td>
+                </tr>
+
+                <!-- Row 3: Introduction to Machine Learning — ELIGIBLE -->
+                <tr>
+                  <td>
+                    <div style="display:flex; gap:14px; align-items:center;">
+                      <div class="mem-book-thumb" style="width:48px; height:64px; font-size:7px; background:#4c1d95; border-radius:6px;">Machine Learning</div>
+                      <div>
+                        <div style="font-weight:700; color:#0f172a; font-size:14px;">Introduction to Machine Learning</div>
+                        <div style="font-size:12px; color:#64748b;">Ethem Alpaydin</div>
+                        <div style="font-size:11px; color:#94a3b8; margin-top:3px;">ISBN: 978-0262018029</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div style="font-size:13px; color:#0f172a; font-weight:600;">05 May 2025</div>
+                    <div style="font-size:11.5px; color:#94a3b8;">02:45 PM</div>
+                  </td>
+                  <td>
+                    <div style="font-size:13px; color:#475569;">19 May 2025</div>
+                    <div style="font-size:11.5px; color:#dc2626;">Over</div>
+                  </td>
+                  <td><span style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; background:#f0fdf4; color:#16a34a; padding:4px 10px; border-radius:4px;">Eligible</span></td>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                      <span style="font-size:12.5px; color:#475569;">Eligible</span>
+                    </div>
+                  </td>
+                  <td>
+                    <button class="btn btn-outline" style="padding:6px 14px; font-size:12px; font-weight:600; display:flex; align-items:center; gap:6px;">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                      Renew
+                    </button>
+                  </td>
+                  <td style="color:#94a3b8; cursor:pointer; font-size:16px;">⋮</td>
+                </tr>
+
+                <!-- Row 4: Engineering Mathematics — RETURNED -->
+                <tr>
+                  <td>
+                    <div style="display:flex; gap:14px; align-items:center;">
+                      <div class="mem-book-thumb" style="width:48px; height:64px; font-size:7px; background:#1e3a8a; border-radius:6px;">Engineering Math</div>
+                      <div>
+                        <div style="font-weight:700; color:#0f172a; font-size:14px;">Engineering Mathematics</div>
+                        <div style="font-size:12px; color:#64748b;">K.A. Stroud</div>
+                        <div style="font-size:11px; color:#94a3b8; margin-top:3px;">ISBN: 978-8173719550</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div style="font-size:13px; color:#0f172a; font-weight:600;">28 Apr 2025</div>
+                    <div style="font-size:11.5px; color:#94a3b8;">09:20 AM</div>
+                  </td>
+                  <td>
+                    <div style="font-size:13px; color:#475569;">12 May 2025</div>
+                    <div style="font-size:11.5px; color:#16a34a;">Returned</div>
+                  </td>
+                  <td><span style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; background:#f1f5f9; color:#64748b; padding:4px 10px; border-radius:4px;">Returned</span></td>
+                  <td>
+                    <span style="font-size:13px; color:#94a3b8;">—</span>
+                  </td>
+                  <td>
+                    <button class="btn btn-outline" style="padding:6px 14px; font-size:12px; font-weight:600;">View Details</button>
+                  </td>
+                  <td style="color:#94a3b8; cursor:pointer; font-size:16px;">⋮</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Info Banner -->
+            <div style="display:flex; justify-content:space-between; align-items:center; background:#f0f9ff; border:1px solid #bae6fd; border-radius:10px; padding:14px 20px; margin-top:20px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <span style="font-size:13px; color:#0c4a6e; font-weight:500;">Returning a book? Please return it at the library circulation desk.</span>
+              </div>
+              <button class="btn btn-outline" style="padding:7px 14px; font-size:12px; font-weight:600; display:flex; align-items:center; gap:6px; background:#ffffff; border-color:#bae6fd; color:#0369a1;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                View Return History
+              </button>
+            </div>
+
+            <!-- Pagination -->
+            <div class="cat-pagination" style="margin-top:20px;">
+              <div style="font-size:12.5px; color:#64748b; font-weight:600;">Showing 1 to 4 of 4 results</div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <div style="display:flex; gap:4px;">
+                  <button class="cat-page-btn">&lt;</button>
+                  <button class="cat-page-btn active">1</button>
+                  <button class="cat-page-btn">&gt;</button>
+                </div>
+                <div style="font-size:12.5px; color:#64748b; display:flex; align-items:center; gap:6px;">
+                  <select class="select" style="font-size:12px; padding:4px 8px; width:auto;"><option>10</option><option>25</option><option>50</option></select>
+                  per page
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 5: RESERVATIONS
+             ========================================== -->
+        <div data-mem-section="reservations" class="hidden">
+          <div class="sa-breadcrumbs" style="margin-bottom:6px;">Home &nbsp;&gt;&nbsp; <span style="font-weight:600; color:#0f172a;">Reservations</span></div>
+          <div class="mem-hero-row"><div><h1>Reservations</h1><p>View and manage your book reservations.</p></div></div>
+          <div class="mem-stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="mem-stat-card"><div class="mem-stat-icon purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="mem-stat-val">1</div><div class="mem-stat-label">Active Reservations</div><div class="mem-stat-sub">Pending pickup</div></div>
+            <div class="mem-stat-card"><div class="mem-stat-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div><div class="mem-stat-val">8</div><div class="mem-stat-label">Fulfilled</div><div class="mem-stat-sub">All time</div></div>
+            <div class="mem-stat-card"><div class="mem-stat-icon red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="mem-stat-val">2</div><div class="mem-stat-label">Cancelled</div><div class="mem-stat-sub">All time</div></div>
+          </div>
+          <div class="cat-table-card">
+            <div class="sa-card-head" style="margin-bottom:16px;"><h3>Reservation Queue</h3><button class="btn btn-outline" id="loadReservations" style="padding:6px 14px; font-size:12.5px; font-weight:600;">Refresh</button></div>
+            <table class="cat-table">
+              <thead><tr><th>Book</th><th>Reserved On</th><th>Queue Position</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="reservationList">
+                <tr>
+                  <td><div style="display:flex; gap:12px; align-items:center;"><div class="mem-book-thumb" style="width:40px; height:54px; font-size:8px; background:#4c1d95;">System Design</div><div><div style="font-weight:700; color:#0f172a; font-size:14px;">System Design Interview</div><div style="font-size:12px; color:#64748b;">Alex Xu</div></div></div></td>
+                  <td style="font-size:13px; color:#475569;">22 May 2025</td>
+                  <td style="font-size:13px; font-weight:700; color:#0f172a;">#1 in queue</td>
+                  <td><span style="font-size:12px; font-weight:700; background:#eff6ff; color:#2563eb; padding:4px 10px; border-radius:99px;">Waiting</span></td>
+                  <td><button class="btn btn-outline" style="padding:6px 14px; font-size:12.5px; font-weight:600; color:#dc2626; border-color:#fecaca;">Cancel</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 6: WISHLIST
+             ========================================== -->
+        <div data-mem-section="wishlist" class="hidden">
+          <div class="sa-breadcrumbs" style="margin-bottom:6px;">Home &nbsp;&gt;&nbsp; <span style="font-weight:600; color:#0f172a;">Wishlist</span></div>
+          <div class="mem-hero-row"><div><h1>My Wishlist</h1><p>Books and resources you've saved for later.</p></div></div>
+          <div class="cat-table-card">
+            <div class="sa-card-head" style="margin-bottom:16px;"><h3>Saved Items</h3><span style="font-size:12.5px; color:#64748b; font-weight:600;">0 items</span></div>
+            <div id="wishlistList" style="text-align:center; padding:40px 0;">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.5" style="margin:0 auto 12px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <div style="font-size:14px; font-weight:700; color:#64748b; margin-bottom:4px;">Your wishlist is empty</div>
+              <div style="font-size:12.5px; color:#94a3b8;">Browse the catalog and save items you'd like to read later.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 7: READING HISTORY
+             ========================================== -->
+        <div data-mem-section="history" class="hidden">
+          <div class="sa-breadcrumbs" style="margin-bottom:6px;">Home &nbsp;&gt;&nbsp; <span style="font-weight:600; color:#0f172a;">Reading History</span></div>
+          <div class="mem-hero-row"><div><h1>Reading History</h1><p>Track all the books you've read over time.</p></div></div>
+          <div class="mem-stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="mem-stat-card"><div class="mem-stat-icon blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><div class="mem-stat-val">17</div><div class="mem-stat-label">Total Books Read</div><div class="mem-stat-sub">All time</div></div>
+            <div class="mem-stat-card"><div class="mem-stat-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></div><div class="mem-stat-val">2</div><div class="mem-stat-label">This Month</div><div class="mem-stat-sub">May 2025</div></div>
+            <div class="mem-stat-card"><div class="mem-stat-icon purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="mem-stat-val">12 days</div><div class="mem-stat-label">Avg. Reading Time</div><div class="mem-stat-sub">Per book</div></div>
+          </div>
+          <div class="cat-table-card">
+            <div class="sa-card-head" style="margin-bottom:16px;"><h3>History Log</h3></div>
+            <table class="cat-table">
+              <thead><tr><th>Book</th><th>Borrowed</th><th>Returned</th><th>Duration</th><th>Rating</th></tr></thead>
+              <tbody id="historyList">
+                <tr>
+                  <td><div style="display:flex; gap:12px; align-items:center;"><div class="mem-book-thumb" style="width:40px; height:54px; font-size:8px; background:#1e3a8a;">Head First Java</div><div><div style="font-weight:700; color:#0f172a; font-size:14px;">Head First Java</div><div style="font-size:12px; color:#64748b;">Kathy Sierra</div></div></div></td>
+                  <td style="font-size:13px; color:#475569;">01 Apr 2025</td>
+                  <td style="font-size:13px; color:#475569;">20 Apr 2025</td>
+                  <td style="font-size:13px; color:#475569;">19 days</td>
+                  <td style="font-size:14px;">⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex; gap:12px; align-items:center;"><div class="mem-book-thumb" style="width:40px; height:54px; font-size:8px; background:#065f46;">Algorithms</div><div><div style="font-weight:700; color:#0f172a; font-size:14px;">Introduction to Algorithms</div><div style="font-size:12px; color:#64748b;">Thomas H. Cormen</div></div></div></td>
+                  <td style="font-size:13px; color:#475569;">10 Mar 2025</td>
+                  <td style="font-size:13px; color:#475569;">28 Mar 2025</td>
+                  <td style="font-size:13px; color:#475569;">18 days</td>
+                  <td style="font-size:14px;">⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex; gap:12px; align-items:center;"><div class="mem-book-thumb" style="width:40px; height:54px; font-size:8px; background:#854d0e;">Refactoring</div><div><div style="font-weight:700; color:#0f172a; font-size:14px;">Refactoring</div><div style="font-size:12px; color:#64748b;">Martin Fowler</div></div></div></td>
+                  <td style="font-size:13px; color:#475569;">15 Feb 2025</td>
+                  <td style="font-size:13px; color:#475569;">05 Mar 2025</td>
+                  <td style="font-size:13px; color:#475569;">18 days</td>
+                  <td style="font-size:14px;">⭐⭐⭐⭐⭐</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 8: DOWNLOADS
+             ========================================== -->
+        <div data-mem-section="downloads" class="hidden">
+          <div class="sa-breadcrumbs" style="margin-bottom:6px;">Home &nbsp;&gt;&nbsp; <span style="font-weight:600; color:#0f172a;">Downloads</span></div>
+          <div class="mem-hero-row"><div><h1>Digital Downloads</h1><p>Your downloaded eBooks, journals and digital resources.</p></div></div>
+          <div class="cat-table-card">
+            <div class="sa-card-head" style="margin-bottom:16px;"><h3>Download History</h3><span style="font-size:12.5px; color:#64748b; font-weight:600;">12 downloads</span></div>
+            <table class="cat-table">
+              <thead><tr><th>Resource</th><th>Type</th><th>Size</th><th>Downloaded On</th><th>Action</th></tr></thead>
+              <tbody id="downloadList">
+                <tr>
+                  <td><div style="display:flex; gap:12px; align-items:center;"><div class="mem-book-thumb" style="width:40px; height:54px; font-size:8px; background:#1e1b4b;">Data Structures</div><div><div style="font-weight:700; color:#0f172a; font-size:14px;">Data Structures eBook</div><div style="font-size:12px; color:#64748b;">Benjamin Baka</div></div></div></td>
+                  <td><span class="cat-format-badge ebook">eBook</span></td>
+                  <td style="font-size:13px; color:#475569;">14.2 MB</td>
+                  <td style="font-size:12.5px; color:#64748b;">20 May 2025</td>
+                  <td><button class="btn btn-outline" style="padding:6px 14px; font-size:12.5px; font-weight:600;">Re-download</button></td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex; gap:12px; align-items:center;"><div class="mem-book-thumb" style="width:40px; height:54px; font-size:8px; background:#854d0e;">CV Research</div><div><div style="font-weight:700; color:#0f172a; font-size:14px;">Advances in Computer Vision</div><div style="font-size:12px; color:#64748b;">Arxiv</div></div></div></td>
+                  <td><span class="cat-format-badge orange">Paper</span></td>
+                  <td style="font-size:13px; color:#475569;">3.8 MB</td>
+                  <td style="font-size:12.5px; color:#64748b;">17 May 2025</td>
+                  <td><button class="btn btn-outline" style="padding:6px 14px; font-size:12.5px; font-weight:600;">Re-download</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 9: FINES
+             ========================================== -->
+        <div data-mem-section="fines" class="hidden">
+          <div class="sa-breadcrumbs" style="margin-bottom:6px;">Home &nbsp;&gt;&nbsp; <span style="font-weight:600; color:#0f172a;">Fines</span></div>
+          <div class="mem-hero-row"><div><h1>Fines &amp; Payments</h1><p>View outstanding fines and payment history.</p></div></div>
+          <div class="mem-stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="mem-stat-card"><div class="mem-stat-icon green"><span style="font-size:18px; font-weight:800;">₹</span></div><div class="mem-stat-val">₹0.00</div><div class="mem-stat-label">Outstanding Balance</div><div class="mem-stat-sub">Current dues</div></div>
+            <div class="mem-stat-card"><div class="mem-stat-icon blue"><span style="font-size:18px; font-weight:800;">₹</span></div><div class="mem-stat-val">₹150.00</div><div class="mem-stat-label">Total Paid</div><div class="mem-stat-sub">All time</div></div>
+            <div class="mem-stat-card"><div class="mem-stat-icon purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div><div class="mem-stat-val">3</div><div class="mem-stat-label">Transactions</div><div class="mem-stat-sub">Completed</div></div>
+          </div>
+          <div class="cat-table-card">
+            <div class="sa-card-head" style="margin-bottom:16px;"><h3>Fine History</h3><button class="btn btn-outline" id="loadFines" style="padding:6px 14px; font-size:12.5px; font-weight:600;">Refresh</button></div>
+            <table class="cat-table">
+              <thead><tr><th>Description</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody id="fineList">
+                <tr>
+                  <td style="font-size:13px; color:#0f172a; font-weight:600;">Late return – "Head First Java"</td>
+                  <td style="font-size:13px; color:#475569;">₹50.00</td>
+                  <td style="font-size:12.5px; color:#64748b;">22 Apr 2025</td>
+                  <td><span style="font-size:12px; font-weight:700; background:#f0fdf4; color:#16a34a; padding:4px 10px; border-radius:99px;">Paid</span></td>
+                </tr>
+                <tr>
+                  <td style="font-size:13px; color:#0f172a; font-weight:600;">Late return – "Introduction to Algorithms"</td>
+                  <td style="font-size:13px; color:#475569;">₹100.00</td>
+                  <td style="font-size:12.5px; color:#64748b;">30 Mar 2025</td>
+                  <td><span style="font-size:12px; font-weight:700; background:#f0fdf4; color:#16a34a; padding:4px 10px; border-radius:99px;">Paid</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 10: NOTIFICATIONS
+             ========================================== -->
+        <div data-mem-section="notifications" class="hidden">
+          <div class="sa-breadcrumbs" style="margin-bottom:6px;">Home &nbsp;&gt;&nbsp; <span style="font-weight:600; color:#0f172a;">Notifications</span></div>
+          <div class="mem-hero-row"><div><h1>Notifications</h1><p>Stay up to date with library alerts and reminders.</p></div></div>
+          <div class="cat-table-card">
+            <div class="sa-card-head" style="margin-bottom:16px;"><h3>Recent Notifications</h3><button class="btn btn-outline" id="loadNotifications" style="padding:6px 14px; font-size:12.5px; font-weight:600;">Mark All Read</button></div>
+            <div id="notificationList">
+              <div style="display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid #f1f5f9;">
+                <div style="width:36px; height:36px; border-radius:10px; background:#fff7ed; color:#ea580c; display:grid; place-items:center; flex-shrink:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                <div style="flex:1;"><div style="font-size:13.5px; font-weight:700; color:#0f172a;">Book Due Reminder</div><div style="font-size:12.5px; color:#64748b; margin-top:2px;">"Clean Code" is due in 3 days. Please return or renew it.</div></div>
+                <div style="font-size:11.5px; color:#94a3b8; white-space:nowrap;">2 hours ago</div>
+              </div>
+              <div style="display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid #f1f5f9;">
+                <div style="width:36px; height:36px; border-radius:10px; background:#f3e8ff; color:#9333ea; display:grid; place-items:center; flex-shrink:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+                <div style="flex:1;"><div style="font-size:13.5px; font-weight:700; color:#0f172a;">Reservation Ready</div><div style="font-size:12.5px; color:#64748b; margin-top:2px;">"System Design Interview" is now available for pickup at the front desk.</div></div>
+                <div style="font-size:11.5px; color:#94a3b8; white-space:nowrap;">1 day ago</div>
+              </div>
+              <div style="display:flex; gap:14px; align-items:flex-start; padding:14px 0;">
+                <div style="width:36px; height:36px; border-radius:10px; background:#f0fdf4; color:#16a34a; display:grid; place-items:center; flex-shrink:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+                <div style="flex:1;"><div style="font-size:13.5px; font-weight:700; color:#0f172a;">New Digital Resources</div><div style="font-size:12.5px; color:#64748b; margin-top:2px;">15 new eBooks and journals have been added to the Digital Library.</div></div>
+                <div style="font-size:11.5px; color:#94a3b8; white-space:nowrap;">3 days ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 11: MESSAGES
+             ========================================== -->
+        <div data-mem-section="messages" class="hidden">
+          <div class="sa-breadcrumbs" style="margin-bottom:6px;">Home &nbsp;&gt;&nbsp; <span style="font-weight:600; color:#0f172a;">Messages</span></div>
+          <div class="mem-hero-row"><div><h1>Messages</h1><p>Communicate with librarians and library staff.</p></div></div>
+          <div class="cat-table-card">
+            <div class="sa-card-head" style="margin-bottom:16px;"><h3>Inbox</h3><button class="btn btn-primary" style="padding:6px 14px; font-size:12.5px; font-weight:600; background:#0f172a;">+ New Message</button></div>
+            <div style="text-align:center; padding:40px 0;">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.5" style="margin:0 auto 12px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <div style="font-size:14px; font-weight:700; color:#64748b; margin-bottom:4px;">No messages yet</div>
+              <div style="font-size:12.5px; color:#94a3b8;">Start a conversation with the library staff.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 12: PROFILE
+             ========================================== -->
+        <div data-mem-section="profile" class="hidden">
+          <div class="sa-breadcrumbs" style="margin-bottom:6px;">Home &nbsp;&gt;&nbsp; <span style="font-weight:600; color:#0f172a;">Profile</span></div>
+          <div class="mem-hero-row"><div><h1>My Profile</h1><p>View and update your personal information.</p></div></div>
+          <div class="cat-table-card" style="padding: 24px 32px; border-radius: 16px; border: 1px solid #e2e8f0; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+            <div class="sa-card-head" style="margin-bottom:20px; border-bottom: 1px solid #f1f5f9; padding-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+              <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #0f172a;">Personal Information</h3>
+              <div style="display: flex; gap: 12px;">
+                <button class="btn btn-outline" id="loadProfile" style="padding: 8px 16px; font-size: 13px; font-weight: 600; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; cursor: pointer; transition: all 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">Refresh</button>
+                <button class="btn btn-primary" id="openEditProfileBtn" style="padding: 8px 16px; font-size: 13px; font-weight: 600; border-radius: 8px; background: #2563eb; color: #ffffff; border: none; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);">Edit Profile</button>
+              </div>
+            </div>
+            <div id="profileSummary"></div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 13: SETTINGS
+             ========================================== -->
+        <div data-mem-section="settings" class="hidden">
+          <style>
+            .switch-toggle {
+              position: relative;
+              display: inline-block;
+              width: 44px;
+              height: 24px;
+              cursor: pointer;
+              flex-shrink: 0;
+            }
+            .switch-toggle input {
+              opacity: 0;
+              width: 0;
+              height: 0;
+            }
+            .switch-slider {
+              position: absolute;
+              inset: 0;
+              background-color: #cbd5e1;
+              border-radius: 24px;
+              transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .switch-slider:before {
+              position: absolute;
+              content: "";
+              height: 16px;
+              width: 16px;
+              left: 4px;
+              bottom: 4px;
+              background-color: white;
+              border-radius: 50%;
+              transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+              box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+            }
+            .switch-toggle input:checked + .switch-slider {
+              background-color: #2563eb;
+            }
+            .switch-toggle input:checked + .switch-slider:before {
+              transform: translateX(20px);
+            }
+          </style>
+          <div class="sa-breadcrumbs" style="margin-bottom:6px;">Home &nbsp;&gt;&nbsp; <span style="font-weight:600; color:#0f172a;">Settings</span></div>
+          <div class="mem-hero-row"><div><h1>Settings</h1><p>Manage your account preferences and configurations.</p></div></div>
+          <div class="cat-table-card" style="padding: 24px 32px; border-radius: 16px; border: 1px solid #e2e8f0; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+            <div class="sa-card-head" style="margin-bottom:20px; border-bottom: 1px solid #f1f5f9; padding-bottom: 16px;">
+              <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #0f172a;">Preferences</h3>
+            </div>
+            <div style="display:grid; gap:0;">
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid #f1f5f9;">
+                <div>
+                  <strong style="font-size:14px; font-weight:600; color:#0f172a;">Appearance Theme</strong>
+                  <p style="font-size:12.5px; color:#64748b; margin:4px 0 0; line-height:1.5;">Toggle between dark and light interface themes.</p>
+                </div>
+                <button class="btn btn-outline" id="settingsTheme" style="padding: 8px 16px; font-size: 12.5px; font-weight: 600; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; transition: all 0.2s; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">Toggle Theme</button>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid #f1f5f9;">
+                <div>
+                  <strong style="font-size:14px; font-weight:600; color:#0f172a;">Email Notifications</strong>
+                  <p style="font-size:12.5px; color:#64748b; margin:4px 0 0; line-height:1.5;">Receive email alerts for due dates, reservations and announcements.</p>
+                </div>
+                <label class="switch-toggle">
+                  <input type="checkbox" checked>
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid #f1f5f9;">
+                <div>
+                  <strong style="font-size:14px; font-weight:600; color:#0f172a;">SMS Notifications</strong>
+                  <p style="font-size:12.5px; color:#64748b; margin:4px 0 0; line-height:1.5;">Get SMS reminders for important library updates.</p>
+                </div>
+                <label class="switch-toggle">
+                  <input type="checkbox">
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:20px 0;">
+                <div>
+                  <strong style="font-size:14px; font-weight:600; color:#0f172a;">Language</strong>
+                  <p style="font-size:12.5px; color:#64748b; margin:4px 0 0; line-height:1.5;">Set your preferred language for the portal.</p>
+                </div>
+                <select class="select" style="font-size: 13px; padding: 8px 12px; width: 140px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; outline: none; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                  <option>English</option>
+                  <option>Hindi</option>
+                  <option>Telugu</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SECTION 14: SUPPORT
+             ========================================== -->
+        <div data-mem-section="support" class="hidden">
+          <div class="sa-breadcrumbs" style="margin-bottom:6px;">Home &nbsp;&gt;&nbsp; <span style="font-weight:600; color:#0f172a;">Support</span></div>
+          <div class="mem-hero-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9;">
+            <div>
+              <h1 style="margin: 0; font-size: 24px; font-weight: 700; color: #0f172a;">Support Center</h1>
+              <p style="margin: 6px 0 0; color: #64748b; font-size: 14px;">Search help resources, view system uptime status, or submit a support ticket to library staff.</p>
+            </div>
+            <button class="btn btn-primary" id="openSupportTicketBtn" style="padding: 10px 20px; border-radius: 8px; background: #2563eb; color: #ffffff; font-size: 13px; font-weight: 700; border: none; cursor: pointer; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); white-space: nowrap; transition: all 0.2s;">Submit Ticket</button>
+          </div>
+          
+          <div class="cat-table-card" style="padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.02); margin-bottom: 24px;">
+            <div class="sa-card-head" style="margin-bottom:16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px; display:flex; justify-content:space-between; align-items:center; gap:16px;">
+              <h3 style="margin: 0; font-size: 15px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                My Support Tickets
+              </h3>
+              <span id="supportTicketCount" style="font-size: 11px; font-weight: 700; color: #2563eb; background: #eff6ff; padding: 4px 8px; border-radius: 999px;">0 tickets</span>
+            </div>
+            <div id="supportTicketList" style="display:flex; flex-direction:column; gap:12px;">
+              <div style="padding: 18px; border: 1px dashed #cbd5e1; border-radius: 12px; background: #f8fafc; color: #64748b; font-size: 13px; text-align:center;">No support tickets submitted yet.</div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; margin-bottom: 24px;">
+            <!-- Left Side: Knowledge Base FAQ -->
+            <div class="cat-table-card" style="padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+              <div class="sa-card-head" style="margin-bottom:16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px;">
+                <h3 style="margin: 0; font-size: 15px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  Knowledge Base FAQ
+                </h3>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div style="border-bottom: 1px solid #f1f5f9; padding-bottom: 12px; cursor: pointer;">
+                  <strong style="font-size: 13.5px; color: #2563eb; display: block;">How do I renew a borrowed book online?</strong>
+                  <p style="margin: 4px 0 0; color: #64748b; font-size: 12.5px; line-height: 1.4;">Navigate to "My Borrowed Books" on the sidebar, select your active loan, and click the "Renew Book" option before the expiry date.</p>
+                </div>
+                <div style="border-bottom: 1px solid #f1f5f9; padding-bottom: 12px; cursor: pointer;">
+                  <strong style="font-size: 13.5px; color: #2563eb; display: block;">What are the calculations for overdue fines?</strong>
+                  <p style="margin: 4px 0 0; color: #64748b; font-size: 12.5px; line-height: 1.4;">Overdue fines are charged at ₹5.00 per day after the due date elapsed. Fines can be paid directly from the "Fines" tab via UPI/Cash.</p>
+                </div>
+                <div style="border-bottom: 1px solid #f1f5f9; padding-bottom: 12px; cursor: pointer;">
+                  <strong style="font-size: 13.5px; color: #2563eb; display: block;">How to reserve/hold checked-out books?</strong>
+                  <p style="margin: 4px 0 0; color: #64748b; font-size: 12.5px; line-height: 1.4;">Locate the book copy in the "Catalog" search results and click "Reserve Book". You will be notified via email when it's returned.</p>
+                </div>
+                <div style="cursor: pointer;">
+                  <strong style="font-size: 13.5px; color: #2563eb; display: block;">Resolving eBook download errors?</strong>
+                  <p style="margin: 4px 0 0; color: #64748b; font-size: 12.5px; line-height: 1.4;">Ensure cookies are enabled in your browser, or clear cache. If the PDF reader fails, try downloading using alternative browsers.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Services Status -->
+            <div class="cat-table-card" style="padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+              <div class="sa-card-head" style="margin-bottom:16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px;">
+                <h3 style="margin: 0; font-size: 15px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                  System & Services Status
+                </h3>
+              </div>
+              <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+                <span style="color: #16a34a; font-size: 14px;">●</span>
+                <div style="font-size: 13px; color: #166534; font-weight: 600;">All services operational <span style="font-weight: 500; font-size: 11.5px; color: #15803d; margin-left: 8px;">Live snapshot</span></div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-size: 13.5px; color: #334155; font-weight: 500;">API Gateway Main Server</span>
+                  <span style="background: #ecfdf3; color: #15803d; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; text-transform: uppercase;">Active</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-size: 13.5px; color: #334155; font-weight: 500;">Database Storage Node</span>
+                  <span style="background: #ecfdf3; color: #15803d; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; text-transform: uppercase;">Active</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-size: 13.5px; color: #334155; font-weight: 500;">SMTP Mail Server</span>
+                  <span style="background: #ecfdf3; color: #15803d; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; text-transform: uppercase;">Active</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-size: 13.5px; color: #334155; font-weight: 500;">Digital Assets S3 CDN</span>
+                  <span style="background: #ecfdf3; color: #15803d; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; text-transform: uppercase;">Active</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer Copyright Bar -->
+        <footer style="margin-top:40px; text-align:center; font-size:12.5px; color:#64748b; padding-top:20px; border-top:1px solid #e2e8f0;">
+          <span id="footerStatus" style="display:none;">Ready</span>
+          © 2025 Enterprise Library. All rights reserved.
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div id="memberModalRoot"></div>
+  <div id="memberToasts" class="ea-toast-host"></div>
+
+  <script src="js/main.js?v=20260723-member-live-data"></script>
+  <script src="js/member.js?v=20260723-member-hydration"></script>
+  <script src="js/support-ui.js"></script>
+  <script>
+    // ── Member Portal: Universal Section Switcher ──
+    (function() {
+      const allSections = ['dashboard','catalog','digital','borrowed','reservations',
+                           'wishlist','history','downloads','fines','notifications',
+                           'messages','profile','settings', 'support'];
+
+      function showSection(name) {
+        // Hide every panel
+        allSections.forEach(s => {
+          const el = document.querySelector('[data-mem-section="' + s + '"]');
+          if (el) el.classList.add('hidden');
+        });
+        // Show the requested panel
+        const target = document.querySelector('[data-mem-section="' + name + '"]');
+        if (target) {
+          target.classList.remove('hidden');
+        } else {
+          // Fallback to dashboard if section doesn't exist
+          const dash = document.querySelector('[data-mem-section="dashboard"]');
+          if (dash) dash.classList.remove('hidden');
+        }
+        // Update sidebar active state
+        document.querySelectorAll('[data-section-link]').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-section-link') === name);
+        });
+      }
+
+      // Bind all sidebar nav buttons
+      document.querySelectorAll('[data-section-link]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          showSection(btn.getAttribute('data-section-link'));
+        });
+      });
+
+      // ── Digital Library: Filter Tab Toggle ──
+      document.querySelectorAll('.dig-tab-btn').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.dig-tab-btn').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

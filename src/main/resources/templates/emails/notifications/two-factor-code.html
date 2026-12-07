@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{emails/layout/base-email :: email(~{::title}, ~{::main})}">
+<head>
+    <title>Verification Code</title>
+</head>
+<body>
+<main>
+    <h1 class="main-heading">Verify Your Email Address</h1>
+
+    <p class="greeting-p">Hello <strong th:text="${recipientName} ?: 'User'">User</strong>,</p>
+    
+    <p class="text-p">Welcome to Library Management System.</p>
+    
+    <p class="text-p">To continue securely, please verify your account using the One-Time Password (OTP) below.</p>
+
+    <!-- Huge OTP Box -->
+    <div class="otp-container">
+        <span class="otp-code" th:text="${otp} ?: '123456'">123456</span>
+    </div>
+
+    <!-- Timer Expiry Notice -->
+    <div class="expiry-note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#52525b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>This OTP expires in <strong th:text="${expiryTime} ?: '10 minutes'">10 minutes</strong>.</span>
+    </div>
+
+    <!-- Security Tips Card -->
+    <div class="security-card">
+        <table role="presentation" style="width:100%;">
+            <tr>
+                <td style="vertical-align:middle; width:52px;">
+                    <div style="width:44px; height:44px; background:#f4eee2; border-radius:50%; text-align:center; line-height:44px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#09090b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                </td>
+                <td style="vertical-align:middle; padding-left:14px;">
+                    <div class="sec-title">Security Tips</div>
+                    <ul class="sec-list">
+                        <li><span class="sec-check">✓</span> Never share this OTP with anyone</li>
+                        <li><span class="sec-check">✓</span> Our team will never ask for your OTP</li>
+                        <li><span class="sec-check">✓</span> Ignore this email if you didn't request it</li>
+                    </ul>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Support Section -->
+    <div class="support-box">
+        <div style="width:38px; height:38px; background:#f4efe6; border-radius:50%; margin:0 auto 8px auto; text-align:center; line-height:38px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#09090b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+            </svg>
+        </div>
+        <div class="support-title">Need help? Contact Support</div>
+        <a th:href="'mailto:' + (${supportEmail} ?: 'support@librarymanagement.com')" class="support-email" th:text="${supportEmail} ?: 'support@librarymanagement.com'">support@librarymanagement.com</a>
+    </div>
+
+    <hr class="divider" style="margin:20px 0; border-top:1px solid #f5f2eb;">
+
+    <!-- Social Media Icons (GitHub, LinkedIn, Web) -->
+    <div class="social-row">
+        <a th:href="${githubUrl} ?: '#'" class="social-icon" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#09090b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            </svg>
+        </a>
+        <a th:href="${linkedinUrl} ?: '#'" class="social-icon" title="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#09090b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+            </svg>
+        </a>
+        <a th:href="${websiteUrl} ?: '#'" class="social-icon" title="Website">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#09090b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+        </a>
+    </div>
+</main>
+</body>
+</html>

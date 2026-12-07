@@ -1,0 +1,1994 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Manager Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/inventory-custom.css">
+</head>
+<body data-inventory-manager>
+  <div class="ea-shell">
+    <aside class="ea-sidebar" id="inventorySidebar">
+      <div>
+        <a href="/" class="ea-brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#3b82f6" stroke="none"/></svg>
+          <div><strong>Library MS</strong><small>Inventory Manager</small></div>
+        </a>
+        <nav class="ea-nav">
+          <a class="ea-nav-item active" href="#dashboard" data-section-link="dashboard">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <strong>Dashboard</strong>
+          </a>
+          <div class="ea-nav-dropdown-wrapper">
+            <a class="ea-nav-item" href="#inventory" id="inventoryNavToggle" data-section-link="inventory">
+              <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+              <strong>Inventory</strong>
+              <svg class="ea-nav-chevron" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="ea-nav-sub" id="inventorySubmenu" style="display: none;">
+              <a class="ea-nav-sub-item active" href="#inventory-all" data-section-link="inventory-all">
+                <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                <span>All Items</span>
+              </a>
+              <a class="ea-nav-sub-item" href="#inventory-categories" data-section-link="inventory-categories">
+                <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span>Categories</span>
+              </a>
+              <a class="ea-nav-sub-item" href="#inventory-publishers" data-section-link="inventory-publishers">
+                <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M4 22V4c0-.5.2-1 .6-1.4C5 2.2 5.5 2 6 2h8c.5 0 1 .2 1.4.6.4.4.6.9.6 1.4v18h-2v-6H8v6H4zm10-12h-2V8h2v2zm0 4h-2v-2h2v2zm-4-4H8V8h2v2zm0 4H8v-2h2v2z"/></svg>
+                <span>Publishers</span>
+              </a>
+              <a class="ea-nav-sub-item" href="#inventory-suppliers" data-section-link="inventory-suppliers">
+                <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                <span>Suppliers</span>
+              </a>
+              <a class="ea-nav-sub-item" href="#inventory-tags" data-section-link="inventory-tags">
+                <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                <span>Tags</span>
+              </a>
+            </div>
+          </div>
+          <a class="ea-nav-item" href="#copies" data-section-link="copies">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <strong>Book Copies</strong>
+          </a>
+          <a class="ea-nav-item" href="#barcode" data-section-link="barcode">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="7" y1="7" x2="7" y2="17"/><line x1="11" y1="7" x2="11" y2="17"/><line x1="15" y1="7" x2="15" y2="13"/></svg>
+            <strong>Barcode Center</strong>
+          </a>
+          <a class="ea-nav-item" href="#shelves" data-section-link="shelves">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <strong>Shelf Management</strong>
+          </a>
+          <a class="ea-nav-item" href="#verification" data-section-link="verification">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <strong>Stock Verification</strong>
+          </a>
+          <a class="ea-nav-item" href="#damaged" data-section-link="damaged">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <strong>Damaged Books</strong>
+          </a>
+          <a class="ea-nav-item" href="#lost" data-section-link="lost">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <strong>Lost Books</strong>
+          </a>
+          <a class="ea-nav-item" href="#transfers" data-section-link="transfers">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            <strong>Book Transfers</strong>
+          </a>
+          <a class="ea-nav-item" href="#audit" data-section-link="audit">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+            <strong>Inventory Audit</strong>
+          </a>
+          <a class="ea-nav-item" href="#reports" data-section-link="reports">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <strong>Reports</strong>
+            <svg class="ea-nav-chevron" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <a class="ea-nav-item" href="#notifications" data-section-link="notifications">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <strong>Notifications</strong>
+          </a>
+          <a class="ea-nav-item" href="#profile" data-section-link="profile">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <strong>Profile</strong>
+          </a>
+          <a class="ea-nav-item" href="#settings" data-section-link="settings">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <strong>Settings</strong>
+          </a>
+          <a class="ea-nav-item" href="#support" data-section-link="support">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <strong>Support</strong>
+          </a>
+        </nav>
+      </div>
+      <div class="ea-sidebar-footer">
+        <div class="ea-backend-status">
+          <strong>Backend Status</strong>
+          <span><i></i> Operational</span>
+          <small>Last sync: 2 min ago</small>
+        </div>
+        <button class="ea-sidebar-logout" type="button" data-logout>
+          <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <strong>Logout</strong>
+        </button>
+      </div>
+    </aside>
+
+    <main class="ea-main">
+      <header class="ea-header">
+        <button class="ea-icon-btn ea-mobile-menu" id="inventoryMenu" title="Open menu">
+          <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="ea-header-left">
+          <div class="ea-breadcrumb" id="breadcrumbSection">Inventory / Dashboard</div>
+        </div>
+        <div class="ea-header-center">
+          <label class="ea-search">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="quickSearch" placeholder="Search inventory...">
+            <kbd>Ctrl K</kbd>
+          </label>
+        </div>
+        <div class="ea-header-actions">
+          <button class="ea-btn subtle" id="scanItemHeaderBtn">Scan Item</button>
+          <button class="ea-btn subtle" id="viewReportsHeaderBtn">View Reports</button>
+          <div class="ea-profile">
+            <strong data-user-name>Inventory User</strong>
+            <span>INVENTORY_MANAGER</span>
+          </div>
+          <button class="ea-btn danger" data-logout>Sign out</button>
+        </div>
+      </header>
+
+      <section class="inv-workspace" data-section="dashboard">
+        <div class="inv-dashboard-title">
+          <div class="inv-dashboard-title-left">
+            <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 6px; font-weight: 500;">Inventory &nbsp;/&nbsp; Dashboard</div>
+            <h1>Enterprise Inventory Command Center</h1>
+            <p style="color: #64748b; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 450;">Real-time overview of inventory health, compliance and operations across all locations.</p>
+          </div>
+          <div class="inv-dashboard-title-right">
+            <span class="inv-last-updated" style="font-size: 0.8rem; color: #64748b; align-self: center; margin-right: 8px;">Last updated: 2 min ago</span>
+            <button class="inv-btn secondary" id="refreshDashboard">
+              <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> 
+              Refresh
+            </button>
+            <button class="inv-btn secondary" id="scanItemBtn">
+              <svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg> 
+              Scan Item
+            </button>
+            <button class="inv-btn" id="viewReportsBtn">
+              <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> 
+              View Reports
+            </button>
+          </div>
+        </div>
+
+        <div class="inv-kpi-grid" id="invKpiGrid"></div>
+
+        <div class="inv-dashboard-2col">
+          <!-- Audit Work Queue -->
+          <div class="inv-card">
+            <div class="inv-section-header"><h2>Audit Work Queue</h2></div>
+            <div id="auditDonutContainer"></div>
+            <a href="#audit" class="inv-view-all-link" data-section-link="audit">View All Tasks &rarr;</a>
+          </div>
+          <!-- Inventory Analytics -->
+          <div class="inv-card">
+            <div class="inv-section-header">
+              <h2>Inventory Analytics</h2>
+              <select id="analyticsRange" class="inv-select"><option>Last 6 Months</option></select>
+            </div>
+            <div id="inventoryLineChart"></div>
+          </div>
+        </div>
+
+        <div class="inv-dashboard-2col">
+          <!-- Recent Activity -->
+          <div class="inv-card">
+            <div class="inv-section-header"><h2>Recent Activity</h2><a href="#" class="inv-view-all">View All</a></div>
+            <div id="recentActivityList"></div>
+          </div>
+          <!-- Alerts & Notifications -->
+          <div class="inv-card">
+            <div class="inv-section-header"><h2>Alerts & Notifications</h2><a href="#" class="inv-view-all">View All</a></div>
+            <div id="alertsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inventory - All Items Section -->
+      <section class="inv-workspace" data-section="inventory-all" style="display: none;">
+        <div class="inv-dashboard-title">
+          <div class="inv-dashboard-title-left">
+            <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 6px; font-weight: 500;">Inventory &nbsp;/&nbsp; All Items</div>
+            <h1>Inventory</h1>
+            <p style="color: #64748b; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 450;">Manage and track all library inventory items across your branches.</p>
+          </div>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="inv-stat-row">
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Total Items</span>
+              <span class="inv-stat-value">12,458</span>
+              <span class="inv-stat-change positive">▲ 8.6% <span class="inv-stat-period">vs last month</span></span>
+            </div>
+          </div>
+          
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Total Copies</span>
+              <span class="inv-stat-value">18,732</span>
+              <span class="inv-stat-change positive">▲ 6.4% <span class="inv-stat-period">vs last month</span></span>
+            </div>
+          </div>
+
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Available Copies</span>
+              <span class="inv-stat-value">14,210</span>
+              <span class="inv-stat-change positive">▲ 5.7% <span class="inv-stat-period">vs last month</span></span>
+            </div>
+          </div>
+
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper red-bg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Checked Out</span>
+              <span class="inv-stat-value">3,842</span>
+              <span class="inv-stat-change negative">▼ 2.3% <span class="inv-stat-period">vs last month</span></span>
+            </div>
+          </div>
+
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Damaged</span>
+              <span class="inv-stat-value">87</span>
+              <span class="inv-stat-change negative">▼ 0.6% <span class="inv-stat-period">vs last month</span></span>
+            </div>
+          </div>
+
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper grey-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Lost</span>
+              <span class="inv-stat-value">42</span>
+              <span class="inv-stat-change negative">▼ 0.3% <span class="inv-stat-period">vs last month</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Row -->
+        <div class="inv-filter-card">
+          <div class="inv-filters-left">
+            <div class="inv-filter-group">
+              <label>Search Inventory</label>
+              <div class="inv-filter-input-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="allSearchInput" placeholder="Search by title, author, ISBN, barcode...">
+              </div>
+            </div>
+
+            <div class="inv-filter-group">
+              <label>Category</label>
+              <select id="allCategorySelect" class="inv-select-custom">
+                <option value="">All Categories</option>
+                <option>Computer Science</option>
+                <option>Finance</option>
+                <option>Self Help</option>
+                <option>History</option>
+              </select>
+            </div>
+
+            <div class="inv-filter-group">
+              <label>Status</label>
+              <select id="allStatusSelect" class="inv-select-custom">
+                <option value="">All Status</option>
+                <option>Available</option>
+                <option>Checked Out</option>
+                <option>Damaged</option>
+                <option>Lost</option>
+              </select>
+            </div>
+
+            <div class="inv-filter-group">
+              <label>Branch</label>
+              <select id="allBranchSelect" class="inv-select-custom">
+                <option value="">All Branches</option>
+                <option>Main Library</option>
+                <option>East Wing</option>
+                <option>West Wing</option>
+              </select>
+            </div>
+
+            <div class="inv-filter-group">
+              <label>Location</label>
+              <select id="allLocationSelect" class="inv-select-custom">
+                <option value="">All Locations</option>
+                <option>Shelf: CS-01-A</option>
+                <option>Shelf: CS-02-B</option>
+                <option>Shelf: FN-01-C</option>
+                <option>Shelf: SH-01-A</option>
+              </select>
+            </div>
+
+            <button class="inv-btn secondary" id="moreFiltersBtn" style="margin-top: 18px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              More Filters
+            </button>
+          </div>
+
+          <div class="inv-filters-right">
+            <button class="inv-btn secondary" id="exportInventoryBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Export
+            </button>
+            <button class="inv-btn" id="addNewItemBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add New Item
+            </button>
+          </div>
+        </div>
+
+        <!-- Table Card -->
+        <div class="inv-table-card">
+          <div class="inv-table-header">
+            <h2>Inventory Items <span class="inv-total-count" id="allInventoryTotalCount">(12,458)</span></h2>
+            <div class="inv-table-controls">
+              <div class="inv-show-entries">
+                Show 
+                <select id="entriesPerPageSelect" class="inv-select-small">
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+                entries
+              </div>
+              <button class="inv-btn secondary subtle" id="columnVisibilityBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                Column Visibility
+              </button>
+            </div>
+          </div>
+
+          <div class="inv-table-responsive">
+            <table class="inv-custom-table" id="allInventoryTable">
+              <thead>
+                <tr>
+                  <th style="width: 40px;"><input type="checkbox" id="selectAllCheckbox"></th>
+                  <th>TITLE</th>
+                  <th>AUTHOR</th>
+                  <th>ISBN / BARCODE</th>
+                  <th>CATEGORY</th>
+                  <th>COPIES</th>
+                  <th>AVAILABLE</th>
+                  <th>STATUS</th>
+                  <th>LOCATION</th>
+                  <th>ADDED ON</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="allInventoryTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="inv-table-footer">
+            <div class="inv-entries-info" id="entriesInfoText">Showing 1 to 10 of 12,458 entries</div>
+            <div class="inv-pagination" id="allInventoryPagination">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inventory - Categories Section -->
+      <section class="inv-workspace" data-section="inventory-categories" style="display: none;">
+        <div class="inv-dashboard-title">
+          <div class="inv-dashboard-title-left">
+            <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 6px; font-weight: 500;">Inventory &nbsp;/&nbsp; Categories</div>
+            <h1>Categories</h1>
+            <p style="color: #64748b; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 450;">Manage book genres and subject classifications.</p>
+          </div>
+          <div class="inv-dashboard-title-right">
+            <button class="inv-btn" id="addNewCategoryBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Category
+            </button>
+          </div>
+        </div>
+
+        <div class="inv-table-card">
+          <div class="inv-table-responsive">
+            <table class="inv-custom-table">
+              <thead>
+                <tr>
+                  <th>CATEGORY NAME</th>
+                  <th>CODE</th>
+                  <th>TOTAL ITEMS</th>
+                  <th>TOTAL COPIES</th>
+                  <th>AVAILABLE COPIES</th>
+                  <th>STATUS</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="categoriesTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inventory - Publishers Section -->
+      <section class="inv-workspace" data-section="inventory-publishers" style="display: none;">
+        <div class="inv-dashboard-title">
+          <div class="inv-dashboard-title-left">
+            <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 6px; font-weight: 500;">Inventory &nbsp;/&nbsp; Publishers</div>
+            <h1>Publishers</h1>
+            <p style="color: #64748b; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 450;">Manage publishing house accounts and catalogs.</p>
+          </div>
+          <div class="inv-dashboard-title-right">
+            <button class="inv-btn" id="addNewPublisherBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Publisher
+            </button>
+          </div>
+        </div>
+
+        <div class="inv-table-card">
+          <div class="inv-table-responsive">
+            <table class="inv-custom-table">
+              <thead>
+                <tr>
+                  <th>PUBLISHER NAME</th>
+                  <th>CONTACT PERSON</th>
+                  <th>EMAIL</th>
+                  <th>PHONE</th>
+                  <th>TOTAL TITLES</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="publishersTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inventory - Suppliers Section -->
+      <section class="inv-workspace" data-section="inventory-suppliers" style="display: none;">
+        <div class="inv-dashboard-title">
+          <div class="inv-dashboard-title-left">
+            <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 6px; font-weight: 500;">Inventory &nbsp;/&nbsp; Suppliers</div>
+            <h1>Suppliers</h1>
+            <p style="color: #64748b; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 450;">Manage procurement vendors and book distributors.</p>
+          </div>
+          <div class="inv-dashboard-title-right">
+            <button class="inv-btn" id="addNewSupplierBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Supplier
+            </button>
+          </div>
+        </div>
+
+        <div class="inv-table-card">
+          <div class="inv-table-responsive">
+            <table class="inv-custom-table">
+              <thead>
+                <tr>
+                  <th>SUPPLIER NAME</th>
+                  <th>CONTACT PERSON</th>
+                  <th>EMAIL</th>
+                  <th>PHONE</th>
+                  <th>PROCURED COPIES</th>
+                  <th>STATUS</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="suppliersTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inventory - Tags Section -->
+      <section class="inv-workspace" data-section="inventory-tags" style="display: none;">
+        <div class="inv-dashboard-title">
+          <div class="inv-dashboard-title-left">
+            <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 6px; font-weight: 500;">Inventory &nbsp;/&nbsp; Tags</div>
+            <h1>Tags</h1>
+            <p style="color: #64748b; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 450;">Manage label tags for book categorization.</p>
+          </div>
+          <div class="inv-dashboard-title-right">
+            <button class="inv-btn" id="addNewTagBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Tag
+            </button>
+          </div>
+        </div>
+
+        <div class="inv-table-card">
+          <div class="inv-table-responsive">
+            <table class="inv-custom-table">
+              <thead>
+                <tr>
+                  <th>TAG NAME</th>
+                  <th>COLOR PREVIEW</th>
+                  <th>TOTAL ITEMS</th>
+                  <th>DESCRIPTION</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="tagsTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Book Copies Section -->
+      <section class="inv-workspace" data-section="copies" style="display: none;">
+        <div class="inv-dashboard-title">
+          <div class="inv-dashboard-title-left">
+            <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 6px; font-weight: 500;">Inventory &nbsp;/&nbsp; Book Copies</div>
+            <h1>Book Copies</h1>
+            <p style="color: #64748b; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 450;">View and manage all physical copies of books in the library.</p>
+          </div>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="inv-stat-row">
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Total Copies</span>
+              <span class="inv-stat-value" id="copiesStatTotal">18,732</span>
+              <span class="inv-stat-period">All physical copies</span>
+            </div>
+          </div>
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Available</span>
+              <span class="inv-stat-value" id="copiesStatAvailable">14,210</span>
+              <span class="inv-stat-period">75.8% of total</span>
+            </div>
+          </div>
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Issued</span>
+              <span class="inv-stat-value" id="copiesStatIssued">3,842</span>
+              <span class="inv-stat-period">20.5% of total</span>
+            </div>
+          </div>
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Reserved</span>
+              <span class="inv-stat-value" id="copiesStatReserved">368</span>
+              <span class="inv-stat-period">2.0% of total</span>
+            </div>
+          </div>
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper red-bg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Lost</span>
+              <span class="inv-stat-value" id="copiesStatLost">42</span>
+              <span class="inv-stat-period">0.2% of total</span>
+            </div>
+          </div>
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper grey-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Damaged</span>
+              <span class="inv-stat-value" id="copiesStatDamaged">270</span>
+              <span class="inv-stat-period">1.4% of total</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Row -->
+        <div class="inv-filter-card">
+          <div class="inv-filters-left">
+            <div class="inv-filter-group">
+              <label>Search</label>
+              <div class="inv-filter-input-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="copiesSearchInput" placeholder="Search by title, author, ISBN, barcode...">
+              </div>
+            </div>
+            <div class="inv-filter-group">
+              <label>Title</label>
+              <select id="copiesTitleSelect" class="inv-select-custom">
+                <option value="">All Titles</option>
+              </select>
+            </div>
+            <div class="inv-filter-group">
+              <label>Author</label>
+              <select id="copiesAuthorSelect" class="inv-select-custom">
+                <option value="">All Authors</option>
+              </select>
+            </div>
+            <div class="inv-filter-group">
+              <label>Category</label>
+              <select id="copiesCategorySelect" class="inv-select-custom">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+            <div class="inv-filter-group">
+              <label>Status</label>
+              <select id="copiesStatusSelect" class="inv-select-custom">
+                <option value="">All Statuses</option>
+                <option>Available</option>
+                <option>Issued</option>
+                <option>Reserved</option>
+                <option>Lost</option>
+                <option>Damaged</option>
+              </select>
+            </div>
+            <div class="inv-filter-group">
+              <label>Branch</label>
+              <select id="copiesBranchSelect" class="inv-select-custom">
+                <option value="">All Branches</option>
+                <option>Main Library</option>
+                <option>East Wing</option>
+                <option>West Wing</option>
+              </select>
+            </div>
+            <button class="inv-btn secondary" id="copiesMoreFiltersBtn" style="margin-top: 18px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              More Filters
+            </button>
+          </div>
+          <div class="inv-filters-right">
+            <button class="inv-btn secondary" id="exportCopiesBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Export
+            </button>
+            <button class="inv-btn" id="addNewCopyBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add New Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Bar -->
+        <div class="copies-tab-bar" id="copiesTabBar">
+          <button class="copies-tab active" data-copies-tab="">All Copies</button>
+          <button class="copies-tab" data-copies-tab="Available">Available <span class="copies-tab-count">14,210</span></button>
+          <button class="copies-tab" data-copies-tab="Issued">Issued <span class="copies-tab-count">3,842</span></button>
+          <button class="copies-tab" data-copies-tab="Reserved">Reserved <span class="copies-tab-count">368</span></button>
+          <button class="copies-tab" data-copies-tab="Lost">Lost <span class="copies-tab-count">42</span></button>
+          <button class="copies-tab" data-copies-tab="Damaged">Damaged <span class="copies-tab-count">270</span></button>
+        </div>
+
+        <!-- Table Card -->
+        <div class="inv-table-card">
+          <div class="inv-table-header">
+            <div class="inv-entries-info" id="copiesEntriesInfo">Showing 1 to 10 of 18,732 copies</div>
+            <div class="inv-table-controls">
+              <div class="inv-show-entries">
+                Show
+                <select id="copiesPerPageSelect" class="inv-select-small">
+                  <option value="10">10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+                entries
+              </div>
+              <button class="inv-btn secondary subtle" id="copiesColumnVisBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                Column Visibility
+              </button>
+            </div>
+          </div>
+
+          <div class="inv-table-responsive">
+            <table class="inv-custom-table" id="copiesTable">
+              <thead>
+                <tr>
+                  <th style="width: 40px;"><input type="checkbox" id="copiesSelectAll"></th>
+                  <th style="width: 40px;">#</th>
+                  <th>Book Details</th>
+                  <th>Copy Barcode</th>
+                  <th>Accession No.</th>
+                  <th>Status</th>
+                  <th>Branch</th>
+                  <th>Location</th>
+                  <th>Shelf / Rack</th>
+                  <th>Added On</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="copiesTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="inv-table-footer">
+            <div class="inv-entries-info" id="copiesFooterInfo">Showing 1 to 10 of 18,732 copies</div>
+            <div class="inv-pagination" id="copiesPagination">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Barcode Center Section -->
+      <section class="inv-workspace" data-section="barcode" style="display: none;">
+        <div class="inv-dashboard-title">
+          <div class="inv-dashboard-title-left">
+            <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 6px; font-weight: 500;">Inventory &nbsp;&gt;&nbsp; Barcode Center</div>
+            <h1>Barcode Center</h1>
+            <p style="color: #64748b; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 450;">Generate, print and manage barcodes for books and inventory items.</p>
+          </div>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="bc-stat-row">
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="7" y1="7" x2="7" y2="17"/><line x1="11" y1="7" x2="11" y2="17"/><line x1="15" y1="7" x2="15" y2="13"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Total Barcodes</span>
+              <span class="inv-stat-value">24,680</span>
+              <span class="inv-stat-period">All time generated</span>
+            </div>
+          </div>
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper" style="background-color: #fffbeb; color: #d97706;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Printed Today</span>
+              <span class="inv-stat-value">326</span>
+              <span class="inv-stat-change positive">&#9650; 12.4% <span class="inv-stat-period">vs yesterday</span></span>
+            </div>
+          </div>
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="7" y1="7" x2="7" y2="17"/><line x1="11" y1="7" x2="11" y2="17"/><line x1="15" y1="7" x2="15" y2="13"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Ready to Print</span>
+              <span class="inv-stat-value">842</span>
+              <span class="inv-stat-period">Pending in queue</span>
+            </div>
+          </div>
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper" style="background-color: #ecfdf5; color: #059669;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Scanned Today</span>
+              <span class="inv-stat-value">1,256</span>
+              <span class="inv-stat-change positive">&#9650; 8.7% <span class="inv-stat-period">vs yesterday</span></span>
+            </div>
+          </div>
+          <div class="inv-stat-card">
+            <div class="inv-stat-icon-wrapper red-bg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Errors</span>
+              <span class="inv-stat-value">12</span>
+              <span class="inv-stat-period" style="color: #dc2626;">Requires attention</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Bar -->
+        <div class="copies-tab-bar" id="barcodeTabBar">
+          <button class="copies-tab active" data-bc-tab="generate">Generate Barcodes</button>
+          <button class="copies-tab" data-bc-tab="print-history">Print History</button>
+          <button class="copies-tab" data-bc-tab="scan-history">Scan History</button>
+          <button class="copies-tab" data-bc-tab="import-export">Import / Export</button>
+        </div>
+
+        <!-- Generate Barcodes Tab Content -->
+        <div class="bc-tab-content" id="bcTabGenerate">
+          <div class="bc-generate-layout">
+            <!-- Left: Form -->
+            <div class="bc-form-card">
+              <h2 class="bc-form-title">Generate New Barcodes</h2>
+              <form id="barcodeGenerateForm" class="bc-form">
+                <div class="bc-form-row">
+                  <div class="bc-form-group">
+                    <label>Select Item Type <span class="bc-required">*</span></label>
+                    <select id="bcItemType" class="inv-select-custom">
+                      <option>Book Copy</option>
+                      <option>Journal</option>
+                      <option>Magazine</option>
+                    </select>
+                  </div>
+                  <div class="bc-form-group bc-form-group-wide">
+                    <label>Select Books / Copies <span class="bc-required">*</span></label>
+                    <input type="text" id="bcBookSearch" class="bc-input" placeholder="Search by title, ISBN or select copies...">
+                  </div>
+                  <div class="bc-form-group">
+                    <label>Barcode Type</label>
+                    <select id="bcBarcodeType" class="inv-select-custom">
+                      <option>Code 128 (Recommended)</option>
+                      <option>Code 39</option>
+                      <option>QR Code</option>
+                      <option>EAN-13</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="bc-form-row">
+                  <div class="bc-form-group">
+                    <label>Barcode Prefix <span style="color:#94a3b8;font-weight:400;">(Optional)</span></label>
+                    <input type="text" id="bcPrefix" class="bc-input" value="BK-">
+                    <span class="bc-hint">Prefix will be added before the barcode number</span>
+                  </div>
+                  <div class="bc-form-group">
+                    <label>Start Number <span class="bc-required">*</span></label>
+                    <input type="text" id="bcStartNumber" class="bc-input" value="10001">
+                    <span class="bc-hint">Next barcode number will be BK-10001</span>
+                  </div>
+                  <div class="bc-form-group">
+                    <label>Quantity <span class="bc-required">*</span></label>
+                    <input type="number" id="bcQuantity" class="bc-input" value="1" min="1">
+                    <span class="bc-hint">Number of barcodes to generate</span>
+                  </div>
+                </div>
+                <div class="bc-advanced-toggle" id="bcAdvancedToggle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"/></svg>
+                  Advanced Options
+                </div>
+                <div class="bc-form-actions">
+                  <button type="submit" class="inv-btn" id="bcGenerateBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="7" y1="7" x2="7" y2="17"/><line x1="11" y1="7" x2="11" y2="17"/><line x1="15" y1="7" x2="15" y2="13"/></svg>
+                    Generate Barcodes
+                  </button>
+                  <button type="reset" class="inv-btn secondary" id="bcResetBtn">Reset</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Right: Quick Actions -->
+            <div class="bc-quick-actions">
+              <h2 class="bc-form-title">Quick Actions</h2>
+              <div class="bc-action-list">
+                <a href="#" class="bc-action-item" id="bcPrintLabels">
+                  <div class="bc-action-icon" style="background:#eff6ff;color:#2563eb;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  </div>
+                  <div class="bc-action-text">
+                    <strong>Print Barcode Labels</strong>
+                    <span>Print barcodes on labels (A4 / A6)</span>
+                  </div>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#" class="bc-action-item" id="bcPrintSpine">
+                  <div class="bc-action-icon" style="background:#f0fdf4;color:#16a34a;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  </div>
+                  <div class="bc-action-text">
+                    <strong>Print Spine Labels</strong>
+                    <span>Print slim labels for book spines</span>
+                  </div>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#" class="bc-action-item" id="bcBulkImport">
+                  <div class="bc-action-icon" style="background:#fff7ed;color:#ea580c;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  </div>
+                  <div class="bc-action-text">
+                    <strong>Bulk Import Barcodes</strong>
+                    <span>Import barcodes from CSV / Excel</span>
+                  </div>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#" class="bc-action-item" id="bcExportList">
+                  <div class="bc-action-icon" style="background:#faf5ff;color:#9333ea;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  </div>
+                  <div class="bc-action-text">
+                    <strong>Export Barcode List</strong>
+                    <span>Export all barcodes to CSV / Excel</span>
+                  </div>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#" class="bc-action-item" id="bcSettings">
+                  <div class="bc-action-icon" style="background:#f8fafc;color:#475569;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.32 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                  </div>
+                  <div class="bc-action-text">
+                    <strong>Barcode Settings</strong>
+                    <span>Configure barcode formats &amp; printers</span>
+                  </div>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barcode Queue -->
+        <div class="inv-table-card">
+          <div class="inv-table-header">
+            <h2>Barcode Queue <span class="bc-queue-badge">842</span></h2>
+            <div class="inv-table-controls">
+              <button class="inv-btn secondary" id="bcFilterBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                Filter
+              </button>
+              <button class="inv-btn" id="bcPrintSelectedBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Print Selected (0)
+              </button>
+            </div>
+          </div>
+
+          <div class="inv-table-responsive">
+            <table class="inv-custom-table" id="barcodeQueueTable">
+              <thead>
+                <tr>
+                  <th style="width:40px;"><input type="checkbox" id="bcSelectAll"></th>
+                  <th style="width:40px;">#</th>
+                  <th>TITLE / ITEM</th>
+                  <th>ISBN / ACCESSION NO.</th>
+                  <th>BARCODE</th>
+                  <th>BARCODE TYPE</th>
+                  <th>STATUS</th>
+                  <th>QUANTITY</th>
+                  <th>CREATED ON</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="barcodeQueueBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="inv-table-footer">
+            <div class="inv-entries-info" id="bcEntriesInfo">Showing 1 to 10 of 842 entries</div>
+            <div class="inv-pagination" id="bcPagination"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="inv-workspace" data-section="shelves" style="display: none;">
+        <div class="inv-dashboard-title">
+          <div class="inv-dashboard-title-left">
+            <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 6px; font-weight: 500;">Inventory &nbsp;/&nbsp; Shelf Management</div>
+            <h1>Shelf Management</h1>
+            <p style="color: #64748b; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 450;">Organize and manage all shelves across library locations.</p>
+          </div>
+        </div>
+
+        <div class="shelf-stat-row">
+          <div class="inv-stat-card shelf-stat-card">
+            <div class="inv-stat-icon-wrapper blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16M16 4v16M8 12h8M10 9v1M14 9v1M10 15v1M14 15v1"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Total Shelves</span>
+              <span class="inv-stat-value">1,328</span>
+              <span class="inv-stat-period">All locations</span>
+            </div>
+          </div>
+          <div class="inv-stat-card shelf-stat-card">
+            <div class="inv-stat-icon-wrapper green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Active Shelves</span>
+              <span class="inv-stat-value">1,215</span>
+              <span class="inv-stat-change positive">91.5% <span class="inv-stat-period">of total</span></span>
+            </div>
+          </div>
+          <div class="inv-stat-card shelf-stat-card">
+            <div class="inv-stat-icon-wrapper purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M9 7h6M9 11h6M9 15h6"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Allocated Shelves</span>
+              <span class="inv-stat-value">1,083</span>
+              <span class="inv-stat-change" style="color:#2563eb;">81.6% <span class="inv-stat-period">of total</span></span>
+            </div>
+          </div>
+          <div class="inv-stat-card shelf-stat-card">
+            <div class="inv-stat-icon-wrapper orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h2"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Empty Shelves</span>
+              <span class="inv-stat-value">132</span>
+              <span class="inv-stat-change" style="color:#ea580c;">9.9% <span class="inv-stat-period">of total</span></span>
+            </div>
+          </div>
+          <div class="inv-stat-card shelf-stat-card">
+            <div class="inv-stat-icon-wrapper red-bg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4"/><path d="M15 5l4 4"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Maintenance</span>
+              <span class="inv-stat-value">15</span>
+              <span class="inv-stat-change negative">1.1% <span class="inv-stat-period">of total</span></span>
+            </div>
+          </div>
+          <div class="inv-stat-card shelf-stat-card">
+            <div class="inv-stat-icon-wrapper blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            </div>
+            <div class="inv-stat-info">
+              <span class="inv-stat-label">Locations</span>
+              <span class="inv-stat-value">8</span>
+              <span class="inv-stat-period">Library branches</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="inv-filter-card shelf-filter-card">
+          <div class="inv-filters-left">
+            <div class="inv-filter-group shelf-search-group">
+              <label>Search Shelves</label>
+              <div class="inv-filter-input-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="shelfSearchInput" placeholder="Search by shelf ID, name or location...">
+              </div>
+            </div>
+            <div class="inv-filter-group">
+              <label>Location</label>
+              <select id="shelfLocationSelect" class="inv-select-custom">
+                <option value="">All Locations</option>
+                <option>Main Library</option>
+                <option>East Wing</option>
+                <option>West Wing</option>
+                <option>Digital Library</option>
+              </select>
+            </div>
+            <div class="inv-filter-group">
+              <label>Floor</label>
+              <select id="shelfFloorSelect" class="inv-select-custom">
+                <option value="">All Floors</option>
+                <option>1st Floor</option>
+                <option>2nd Floor</option>
+                <option>3rd Floor</option>
+                <option>Basement 1</option>
+              </select>
+            </div>
+            <div class="inv-filter-group">
+              <label>Section</label>
+              <select id="shelfSectionSelect" class="inv-select-custom">
+                <option value="">All Sections</option>
+                <option>Computer Science</option>
+                <option>Electronics</option>
+                <option>Fiction</option>
+                <option>History</option>
+                <option>Reference</option>
+                <option>Languages</option>
+                <option>Management</option>
+                <option>Storage</option>
+              </select>
+            </div>
+            <div class="inv-filter-group">
+              <label>Status</label>
+              <select id="shelfStatusSelect" class="inv-select-custom">
+                <option value="">All Status</option>
+                <option>Active</option>
+                <option>Maintenance</option>
+                <option>Inactive</option>
+              </select>
+            </div>
+            <button class="inv-btn secondary" id="shelfMoreFiltersBtn" style="margin-top: 18px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+              More Filters
+            </button>
+          </div>
+          <div class="inv-filters-right">
+            <button class="inv-btn secondary" id="shelfExportBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Export
+            </button>
+            <button class="inv-btn" id="addNewShelfBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              Add New Shelf
+            </button>
+          </div>
+        </div>
+
+        <div class="shelf-content-grid">
+          <div class="inv-table-card shelf-table-card">
+            <div class="inv-table-header">
+              <h2>Shelves <span class="inv-total-count" id="shelfTotalCount">(1,328)</span></h2>
+              <div class="inv-table-controls">
+                <div class="inv-show-entries">
+                  Show
+                  <select id="shelfPerPageSelect" class="inv-select-small">
+                    <option value="10">10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                  </select>
+                  entries
+                </div>
+              </div>
+            </div>
+            <div class="inv-table-responsive">
+              <table class="inv-custom-table shelf-table">
+                <thead>
+                  <tr>
+                    <th style="width: 40px;"><input type="checkbox" id="shelfSelectAll"></th>
+                    <th>Shelf ID</th>
+                    <th>Shelf Name</th>
+                    <th>Location</th>
+                    <th>Floor</th>
+                    <th>Section</th>
+                    <th>Capacity</th>
+                    <th>Utilization</th>
+                    <th>Status</th>
+                    <th>Last Updated</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="shelvesTableBody"></tbody>
+              </table>
+            </div>
+            <div class="inv-table-footer">
+              <div class="inv-entries-info" id="shelfEntriesInfo">Showing 1 to 10 of 1,328 entries</div>
+              <div class="inv-pagination" id="shelfPagination"></div>
+            </div>
+          </div>
+
+          <aside class="shelf-side-panel">
+            <div class="shelf-side-card">
+              <h2>Shelf Overview</h2>
+              <div class="shelf-overview-body">
+                <div class="shelf-donut" aria-label="Shelf overview chart">
+                  <span>1,328<small>Total</small></span>
+                </div>
+                <div class="shelf-legend">
+                  <div><i class="active"></i><span>Active</span><strong>1,215 (91.5%)</strong></div>
+                  <div><i class="maintenance"></i><span>Maintenance</span><strong>15 (1.1%)</strong></div>
+                  <div><i class="inactive"></i><span>Inactive</span><strong>98 (7.4%)</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="shelf-side-card">
+              <h2>Shelf Capacity Overview <span class="shelf-info-dot">i</span></h2>
+              <div class="shelf-metric-row"><span>Total Capacity</span><strong>152,450</strong></div>
+              <div class="shelf-metric-row"><span>Occupied</span><strong class="ok">112,835 (74.0%)</strong></div>
+              <div class="shelf-metric-row"><span>Available</span><strong class="blue">39,615 (26.0%)</strong></div>
+            </div>
+
+            <div class="shelf-side-card">
+              <h2>Floor Distribution</h2>
+              <div class="shelf-floor-list">
+                <div class="shelf-floor-row"><strong>1st Floor</strong><div><span style="width:72%;"></span></div><em>42%</em><small>558 Shelves</small></div>
+                <div class="shelf-floor-row"><strong>2nd Floor</strong><div><span style="width:55%;"></span></div><em>28%</em><small>372 Shelves</small></div>
+                <div class="shelf-floor-row"><strong>3rd Floor</strong><div><span style="width:42%;"></span></div><em>20%</em><small>266 Shelves</small></div>
+                <div class="shelf-floor-row"><strong>Basement</strong><div><span class="muted" style="width:18%;"></span></div><em>10%</em><small>132 Shelves</small></div>
+              </div>
+            </div>
+
+            <div class="shelf-side-card">
+              <h2>Quick Actions</h2>
+              <div class="bc-action-list shelf-action-list">
+                <a href="#" class="bc-action-item" id="shelfRearrangeBtn">
+                  <div class="bc-action-icon" style="background:#eff6ff;color:#2563eb;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7h8M8 12h8M8 17h8"/><path d="M4 7h.01M4 12h.01M4 17h.01"/></svg>
+                  </div>
+                  <div class="bc-action-text"><strong>Rearrange Shelves</strong><span>Move and reorganize shelves</span></div>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#" class="bc-action-item" id="shelfBulkUpdateBtn">
+                  <div class="bc-action-icon" style="background:#eff6ff;color:#2563eb;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6M9 11h2"/></svg>
+                  </div>
+                  <div class="bc-action-text"><strong>Bulk Update</strong><span>Update multiple shelves</span></div>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="inv-workspace" data-section="verification" style="display: none;">
+        <div class="inv-dashboard-title">
+          <div class="inv-dashboard-title-left">
+            <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 6px; font-weight: 500;">Inventory &nbsp;/&nbsp; Stock Verification</div>
+            <h1>Stock Verification</h1>
+            <p style="color: #64748b; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 450;">Verify physical stock against system records to ensure accuracy and integrity.</p>
+          </div>
+        </div>
+
+        <div class="stock-stat-row">
+          <div class="inv-stat-card stock-stat-card">
+            <div class="inv-stat-icon-wrapper blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M8 6V3h8v3M8 12h8M8 17h8M12 9v11"/></svg>
+            </div>
+            <div class="inv-stat-info"><span class="inv-stat-label">Total Verifications</span><span class="inv-stat-value">128</span><span class="inv-stat-period">All time</span></div>
+          </div>
+          <div class="inv-stat-card stock-stat-card">
+            <div class="inv-stat-icon-wrapper green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/><path d="M14 6h6v6"/></svg>
+            </div>
+            <div class="inv-stat-info"><span class="inv-stat-label">Completed</span><span class="inv-stat-value">86</span><span class="inv-stat-change positive">67.2% <span class="inv-stat-period">of total</span></span></div>
+          </div>
+          <div class="inv-stat-card stock-stat-card">
+            <div class="inv-stat-icon-wrapper orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>
+            </div>
+            <div class="inv-stat-info"><span class="inv-stat-label">In Progress</span><span class="inv-stat-value">18</span><span class="inv-stat-change" style="color:#ea580c;">14.1% <span class="inv-stat-period">of total</span></span></div>
+          </div>
+          <div class="inv-stat-card stock-stat-card">
+            <div class="inv-stat-icon-wrapper purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 8v8M14 8v8"/></svg>
+            </div>
+            <div class="inv-stat-info"><span class="inv-stat-label">Pending</span><span class="inv-stat-value">12</span><span class="inv-stat-change" style="color:#7c3aed;">9.4% <span class="inv-stat-period">of total</span></span></div>
+          </div>
+          <div class="inv-stat-card stock-stat-card">
+            <div class="inv-stat-icon-wrapper red-bg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+            </div>
+            <div class="inv-stat-info"><span class="inv-stat-label">Discrepancies Found</span><span class="inv-stat-value">326</span><span class="inv-stat-change negative">2.5% <span class="inv-stat-period">of scanned items</span></span></div>
+          </div>
+          <div class="inv-stat-card stock-stat-card">
+            <div class="inv-stat-icon-wrapper blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2h8l4 4v16H4V2h4z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+            </div>
+            <div class="inv-stat-info"><span class="inv-stat-label">Items Verified</span><span class="inv-stat-value">12,845</span><span class="inv-stat-period">This month</span></div>
+          </div>
+        </div>
+
+        <div class="inv-filter-card stock-filter-card">
+          <div class="inv-filters-left">
+            <div class="inv-filter-group stock-search-group">
+              <label>Search</label>
+              <div class="inv-filter-input-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="stockSearchInput" placeholder="Search by session name, location...">
+              </div>
+            </div>
+            <div class="inv-filter-group">
+              <label>Location</label>
+              <select id="stockLocationSelect" class="inv-select-custom"><option value="">All Locations</option><option>Main Library</option><option>East Wing</option><option>West Wing</option><option>Digital Library</option></select>
+            </div>
+            <div class="inv-filter-group">
+              <label>Branch</label>
+              <select id="stockBranchSelect" class="inv-select-custom"><option value="">All Branches</option><option>Hyderabad</option><option>East Branch</option><option>West Branch</option></select>
+            </div>
+            <div class="inv-filter-group">
+              <label>Status</label>
+              <select id="stockStatusSelect" class="inv-select-custom"><option value="">All Status</option><option>Completed</option><option>In Progress</option><option>Pending</option><option>Discrepancies</option></select>
+            </div>
+            <div class="inv-filter-group">
+              <label>Verification Type</label>
+              <select id="stockTypeSelect" class="inv-select-custom"><option value="">All Types</option><option>Full Stock</option><option>Sectional</option><option>Wing</option><option>Category</option></select>
+            </div>
+            <button class="inv-btn secondary" id="stockMoreFiltersBtn" style="margin-top: 18px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+              More Filters
+            </button>
+          </div>
+          <div class="inv-filters-right">
+            <button class="inv-btn secondary" id="stockExportBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Export
+            </button>
+            <button class="inv-btn" id="newStockVerificationBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              New Verification
+            </button>
+          </div>
+        </div>
+
+        <div class="copies-tab-bar stock-tab-bar" id="stockTabBar">
+          <button class="copies-tab active" data-stock-tab="">All Verifications</button>
+          <button class="copies-tab" data-stock-tab="In Progress">In Progress</button>
+          <button class="copies-tab" data-stock-tab="Completed">Completed</button>
+          <button class="copies-tab" data-stock-tab="Pending">Pending</button>
+          <button class="copies-tab" data-stock-tab="Discrepancies">Discrepancies</button>
+        </div>
+
+        <div class="stock-content-grid">
+          <div class="inv-table-card stock-table-card">
+            <div class="inv-table-header">
+              <div class="inv-entries-info" id="stockEntriesInfo">Showing 1 to 10 of 128 sessions</div>
+              <div class="inv-table-controls">
+                <div class="inv-show-entries">
+                  Show
+                  <select id="stockPerPageSelect" class="inv-select-small"><option value="10">10</option><option value="25">25</option><option value="50">50</option></select>
+                  entries
+                </div>
+              </div>
+            </div>
+            <div class="inv-table-responsive">
+              <table class="inv-custom-table stock-table">
+                <thead>
+                  <tr>
+                    <th style="width: 40px;"><input type="checkbox" id="stockSelectAll"></th>
+                    <th style="width: 42px;"></th>
+                    <th>Session Name</th>
+                    <th>Location</th>
+                    <th>Type</th>
+                    <th>Started By</th>
+                    <th>Start Date</th>
+                    <th>Status</th>
+                    <th>Items Scanned</th>
+                    <th>Discrepancies</th>
+                    <th>Progress</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="stockVerificationTableBody"></tbody>
+              </table>
+            </div>
+            <div class="inv-table-footer">
+              <div class="inv-entries-info" id="stockFooterInfo">Showing 1 to 10 of 128 sessions</div>
+              <div class="inv-pagination" id="stockPagination"></div>
+            </div>
+          </div>
+
+          <aside class="stock-side-panel">
+            <div class="shelf-side-card">
+              <h2>Verification Summary</h2>
+              <div class="shelf-overview-body">
+                <div class="stock-donut" aria-label="Verification summary chart"><span>12,845<small>Total Items</small></span></div>
+                <div class="shelf-legend stock-legend">
+                  <div><i class="active"></i><span>Matched</span><strong>12,519 (97.46%)</strong></div>
+                  <div><i class="discrepancy"></i><span>Discrepancies</span><strong>326 (2.54%)</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="shelf-side-card">
+              <h2>Discrepancy Overview</h2>
+              <div class="stock-discrepancy-list">
+                <div><span>Missing Items</span><strong class="bad">142</strong></div>
+                <div><span>Extra Items</span><strong class="warn">98</strong></div>
+                <div><span>Wrong Location</span><strong class="purple">54</strong></div>
+                <div><span>Damaged During Scan</span><strong class="blue">32</strong></div>
+              </div>
+            </div>
+
+            <div class="shelf-side-card">
+              <div class="stock-card-title-row"><h2>Recent Discrepancies</h2><a href="#" id="stockViewAllDiscrepancies">View All</a></div>
+              <div class="stock-recent-list">
+                <div class="stock-recent-item"><div class="stock-book-cover dark">II</div><div><strong>The Intelligent Investor</strong><span>Expected: 5 | Found: 3</span><small>Main Library · 12 May 2024</small></div><em class="bad">-2</em></div>
+                <div class="stock-recent-item"><div class="stock-book-cover tan">AH</div><div><strong>Atomic Habits</strong><span>Expected: 8 | Found: 6</span><small>Main Library · 11 May 2024</small></div><em class="bad">-2</em></div>
+                <div class="stock-recent-item"><div class="stock-book-cover purple">RD</div><div><strong>Rich Dad Poor Dad</strong><span>Expected: 4 | Found: 6</span><small>West Wing · 09 May 2024</small></div><em class="ok">+2</em></div>
+              </div>
+            </div>
+
+            <div class="shelf-side-card">
+              <h2>Quick Actions</h2>
+              <div class="bc-action-list shelf-action-list">
+                <a href="#" class="bc-action-item" id="stockStartQuickBtn">
+                  <div class="bc-action-icon" style="background:#eff6ff;color:#2563eb;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7h8M8 12h8M8 17h8"/><path d="M4 7h.01M4 12h.01M4 17h.01"/></svg>
+                  </div>
+                  <div class="bc-action-text"><strong>Start New Verification</strong><span>Begin a new stock verification session</span></div>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#" class="bc-action-item" id="stockReportQuickBtn">
+                  <div class="bc-action-icon" style="background:#faf5ff;color:#9333ea;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/></svg>
+                  </div>
+                  <div class="bc-action-text"><strong>View Discrepancy Report</strong><span>See all discrepancy reports</span></div>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="inv-workspace" data-section="transfers" style="display: none;">
+        <div class="inv-dashboard-title">
+          <div class="inv-dashboard-title-left">
+            <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 6px; font-weight: 500;">Inventory &nbsp;/&nbsp; Book Transfers</div>
+            <h1>Book Transfers</h1>
+            <p style="color: #64748b; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 450;">Initiate and track transfers of books between branches, locations and libraries.</p>
+          </div>
+        </div>
+
+        <div class="transfer-stat-row">
+          <div class="inv-stat-card transfer-stat-card"><div class="inv-stat-icon-wrapper blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Total Transfers</span><span class="inv-stat-value">156</span><span class="inv-stat-period">All time</span></div></div>
+          <div class="inv-stat-card transfer-stat-card"><div class="inv-stat-icon-wrapper green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Completed</span><span class="inv-stat-value">98</span><span class="inv-stat-change positive">62.8% <span class="inv-stat-period">of total</span></span></div></div>
+          <div class="inv-stat-card transfer-stat-card"><div class="inv-stat-icon-wrapper orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">In Transit</span><span class="inv-stat-value">27</span><span class="inv-stat-change" style="color:#ea580c;">17.3% <span class="inv-stat-period">of total</span></span></div></div>
+          <div class="inv-stat-card transfer-stat-card"><div class="inv-stat-icon-wrapper purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h12M6 22h12M8 2c0 5 8 5 8 10s-8 5-8 10M16 2c0 5-8 5-8 10s8 5 8 10"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Pending</span><span class="inv-stat-value">18</span><span class="inv-stat-change" style="color:#7c3aed;">11.5% <span class="inv-stat-period">of total</span></span></div></div>
+          <div class="inv-stat-card transfer-stat-card"><div class="inv-stat-icon-wrapper red-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Cancelled</span><span class="inv-stat-value">13</span><span class="inv-stat-change negative">8.4% <span class="inv-stat-period">of total</span></span></div></div>
+          <div class="inv-stat-card transfer-stat-card"><div class="inv-stat-icon-wrapper blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M10 7h6M10 11h6M10 15h4"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Books Transferred</span><span class="inv-stat-value">2,456</span><span class="inv-stat-period">All time</span></div></div>
+        </div>
+
+        <div class="inv-filter-card transfer-filter-card">
+          <div class="inv-filters-left">
+            <div class="inv-filter-group transfer-search-group"><label>Search</label><div class="inv-filter-input-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="transferSearchInput" placeholder="Search by transfer ID, title, ISBN..."></div></div>
+            <div class="inv-filter-group"><label>From Location</label><select id="transferFromSelect" class="inv-select-custom"><option value="">All Locations</option><option>Main Library</option><option>East Wing</option><option>West Wing</option><option>Digital Library</option></select></div>
+            <div class="inv-filter-group"><label>To Location</label><select id="transferToSelect" class="inv-select-custom"><option value="">All Locations</option><option>Main Library</option><option>East Wing</option><option>West Wing</option><option>Digital Library</option></select></div>
+            <div class="inv-filter-group"><label>Status</label><select id="transferStatusSelect" class="inv-select-custom"><option value="">All Status</option><option>Pending</option><option>In Transit</option><option>Completed</option><option>Cancelled</option></select></div>
+            <div class="inv-filter-group"><label>Transfer Type</label><select id="transferTypeSelect" class="inv-select-custom"><option value="">All Types</option><option>Internal Transfer</option><option>Branch Transfer</option><option>External Transfer</option></select></div>
+            <div class="inv-filter-group"><label>Date Range</label><button class="inv-btn secondary transfer-date-btn" type="button" id="transferDateRangeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Select date range</button></div>
+            <button class="inv-btn secondary" id="transferMoreFiltersBtn" style="margin-top: 18px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>More Filters</button>
+          </div>
+          <div class="inv-filters-right"><button class="inv-btn secondary" id="transferExportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Export</button><button class="inv-btn" id="newTransferBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>New Transfer</button></div>
+        </div>
+
+        <div class="copies-tab-bar transfer-tab-bar" id="transferTabBar">
+          <button class="copies-tab active" data-transfer-tab="">All Transfers <span class="copies-tab-count">156</span></button>
+          <button class="copies-tab" data-transfer-tab="Pending">Pending <span class="copies-tab-count">18</span></button>
+          <button class="copies-tab" data-transfer-tab="In Transit">In Transit <span class="copies-tab-count">27</span></button>
+          <button class="copies-tab" data-transfer-tab="Completed">Completed <span class="copies-tab-count">98</span></button>
+          <button class="copies-tab" data-transfer-tab="Cancelled">Cancelled <span class="copies-tab-count">13</span></button>
+        </div>
+
+        <div class="transfer-content-grid">
+          <div class="inv-table-card transfer-table-card">
+            <div class="inv-table-header"><div class="inv-entries-info" id="transferEntriesInfo">Showing 1 to 10 of 156 transfers</div><div class="inv-table-controls"><div class="inv-show-entries">Show<select id="transferPerPageSelect" class="inv-select-small"><option value="10">10</option><option value="25">25</option><option value="50">50</option></select>entries</div></div></div>
+            <div class="inv-table-responsive">
+              <table class="inv-custom-table transfer-table"><thead><tr><th style="width:40px;"><input type="checkbox" id="transferSelectAll"></th><th>Transfer ID</th><th>From Location</th><th>To Location</th><th>Transfer Type</th><th>Books</th><th>Status</th><th>Requested By</th><th>Requested On</th><th>Actions</th></tr></thead><tbody id="bookTransfersTableBody"></tbody></table>
+            </div>
+            <div class="inv-table-footer"><div class="inv-entries-info" id="transferFooterInfo">Showing 1 to 10 of 156 transfers</div><div class="inv-pagination" id="transferPagination"></div></div>
+          </div>
+
+          <aside class="transfer-side-panel">
+            <div class="shelf-side-card"><h2>Transfer Overview</h2><div class="shelf-overview-body"><div class="transfer-donut" aria-label="Transfer overview chart"><span>156<small>Total</small></span></div><div class="shelf-legend transfer-legend"><div><i class="completed"></i><span>Completed</span><strong>98 (62.8%)</strong></div><div><i class="transit"></i><span>In Transit</span><strong>27 (17.3%)</strong></div><div><i class="pending"></i><span>Pending</span><strong>18 (11.5%)</strong></div><div><i class="cancelled"></i><span>Cancelled</span><strong>13 (8.4%)</strong></div></div></div></div>
+            <div class="shelf-side-card"><h2>Transfer Type Summary</h2><div class="transfer-type-bars"><div><span>Internal Transfer</span><strong>102 (65.4%)</strong><em class="internal" style="width:82%;"></em></div><div><span>Branch Transfer</span><strong>54 (34.6%)</strong><em class="branch" style="width:56%;"></em></div><div><span>External Transfer</span><strong>0 (0%)</strong><em class="external" style="width:0%;"></em></div></div></div>
+            <div class="shelf-side-card"><h2>Top Locations (Transfers Sent)</h2><div class="transfer-location-list"><div><i>⌂</i><span>Main Library</span><strong>78</strong></div><div><i>⌂</i><span>West Wing</span><strong>32</strong></div><div><i>⌂</i><span>East Wing</span><strong>26</strong></div><div><i>⌂</i><span>Digital Library</span><strong>20</strong></div></div></div>
+            <div class="shelf-side-card"><h2>Quick Actions</h2><div class="bc-action-list shelf-action-list"><a href="#" class="bc-action-item" id="transferNewQuickBtn"><div class="bc-action-icon" style="background:#eff6ff;color:#2563eb;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></div><div class="bc-action-text"><strong>New Book Transfer</strong><span>Initiate a new book transfer</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a><a href="#" class="bc-action-item" id="transferReportsQuickBtn"><div class="bc-action-icon" style="background:#eff6ff;color:#2563eb;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div class="bc-action-text"><strong>Transfer Reports</strong><span>View transfer history and reports</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a><a href="#" class="bc-action-item" id="transferSettingsQuickBtn"><div class="bc-action-icon" style="background:#faf5ff;color:#7c3aed;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33"/></svg></div><div class="bc-action-text"><strong>Transfer Settings</strong><span>Manage transfer rules and permissions</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a></div></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="inv-workspace" data-section="damaged" style="display: none;">
+        <div class="inv-dashboard-title">
+          <div class="inv-dashboard-title-left">
+            <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 6px; font-weight: 500;">Inventory &nbsp;/&nbsp; Damaged Books</div>
+            <h1>Damaged Books</h1>
+            <p style="color: #64748b; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 450;">Track and manage damaged books and initiate repair or withdrawal process.</p>
+          </div>
+        </div>
+
+        <div class="damaged-stat-row">
+          <div class="inv-stat-card damaged-stat-card">
+            <div class="inv-stat-icon-wrapper red-bg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+            </div>
+            <div class="inv-stat-info"><span class="inv-stat-label">Total Damaged</span><span class="inv-stat-value">326</span><span class="inv-stat-period">All time</span></div>
+          </div>
+          <div class="inv-stat-card damaged-stat-card">
+            <div class="inv-stat-icon-wrapper orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>
+            </div>
+            <div class="inv-stat-info"><span class="inv-stat-label">Pending Repair</span><span class="inv-stat-value">98</span><span class="inv-stat-period">30.1% of total</span></div>
+          </div>
+          <div class="inv-stat-card damaged-stat-card">
+            <div class="inv-stat-icon-wrapper purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4"/><path d="M15 5l4 4"/></svg>
+            </div>
+            <div class="inv-stat-info"><span class="inv-stat-label">Under Repair</span><span class="inv-stat-value">56</span><span class="inv-stat-period">17.2% of total</span></div>
+          </div>
+          <div class="inv-stat-card damaged-stat-card">
+            <div class="inv-stat-icon-wrapper" style="background:#ecfeff;color:#0891b2;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+            </div>
+            <div class="inv-stat-info"><span class="inv-stat-label">Repaired</span><span class="inv-stat-value">128</span><span class="inv-stat-change" style="color:#0f766e;">39.3% <span class="inv-stat-period">of total</span></span></div>
+          </div>
+          <div class="inv-stat-card damaged-stat-card">
+            <div class="inv-stat-icon-wrapper grey-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>
+            </div>
+            <div class="inv-stat-info"><span class="inv-stat-label">Withdrawn</span><span class="inv-stat-value">44</span><span class="inv-stat-period">13.5% of total</span></div>
+          </div>
+        </div>
+
+        <div class="inv-filter-card damaged-filter-card">
+          <div class="inv-filters-left">
+            <div class="inv-filter-group damaged-search-group">
+              <label>Search</label>
+              <div class="inv-filter-input-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="damagedSearchInput" placeholder="Search by title, author, ISBN, barcode...">
+              </div>
+            </div>
+            <div class="inv-filter-group"><label>Status</label><select id="damagedStatusSelect" class="inv-select-custom"><option value="">All Status</option><option>Pending Repair</option><option>Under Repair</option><option>Repaired</option><option>Withdrawn</option></select></div>
+            <div class="inv-filter-group"><label>Damage Type</label><select id="damagedTypeSelect" class="inv-select-custom"><option value="">All Types</option><option>Torn Pages</option><option>Water Damage</option><option>Cover Damaged</option><option>Spine Broken</option><option>Loose Pages</option><option>Torn Cover</option></select></div>
+            <div class="inv-filter-group"><label>Location</label><select id="damagedLocationSelect" class="inv-select-custom"><option value="">All Locations</option><option>Main Library</option><option>West Wing</option><option>East Wing</option><option>Digital Library</option></select></div>
+            <div class="inv-filter-group"><label>Reported By</label><select id="damagedReporterSelect" class="inv-select-custom"><option value="">All</option><option>Suguna Koren</option><option>Anita Deshmukh</option><option>Rahul Verma</option><option>Vikram Singh</option><option>Neha Kapoor</option></select></div>
+            <button class="inv-btn secondary" id="damagedMoreFiltersBtn" style="margin-top: 18px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+              More Filters
+            </button>
+          </div>
+          <div class="inv-filters-right">
+            <button class="inv-btn secondary" id="damagedExportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Export</button>
+            <button class="inv-btn damaged-report-btn" id="reportDamageBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>Report Damage</button>
+          </div>
+        </div>
+
+        <div class="copies-tab-bar damaged-tab-bar" id="damagedTabBar">
+          <button class="copies-tab active" data-damaged-tab="">All Damaged <span class="copies-tab-count">326</span></button>
+          <button class="copies-tab" data-damaged-tab="Pending Repair">Pending Repair <span class="copies-tab-count">98</span></button>
+          <button class="copies-tab" data-damaged-tab="Under Repair">Under Repair <span class="copies-tab-count">56</span></button>
+          <button class="copies-tab" data-damaged-tab="Repaired">Repaired <span class="copies-tab-count">128</span></button>
+          <button class="copies-tab" data-damaged-tab="Withdrawn">Withdrawn <span class="copies-tab-count">44</span></button>
+        </div>
+
+        <div class="damaged-content-grid">
+          <div class="inv-table-card damaged-table-card">
+            <div class="inv-table-header">
+              <div class="inv-entries-info" id="damagedEntriesInfo">Showing 1 to 10 of 326 items</div>
+              <div class="inv-table-controls"></div>
+            </div>
+            <div class="inv-table-responsive">
+              <table class="inv-custom-table damaged-table">
+                <thead>
+                  <tr>
+                    <th style="width: 40px;"><input type="checkbox" id="damagedSelectAll"></th>
+                    <th>Book Details</th>
+                    <th>Copy / Acc. No.</th>
+                    <th>Location</th>
+                    <th>Damage Type</th>
+                    <th>Reported On</th>
+                    <th>Reported By</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="damagedBooksTableBody"></tbody>
+              </table>
+            </div>
+            <div class="inv-table-footer">
+              <div class="inv-entries-info" id="damagedFooterInfo">Showing 1 to 10 of 326 items</div>
+              <div class="inv-pagination" id="damagedPagination"></div>
+            </div>
+          </div>
+
+          <aside class="damaged-side-panel">
+            <div class="shelf-side-card">
+              <h2>Damage Overview</h2>
+              <div class="shelf-overview-body">
+                <div class="damaged-donut" aria-label="Damage overview chart"><span>326<small>Total</small></span></div>
+                <div class="shelf-legend damaged-legend">
+                  <div><i class="torn"></i><span>Torn Pages</span><strong>112 (34.4%)</strong></div>
+                  <div><i class="water"></i><span>Water Damage</span><strong>84 (25.8%)</strong></div>
+                  <div><i class="cover"></i><span>Cover Damaged</span><strong>66 (20.2%)</strong></div>
+                  <div><i class="spine"></i><span>Spine Broken</span><strong>42 (12.9%)</strong></div>
+                  <div><i class="other"></i><span>Other</span><strong>22 (6.7%)</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="shelf-side-card">
+              <h2>Location Wise</h2>
+              <div class="damaged-location-list">
+                <div><span>Main Library</span><strong>156 (47.9%)</strong><em style="width:86%;"></em></div>
+                <div><span>West Wing</span><strong>78 (23.9%)</strong><em style="width:58%;"></em></div>
+                <div><span>East Wing</span><strong>54 (16.6%)</strong><em style="width:42%;"></em></div>
+                <div><span>Digital Library</span><strong>28 (8.6%)</strong><em style="width:22%;"></em></div>
+                <div><span>Other Locations</span><strong>10 (3.1%)</strong><em style="width:9%;"></em></div>
+              </div>
+            </div>
+            <div class="shelf-side-card">
+              <h2>Quick Actions</h2>
+              <div class="bc-action-list shelf-action-list">
+                <a href="#" class="bc-action-item" id="damagedSendRepairBtn"><div class="bc-action-icon" style="background:#eff6ff;color:#2563eb;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4"/><path d="M15 5l4 4"/></svg></div><div class="bc-action-text"><strong>Send for Repair</strong><span>Send selected books for repair</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a>
+                <a href="#" class="bc-action-item" id="damagedMarkRepairedBtn"><div class="bc-action-icon" style="background:#dcfce7;color:#059669;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><div class="bc-action-text"><strong>Mark as Repaired</strong><span>Update books repair status</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a>
+                <a href="#" class="bc-action-item" id="damagedWithdrawBtn"><div class="bc-action-icon" style="background:#fee2e2;color:#ef4444;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="bc-action-text"><strong>Withdraw Book</strong><span>Withdraw damaged books</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a>
+                <a href="#" class="bc-action-item" id="damagedDownloadReportBtn"><div class="bc-action-icon" style="background:#f8fafc;color:#475569;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="bc-action-text"><strong>Download Damage Report</strong><span>Export damaged books report</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="inv-workspace" data-section="lost" style="display: none;">
+        <div class="inv-dashboard-title">
+          <div class="inv-dashboard-title-left">
+            <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 6px; font-weight: 500;">Inventory &nbsp;/&nbsp; Lost Books</div>
+            <h1>Lost Books</h1>
+            <p style="color: #64748b; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 450;">Track and manage books reported as lost by members or marked as missing.</p>
+          </div>
+        </div>
+
+        <div class="lost-stat-row">
+          <div class="inv-stat-card lost-stat-card"><div class="inv-stat-icon-wrapper red-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Total Lost Books</span><span class="inv-stat-value">128</span><span class="inv-stat-period">All time</span></div></div>
+          <div class="inv-stat-card lost-stat-card"><div class="inv-stat-icon-wrapper orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Reported This Month</span><span class="inv-stat-value">28</span><span class="inv-stat-change" style="color:#ea580c;">21.9% <span class="inv-stat-period">of total</span></span></div></div>
+          <div class="inv-stat-card lost-stat-card"><div class="inv-stat-icon-wrapper blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2h8l4 4v16H4V2h4z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Unresolved</span><span class="inv-stat-value">74</span><span class="inv-stat-change" style="color:#2563eb;">57.8% <span class="inv-stat-period">of total</span></span></div></div>
+          <div class="inv-stat-card lost-stat-card"><div class="inv-stat-icon-wrapper green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Resolved</span><span class="inv-stat-value">54</span><span class="inv-stat-change positive">42.2% <span class="inv-stat-period">of total</span></span></div></div>
+          <div class="inv-stat-card lost-stat-card"><div class="inv-stat-icon-wrapper purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M8 6V4h8v2M8 12h8M8 16h8"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Total Fine Pending</span><span class="inv-stat-value">₹ 31,450</span><span class="inv-stat-change" style="color:#7c3aed;">From 46 books</span></div></div>
+          <div class="inv-stat-card lost-stat-card"><div class="inv-stat-icon-wrapper grey-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Closed This Month</span><span class="inv-stat-value">16</span><span class="inv-stat-period">11.7% of total</span></div></div>
+        </div>
+
+        <div class="inv-filter-card lost-filter-card">
+          <div class="inv-filters-left">
+            <div class="inv-filter-group lost-search-group"><label>Search</label><div class="inv-filter-input-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="lostSearchInput" placeholder="Search by title, author, ISBN, barcode..."></div></div>
+            <div class="inv-filter-group"><label>Status</label><select id="lostStatusSelect" class="inv-select-custom"><option value="">All Status</option><option>Unresolved</option><option>Resolved</option></select></div>
+            <div class="inv-filter-group"><label>Reported By</label><select id="lostReporterSelect" class="inv-select-custom"><option value="">All</option><option>Rahul Verma</option><option>Anita Deshmukh</option><option>Vikram Singh</option><option>Neha Kapoor</option><option>Suguna Koren</option></select></div>
+            <div class="inv-filter-group"><label>Location</label><select id="lostLocationSelect" class="inv-select-custom"><option value="">All Locations</option><option>Main Library</option><option>West Wing</option><option>East Wing</option><option>Digital Library</option></select></div>
+            <div class="inv-filter-group"><label>Loss Type</label><select id="lostTypeSelect" class="inv-select-custom"><option value="">All Types</option><option>Lost by Member</option><option>Lost in Library</option></select></div>
+            <div class="inv-filter-group"><label>Reported Date</label><button class="inv-btn secondary lost-date-btn" type="button" id="lostDateRangeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Select date range</button></div>
+            <button class="inv-btn secondary" id="lostMoreFiltersBtn" style="margin-top: 18px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>More Filters</button>
+          </div>
+          <div class="inv-filters-right"><button class="inv-btn secondary" id="lostExportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Export</button><button class="inv-btn lost-report-btn" id="reportLostBookBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Report Lost Book</button></div>
+        </div>
+
+        <div class="copies-tab-bar lost-tab-bar" id="lostTabBar">
+          <button class="copies-tab active" data-lost-tab="">All Lost Books <span class="copies-tab-count">128</span></button>
+          <button class="copies-tab" data-lost-tab="Unresolved">Unresolved <span class="copies-tab-count">74</span></button>
+          <button class="copies-tab" data-lost-tab="Resolved">Resolved <span class="copies-tab-count">54</span></button>
+          <button class="copies-tab" data-lost-tab="Reported This Month">Reported This Month <span class="copies-tab-count">28</span></button>
+        </div>
+
+        <div class="lost-content-grid">
+          <div class="inv-table-card lost-table-card">
+            <div class="inv-table-header"><div class="inv-entries-info" id="lostEntriesInfo">Showing 1 to 10 of 128 books</div><div class="inv-table-controls"></div></div>
+            <div class="inv-table-responsive">
+              <table class="inv-custom-table lost-table">
+                <thead><tr><th style="width: 40px;"><input type="checkbox" id="lostSelectAll"></th><th>Book Details</th><th>Accession No.</th><th>Copy / Barcode</th><th>Location</th><th>Lost On</th><th>Reported By</th><th>Loss Type</th><th>Fine (₹)</th><th>Actions</th></tr></thead>
+                <tbody id="lostBooksTableBody"></tbody>
+              </table>
+            </div>
+            <div class="inv-table-footer"><div class="inv-entries-info" id="lostFooterInfo">Showing 1 to 10 of 128 books</div><div class="inv-pagination" id="lostPagination"></div></div>
+          </div>
+
+          <aside class="lost-side-panel">
+            <div class="shelf-side-card"><h2>Loss Overview</h2><div class="shelf-overview-body"><div class="lost-donut" aria-label="Loss overview chart"><span>128<small>Total</small></span></div><div class="shelf-legend lost-legend"><div><i class="member"></i><span>Lost by Member</span><strong>72 (56.3%)</strong></div><div><i class="library"></i><span>Lost in Library</span><strong>48 (37.5%)</strong></div><div><i class="other"></i><span>Other</span><strong>8 (6.2%)</strong></div></div></div></div>
+            <div class="shelf-side-card"><h2>Status Overview</h2><div class="lost-status-bars"><div><span>Unresolved</span><strong>74 (57.8%)</strong><em class="unresolved" style="width:72%;"></em></div><div><span>Resolved</span><strong>54 (42.2%)</strong><em class="resolved" style="width:55%;"></em></div></div></div>
+            <div class="shelf-side-card"><h2>Top Locations</h2><div class="lost-location-list"><div><i class="blue">⌂</i><span>Main Library</span><strong>56</strong></div><div><i class="blue">⌂</i><span>West Wing</span><strong>28</strong></div><div><i class="green">⌂</i><span>East Wing</span><strong>24</strong></div><div><i class="green">⌂</i><span>Digital Library</span><strong>12</strong></div><div><i class="grey">⌂</i><span>Others</span><strong>8</strong></div></div></div>
+            <div class="shelf-side-card"><h2>Quick Actions</h2><div class="bc-action-list shelf-action-list"><a href="#" class="bc-action-item" id="lostReminderBtn"><div class="bc-action-icon" style="background:#eff6ff;color:#2563eb;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-8 0v2"/><circle cx="12" cy="7" r="4"/><path d="M22 12h-4M6 12H2"/></svg></div><div class="bc-action-text"><strong>Send Reminder to Members</strong><span>Email members about overdue/lost books</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a><a href="#" class="bc-action-item" id="lostCollectFinesBtn"><div class="bc-action-icon" style="background:#dbeafe;color:#2563eb;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h8M8 17h5"/></svg></div><div class="bc-action-text"><strong>Collect Pending Fines</strong><span>View and collect pending fines</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a><a href="#" class="bc-action-item" id="lostReportQuickBtn"><div class="bc-action-icon" style="background:#fdf2f8;color:#9f1239;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="bc-action-text"><strong>View Lost Book Report</strong><span>Generate detailed lost books report</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a></div></div>
+          </aside>
+        </div>
+      </section>
+      
+      <section class="inv-workspace" data-section="audit" style="display: none;">
+        <div class="inv-dashboard-title">
+          <div class="inv-dashboard-title-left">
+            <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 6px; font-weight: 500;">Inventory &nbsp;/&nbsp; Inventory Audit</div>
+            <h1>Inventory Audit</h1>
+            <p style="color: #64748b; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 450;">Conduct and manage inventory audits to ensure accuracy, accountability and compliance.</p>
+          </div>
+        </div>
+
+        <div class="audit-mgmt-stat-row">
+          <div class="inv-stat-card audit-mgmt-stat-card"><div class="inv-stat-icon-wrapper blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14H4V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Total Audits</span><span class="inv-stat-value">64</span><span class="inv-stat-period">All time</span></div></div>
+          <div class="inv-stat-card audit-mgmt-stat-card"><div class="inv-stat-icon-wrapper green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Completed Audits</span><span class="inv-stat-value">38</span><span class="inv-stat-change positive">59.4% <span class="inv-stat-period">of total</span></span></div></div>
+          <div class="inv-stat-card audit-mgmt-stat-card"><div class="inv-stat-icon-wrapper orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h12M6 22h12M8 2c0 5 8 5 8 10s-8 5-8 10M16 2c0 5-8 5-8 10s8 5 8 10"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">In Progress</span><span class="inv-stat-value">12</span><span class="inv-stat-change" style="color:#ea580c;">18.8% <span class="inv-stat-period">of total</span></span></div></div>
+          <div class="inv-stat-card audit-mgmt-stat-card"><div class="inv-stat-icon-wrapper purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 17h.01"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Discrepancies Found</span><span class="inv-stat-value">1,248</span><span class="inv-stat-change" style="color:#7c3aed;">This month</span></div></div>
+          <div class="inv-stat-card audit-mgmt-stat-card"><div class="inv-stat-icon-wrapper red-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Items Missing/Unaccounted</span><span class="inv-stat-value">312</span><span class="inv-stat-period">This month</span></div></div>
+          <div class="inv-stat-card audit-mgmt-stat-card"><div class="inv-stat-icon-wrapper blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2h8l4 4v16H4V2h4z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Last Audit</span><span class="inv-stat-value" style="font-size:1.05rem;">10 May 2024</span><span class="inv-stat-period">Main Library</span></div></div>
+        </div>
+
+        <div class="inv-filter-card audit-mgmt-filter-card">
+          <div class="inv-filters-left">
+            <div class="inv-filter-group audit-mgmt-search-group"><label>Search</label><div class="inv-filter-input-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="auditMgmtSearchInput" placeholder="Search by audit ID, name, location..."></div></div>
+            <div class="inv-filter-group"><label>Location</label><select id="auditMgmtLocationSelect" class="inv-select-custom"><option value="">All Locations</option><option>Main Library</option><option>West Wing</option><option>East Wing</option><option>Digital Library</option></select></div>
+            <div class="inv-filter-group"><label>Audit Type</label><select id="auditMgmtTypeSelect" class="inv-select-custom"><option value="">All Types</option><option>Full Stock Audit</option><option>Sectional Audit</option><option>Category Audit</option></select></div>
+            <div class="inv-filter-group"><label>Status</label><select id="auditMgmtStatusSelect" class="inv-select-custom"><option value="">All Status</option><option>Completed</option><option>In Progress</option><option>Cancelled</option><option>Scheduled</option></select></div>
+            <div class="inv-filter-group"><label>Date Range</label><button class="inv-btn secondary audit-mgmt-date-btn" type="button" id="auditMgmtDateRangeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Select date range</button></div>
+            <button class="inv-btn secondary" id="auditMgmtMoreFiltersBtn" style="margin-top: 18px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>More Filters</button>
+          </div>
+          <div class="inv-filters-right"><button class="inv-btn secondary" id="auditMgmtExportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Export</button><button class="inv-btn" id="auditMgmtNewBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>New Audit</button></div>
+        </div>
+
+        <div class="copies-tab-bar audit-mgmt-tab-bar" id="auditMgmtTabBar">
+          <button class="copies-tab active" data-audit-mgmt-tab="">All Audits <span class="copies-tab-count">64</span></button>
+          <button class="copies-tab" data-audit-mgmt-tab="In Progress">In Progress <span class="copies-tab-count">12</span></button>
+          <button class="copies-tab" data-audit-mgmt-tab="Completed">Completed <span class="copies-tab-count">38</span></button>
+          <button class="copies-tab" data-audit-mgmt-tab="Discrepancies">Discrepancies <span class="copies-tab-count">10</span></button>
+          <button class="copies-tab" data-audit-mgmt-tab="Scheduled">Scheduled <span class="copies-tab-count">4</span></button>
+        </div>
+
+        <div class="audit-mgmt-content-grid">
+          <div class="inv-table-card audit-mgmt-table-card">
+            <div class="inv-table-header"><div class="inv-entries-info" id="auditMgmtEntriesInfo">Showing 1 to 10 of 64 audits</div><div class="inv-table-controls"><div class="inv-show-entries">Show<select id="auditMgmtPerPageSelect" class="inv-select-small"><option value="10">10</option><option value="25">25</option><option value="50">50</option></select>entries</div></div></div>
+            <div class="inv-table-responsive"><table class="inv-custom-table audit-mgmt-table"><thead><tr><th style="width:40px;"><input type="checkbox" id="auditMgmtSelectAll"></th><th>Audit ID</th><th>Audit Name</th><th>Location</th><th>Audit Type</th><th>Auditor(s)</th><th>Started On</th><th>Status</th><th>Items Checked</th><th>Discrepancies</th><th>Actions</th></tr></thead><tbody id="auditMgmtTableBody"></tbody></table></div>
+            <div class="inv-table-footer"><div class="inv-entries-info" id="auditMgmtFooterInfo">Showing 1 to 10 of 64 audits</div><div class="inv-pagination" id="auditMgmtPagination"></div></div>
+          </div>
+
+          <aside class="audit-mgmt-side-panel">
+            <div class="shelf-side-card"><h2>Audit Summary (This Month)</h2><div class="shelf-overview-body"><div class="audit-mgmt-donut" aria-label="Audit summary chart"><span>12,450<small>Items Checked</small></span></div><div class="shelf-legend audit-mgmt-legend"><div><i class="matched"></i><span>Matched</span><strong>11,202 (89.97%)</strong></div><div><i class="disc"></i><span>Discrepancies</span><strong>1,248 (10.03%)</strong></div></div></div><a href="#" class="audit-mgmt-detail-link" id="auditMgmtDetailReport">View Detailed Report →</a></div>
+            <div class="shelf-side-card"><h2>Discrepancy Breakdown</h2><div class="audit-mgmt-breakdown"><div><span>Missing / Unaccounted</span><strong class="bad">312</strong></div><div><span>Wrong Location</span><strong class="warn">548</strong></div><div><span>Damaged</span><strong class="blue">246</strong></div><div><span>Others</span><strong class="purple">142</strong></div></div></div>
+            <div class="shelf-side-card"><h2>Audit Trend (Last 6 Months)</h2><div class="audit-mgmt-chart"><svg viewBox="0 0 260 120" preserveAspectRatio="none"><polyline points="5,92 55,68 105,80 155,48 205,70 255,25" fill="none" stroke="#2563eb" stroke-width="3"/><g fill="#2563eb"><circle cx="5" cy="92" r="4"/><circle cx="55" cy="68" r="4"/><circle cx="105" cy="80" r="4"/><circle cx="155" cy="48" r="4"/><circle cx="205" cy="70" r="4"/><circle cx="255" cy="25" r="4"/></g></svg><div><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span></div></div></div>
+            <div class="shelf-side-card"><h2>Quick Actions</h2><div class="bc-action-list shelf-action-list"><a href="#" class="bc-action-item" id="auditMgmtScheduleQuick"><div class="bc-action-icon" style="background:#ccfbf1;color:#0f766e;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M9 14l2 2 4-4"/></svg></div><div class="bc-action-text"><strong>Schedule New Audit</strong><span>Plan and schedule a new audit</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a><a href="#" class="bc-action-item" id="auditMgmtChecklistQuick"><div class="bc-action-icon" style="background:#fff7ed;color:#ea580c;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l2 2 4-4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div class="bc-action-text"><strong>Audit Checklist</strong><span>View audit checklist and guidelines</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a><a href="#" class="bc-action-item" id="auditMgmtDiscrepancyQuick"><div class="bc-action-icon" style="background:#fee2e2;color:#ef4444;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg></div><div class="bc-action-text"><strong>Discrepancy Report</strong><span>View and manage discrepancies</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a><a href="#" class="bc-action-item" id="auditMgmtSettingsQuick"><div class="bc-action-icon" style="background:#faf5ff;color:#7c3aed;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82"/></svg></div><div class="bc-action-text"><strong>Audit Settings</strong><span>Manage audit rules and preferences</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a></div></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="inv-workspace" data-section="reports" style="display: none;">
+        <div class="inv-dashboard-title">
+          <div class="inv-dashboard-title-left">
+            <div style="font-size: 0.8rem; color: #64748b; margin-bottom: 6px; font-weight: 500;">Inventory &nbsp;/&nbsp; Reports</div>
+            <h1>Inventory Reports</h1>
+            <p style="color: #64748b; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 450;">View and analyze inventory data with powerful reports and insights.</p>
+          </div>
+        </div>
+
+        <div class="reports-mgmt-stat-row">
+          <div class="inv-stat-card reports-mgmt-stat-card"><div class="inv-stat-icon-wrapper blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2h8l4 4v16H4V2h4z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Total Reports</span><span class="inv-stat-value">24</span><span class="inv-stat-period">All time</span></div></div>
+          <div class="inv-stat-card reports-mgmt-stat-card"><div class="inv-stat-icon-wrapper green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/><path d="M5 9l5-4 6 7 5-6"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Generated This Month</span><span class="inv-stat-value">12</span><span class="inv-stat-change positive">50% <span class="inv-stat-period">of total</span></span></div></div>
+          <div class="inv-stat-card reports-mgmt-stat-card"><div class="inv-stat-icon-wrapper purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Scheduled Reports</span><span class="inv-stat-value">8</span><span class="inv-stat-change" style="color:#7c3aed;">33.3% <span class="inv-stat-period">of total</span></span></div></div>
+          <div class="inv-stat-card reports-mgmt-stat-card"><div class="inv-stat-icon-wrapper orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Total Downloads</span><span class="inv-stat-value">156</span><span class="inv-stat-period">This month</span></div></div>
+          <div class="inv-stat-card reports-mgmt-stat-card"><div class="inv-stat-icon-wrapper red-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 14h6"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Last Generated</span><span class="inv-stat-value" style="font-size:1.05rem;">10 May 2024</span><span class="inv-stat-period">Stock Summary Report</span></div></div>
+        </div>
+
+        <div class="inv-filter-card reports-mgmt-filter-card">
+          <div class="inv-filters-left">
+            <div class="inv-filter-group"><label>Report Category</label><select id="reportsMgmtCategorySelect" class="inv-select-custom"><option value="">All Categories</option><option>Stock Reports</option><option>Acquisition Reports</option><option>Transaction Reports</option><option>Audit & Compliance</option><option>Loss & Damage Reports</option><option>Usage Reports</option></select></div>
+            <div class="inv-filter-group"><label>Report Type</label><select id="reportsMgmtTypeSelect" class="inv-select-custom"><option value="">All Types</option><option>Summary</option><option>Detailed</option></select></div>
+            <div class="inv-filter-group"><label>Location / Branch</label><select id="reportsMgmtLocationSelect" class="inv-select-custom"><option value="">All Locations</option><option>Main Library</option><option>West Wing</option><option>East Wing</option><option>Digital Library</option></select></div>
+            <div class="inv-filter-group"><label>Date Range</label><button class="inv-btn secondary reports-mgmt-date-btn" type="button" id="reportsMgmtDateRangeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>01 May 2024 - 10 May 2024</button></div>
+            <button class="inv-btn secondary" id="reportsMgmtMoreFiltersBtn" style="margin-top: 18px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>More Filters</button>
+          </div>
+          <div class="inv-filters-right"><button class="inv-btn" id="reportsMgmtGenerateBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Generate Report</button></div>
+        </div>
+
+        <div class="reports-mgmt-content-grid">
+          <aside class="reports-mgmt-left-panel">
+            <div class="shelf-side-card"><h2>Report Categories</h2><div class="reports-mgmt-category-list" id="reportsMgmtCategoryList"><button class="active" data-reports-mgmt-category=""><span>▣</span>All Reports<strong>24</strong></button><button data-reports-mgmt-category="Stock Reports"><span>▣</span>Stock Reports<strong>6</strong></button><button data-reports-mgmt-category="Acquisition Reports"><span>▣</span>Acquisition Reports<strong>4</strong></button><button data-reports-mgmt-category="Transaction Reports"><span>▣</span>Transaction Reports<strong>5</strong></button><button data-reports-mgmt-category="Audit & Compliance"><span>▣</span>Audit & Compliance<strong>3</strong></button><button data-reports-mgmt-category="Loss & Damage Reports"><span>△</span>Loss & Damage Reports<strong>3</strong></button><button data-reports-mgmt-category="Usage Reports"><span>▣</span>Usage Reports<strong>3</strong></button></div></div>
+            <div class="shelf-side-card"><h2>Popular Reports</h2><div class="reports-mgmt-popular-list"><div><i class="blue">▣</i><span><strong>Stock Summary Report</strong><small>Generated 45 times</small></span></div><div><i class="grey">▣</i><span><strong>Book Copies Report</strong><small>Generated 32 times</small></span></div><div><i class="orange">▣</i><span><strong>Overdue Books Report</strong><small>Generated 28 times</small></span></div><button class="inv-btn secondary" id="reportsMgmtViewAllBtn">View All Reports ›</button></div></div>
+          </aside>
+
+          <div class="inv-table-card reports-mgmt-table-card">
+            <div class="reports-mgmt-table-title"><h2>All Reports</h2><div><div class="inv-filter-input-wrapper reports-mgmt-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="reportsMgmtSearchInput" placeholder="Search reports..."></div><label>Sort by:<select id="reportsMgmtSortSelect" class="inv-select-small"><option>Recently Generated</option><option>Name</option><option>Category</option></select></label></div></div>
+            <div class="inv-table-responsive"><table class="inv-custom-table reports-mgmt-table"><thead><tr><th>Report Name</th><th>Category</th><th>Report Type</th><th>Description</th><th>Last Generated</th><th>Actions</th></tr></thead><tbody id="reportsMgmtTableBody"></tbody></table></div>
+            <div class="inv-table-footer"><div class="inv-entries-info" id="reportsMgmtFooterInfo">Showing 1 to 10 of 24 reports</div><div class="inv-pagination" id="reportsMgmtPagination"></div></div>
+          </div>
+
+          <aside class="reports-mgmt-side-panel">
+            <div class="shelf-side-card"><h2>Reports Overview (This Month)</h2><div class="shelf-overview-body"><div class="reports-mgmt-donut" aria-label="Reports overview chart"><span>12<small>Reports</small></span></div><div class="shelf-legend reports-mgmt-legend"><div><i class="stock"></i><span>Stock Reports</span><strong>5 (41.7%)</strong></div><div><i class="transaction"></i><span>Transaction Reports</span><strong>3 (25.0%)</strong></div><div><i class="acquisition"></i><span>Acquisition Reports</span><strong>2 (16.7%)</strong></div><div><i class="audit"></i><span>Audit & Compliance</span><strong>1 (8.3%)</strong></div><div><i class="loss"></i><span>Loss & Damage</span><strong>1 (8.3%)</strong></div></div></div></div>
+            <div class="shelf-side-card"><h2>Top Locations in Reports</h2><div class="reports-mgmt-location-bars"><div><span>Main Library</span><strong>8</strong><em class="blue" style="width:86%;"></em></div><div><span>West Wing</span><strong>4</strong><em class="teal" style="width:58%;"></em></div><div><span>East Wing</span><strong>3</strong><em class="green" style="width:42%;"></em></div><div><span>Digital Library</span><strong>2</strong><em class="green" style="width:24%;"></em></div><div><span>Children Section</span><strong>1</strong><em class="teal" style="width:12%;"></em></div></div></div>
+            <div class="shelf-side-card"><h2>Quick Actions</h2><div class="bc-action-list shelf-action-list"><a href="#" class="bc-action-item" id="reportsMgmtCustomQuick"><div class="bc-action-icon" style="background:#eff6ff;color:#2563eb;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2h8l4 4v16H4V2h4z"/><path d="M14 2v6h6"/></svg></div><div class="bc-action-text"><strong>Create Custom Report</strong><span>Generate a custom inventory report</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a><a href="#" class="bc-action-item" id="reportsMgmtScheduleQuick"><div class="bc-action-icon" style="background:#dbeafe;color:#2563eb;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div class="bc-action-text"><strong>Schedule New Report</strong><span>Setup automated report delivery</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a><a href="#" class="bc-action-item" id="reportsMgmtHistoryQuick"><div class="bc-action-icon" style="background:#f8fafc;color:#475569;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg></div><div class="bc-action-text"><strong>Export Report History</strong><span>Download your report history</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a><a href="#" class="bc-action-item" id="reportsMgmtTemplatesQuick"><div class="bc-action-icon" style="background:#faf5ff;color:#7c3aed;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2h8l4 4v16H4V2h4z"/><path d="M8 13h8M8 17h8"/></svg></div><div class="bc-action-text"><strong>Manage Report Templates</strong><span>Create and manage templates</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="bc-action-chevron"><polyline points="9 18 15 12 9 6"/></svg></a></div></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="inv-workspace" data-section="notifications" style="display: none;">
+        <div class="inv-dashboard-title">
+          <div class="inv-dashboard-title-left">
+            <h1>Notifications <span class="notif-mgmt-title-badge">12</span></h1>
+            <p style="color: #64748b; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 450;">Stay updated with important inventory alerts and activities.</p>
+          </div>
+          <div class="inv-dashboard-title-right">
+            <button class="inv-btn secondary" id="notifMarkAllBtn"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Mark All as Read</button>
+            <button class="inv-btn secondary" id="notifSettingsBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82"/></svg>Notification Settings</button>
+          </div>
+        </div>
+
+        <div class="notif-mgmt-stat-row">
+          <div class="inv-stat-card notif-mgmt-stat-card"><div class="inv-stat-icon-wrapper blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Total Notifications</span><span class="inv-stat-value">128</span><span class="inv-stat-change positive">12 new</span></div></div>
+          <div class="inv-stat-card notif-mgmt-stat-card"><div class="inv-stat-icon-wrapper orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Overdue Alerts</span><span class="inv-stat-value">28</span><span class="inv-stat-change" style="color:#ea580c;">Action required</span></div></div>
+          <div class="inv-stat-card notif-mgmt-stat-card"><div class="inv-stat-icon-wrapper blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Low Stock Alerts</span><span class="inv-stat-value">22</span><span class="inv-stat-change" style="color:#2563eb;">This week</span></div></div>
+          <div class="inv-stat-card notif-mgmt-stat-card"><div class="inv-stat-icon-wrapper red-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">Lost/Damaged Reports</span><span class="inv-stat-value">8</span><span class="inv-stat-change" style="color:#7c3aed;">This month</span></div></div>
+          <div class="inv-stat-card notif-mgmt-stat-card"><div class="inv-stat-icon-wrapper purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></div><div class="inv-stat-info"><span class="inv-stat-label">System Updates</span><span class="inv-stat-value">5</span><span class="inv-stat-change" style="color:#7c3aed;">Unread</span></div></div>
+        </div>
+
+        <div class="notif-mgmt-content-grid">
+          <aside class="notif-mgmt-left-panel">
+            <div class="shelf-side-card"><h2>Categories</h2><div class="notif-mgmt-category-list" id="notifMgmtCategoryList"><button class="active" data-notif-category=""><span>♢</span>All Notifications<strong>128</strong></button><button data-notif-category="Book Copies"><span>▣</span>Book Copies<strong>32</strong></button><button data-notif-category="Lost Books"><span>△</span>Lost Books<strong>18</strong></button><button data-notif-category="Damaged Books"><span>♙</span>Damaged Books<strong>15</strong></button><button data-notif-category="Stock Verification"><span>▣</span>Stock Verification<strong>12</strong></button><button data-notif-category="Book Transfer"><span>↔</span>Book Transfers<strong>10</strong></button><button data-notif-category="System"><span>✺</span>System<strong>8</strong></button><button data-notif-category="Reminder"><span>▱</span>Reminders<strong>26</strong></button><button data-notif-category="Announcement"><span>◁</span>Announcements<strong>7</strong></button></div></div>
+          </aside>
+
+          <div class="inv-table-card notif-mgmt-list-card">
+            <div class="copies-tab-bar notif-mgmt-tabs"><button class="copies-tab active" data-notif-tab="">All</button><button class="copies-tab" data-notif-tab="Unread">Unread (12)</button><button class="copies-tab" data-notif-tab="Important">Important (6)</button><button class="copies-tab" data-notif-tab="Archived">Archived</button></div>
+            <div class="notif-mgmt-toolbar"><div class="inv-filter-input-wrapper notif-mgmt-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="notifMgmtSearchInput" placeholder="Search notifications..."></div><button class="inv-btn secondary" id="notifFilterBtn"><svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12 10 19 14 21 14 12 22 3"/></svg>Filter</button><button class="inv-btn secondary" id="notifSortBtn"><svg viewBox="0 0 24 24"><path d="M8 3v18M4 7l4-4 4 4M16 21V3M12 17l4 4 4-4"/></svg>Latest First</button></div>
+            <div class="notif-mgmt-list" id="notifMgmtList"></div>
+            <div class="inv-table-footer"><div class="inv-entries-info" id="notifMgmtFooterInfo">Showing 1 to 10 of 128 notifications</div><div class="inv-pagination" id="notifMgmtPagination"></div></div>
+          </div>
+
+          <aside class="notif-mgmt-side-panel">
+            <div class="shelf-side-card notif-mgmt-detail-card" id="notifMgmtDetail"></div>
+            <div class="shelf-side-card"><h2>Quick Actions</h2><div class="notif-mgmt-quick-grid"><button id="notifReportsQuick"><span class="blue">▥</span>View Reports</button><button id="notifOverdueQuick"><span class="orange">⌛</span>Check Overdue</button><button id="notifStockQuick"><span class="green">▣</span>Stock Verification</button><button id="notifCopiesQuick"><span class="blue">▤</span>Add Book Copies</button></div></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="inv-workspace profile-mgmt-workspace" data-section="profile" style="display: none;">
+        <div class="profile-mgmt-title">
+          <h1>Profile</h1>
+          <div class="profile-mgmt-breadcrumb">Home &nbsp;›&nbsp; <strong>Profile</strong></div>
+        </div>
+
+        <div class="profile-mgmt-hero">
+          <div class="profile-mgmt-identity">
+            <div class="profile-mgmt-avatar">SK<button type="button" id="profileEditAvatarBtn">✎</button></div>
+            <div>
+              <h2>Suguna Koren <span>Inventory Manager</span></h2>
+              <p>✉ suguna.koren@libraryms.com</p>
+              <p>⌕ +91 98765 43210</p>
+              <p>⌖ Main Library, City Campus</p>
+              <p>▣ Employee ID : INV-2024-015</p>
+            </div>
+          </div>
+          <div class="profile-mgmt-meta">
+            <div><span>Role</span><strong>Inventory Manager</strong></div>
+            <div><span>Department</span><strong>Library Operations</strong></div>
+            <div><span>Location</span><strong>Main Library</strong></div>
+            <div><span>Member Since</span><strong>15 Jan 2024</strong></div>
+            <div><span>Last Login</span><strong>◷ 12 May 2024, 10:45 AM</strong></div>
+          </div>
+          <div class="profile-mgmt-completion">
+            <div class="profile-mgmt-ring"><span>85%</span></div>
+            <div><h3>Profile Completion</h3><p>Keep your profile updated</p><button class="inv-btn secondary" id="profilePictureBtn">▣ Update Profile Picture</button></div>
+          </div>
+        </div>
+
+        <div class="profile-mgmt-tabs">
+          <button class="active" data-profile-tab="personal">♙ Personal Information</button>
+          <button data-profile-tab="contact">⌕ Contact Details</button>
+          <button data-profile-tab="password">▣ Change Password</button>
+          <button data-profile-tab="preferences">☷ Preferences</button>
+          <button data-profile-tab="activity">◷ Activity Log</button>
+        </div>
+
+        <div class="profile-mgmt-content-grid">
+          <div class="profile-mgmt-main-card" id="profileMgmtMainCard"></div>
+          <aside class="profile-mgmt-side-panel">
+            <div class="profile-mgmt-side-card">
+              <h2>♙ Account Summary <button type="button" id="profileSummaryOpenBtn">›</button></h2>
+              <div class="profile-mgmt-summary-list">
+                <div><span>Username</span><b>:</b><strong>suguna.koren</strong></div>
+                <div><span>Email</span><b>:</b><strong>suguna.koren@libraryms.com</strong></div>
+                <div><span>Phone</span><b>:</b><strong>+91 98765 43210</strong></div>
+                <div><span>Account Status</span><b>:</b><strong class="ok">Active</strong></div>
+                <div><span>Email Verified</span><b>:</b><strong class="verified">✓ Verified</strong></div>
+                <div><span>Two-Factor Auth</span><b>:</b><strong class="muted">Disabled</strong></div>
+              </div>
+            </div>
+            <div class="profile-mgmt-side-card">
+              <div class="profile-mgmt-side-title"><h2>◷ Recent Activity</h2><a href="#" id="profileViewActivityBtn">View All</a></div>
+              <div class="profile-mgmt-activity-list">
+                <div><i class="green">◷</i><span>Logged in to the system</span><time>12 May 2024, 10:45 AM</time></div>
+                <div><i class="green">▣</i><span>Stock verification completed</span><time>12 May 2024, 09:30 AM</time></div>
+                <div><i class="orange">▣</i><span>Updated book inventory</span><time>11 May 2024, 04:20 PM</time></div>
+                <div><i class="purple">♬</i><span>Downloaded inventory report</span><time>11 May 2024, 11:15 AM</time></div>
+                <div><i class="orange">△</i><span>Password changed</span><time>10 May 2024, 03:40 PM</time></div>
+              </div>
+            </div>
+            <div class="profile-mgmt-side-card">
+              <div class="profile-mgmt-side-title"><h2>◷ Sessions</h2><a href="#" id="profileViewSessionsBtn">View All</a></div>
+              <div class="profile-mgmt-session">
+                <span>ⓘ</span>
+                <div><strong>Current Session</strong><p>Chrome on Windows · 12 May 2024, 10:45 AM · Main Library</p></div>
+                <em>Active</em>
+              </div>
+              <button class="profile-mgmt-logout-other" id="profileLogoutOtherBtn">↪ Log out from all other devices</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+      
+      <section class="inv-workspace settings-mgmt-workspace" data-section="settings" style="display: none;">
+        <div class="settings-mgmt-title-row">
+          <div><h1>Settings</h1><p>Manage your library system preferences and configurations.</p></div>
+          <div><button class="inv-btn secondary" id="settingsResetBtn">↻ Reset to Defaults</button><button class="inv-btn settings-save-btn" id="settingsSaveBtn">▣ Save All Changes</button></div>
+        </div>
+
+        <div class="settings-mgmt-content-grid">
+          <aside class="settings-mgmt-left-panel">
+            <button class="active" data-settings-tab="general"><span>⚙</span><strong>General Settings</strong><small>System general preferences</small></button>
+            <button data-settings-tab="library"><span>▣</span><strong>Library Information</strong><small>Library details and addresses</small></button>
+            <button data-settings-tab="users"><span>♙</span><strong>User Management</strong><small>Roles, permissions & users</small></button>
+            <button data-settings-tab="email"><span>✉</span><strong>Email Settings</strong><small>SMTP and email preferences</small></button>
+            <button data-settings-tab="notifications"><span>♢</span><strong>Notification Settings</strong><small>System notifications</small></button>
+            <button data-settings-tab="security"><span>⌾</span><strong>Security Settings</strong><small>Password policy & 2FA</small></button>
+            <button data-settings-tab="backup"><span>▱</span><strong>Backup & Restore</strong><small>Backup system data</small></button>
+            <button data-settings-tab="system"><span>◉</span><strong>System Preferences</strong><small>Localization & date/time</small></button>
+            <button data-settings-tab="integration"><span>⌘</span><strong>Integration Settings</strong><small>Third-party integrations</small></button>
+            <button data-settings-tab="logs"><span>▤</span><strong>Logs & Activity</strong><small>View system logs</small></button>
+          </aside>
+
+          <div class="settings-mgmt-main-card" id="settingsMgmtMainCard"></div>
+
+          <aside class="settings-mgmt-side-panel">
+            <div class="settings-mgmt-side-card"><h2>System Information</h2><div class="settings-mgmt-info-list"><div><span>Version</span><strong>v1.0.0</strong></div><div><span>Environment</span><strong>Production</strong></div><div><span>Last Updated</span><strong>12 May 2024, 10:45 AM</strong></div><div><span>Updated By</span><strong>Suguna Koren</strong></div></div></div>
+            <div class="settings-mgmt-side-card"><h2>Quick Actions</h2><div class="settings-mgmt-action-list"><button id="settingsClearCacheBtn"><i class="red">▣</i><span><strong>Clear Cache</strong><small>Clear system cache</small></span>›</button><button id="settingsReindexBtn"><i class="blue">⌕</i><span><strong>Reindex Search</strong><small>Rebuild search index</small></span>›</button><button id="settingsHealthBtn"><i class="green">⌾</i><span><strong>System Health</strong><small>Check system status</small></span>›</button><button id="settingsLogsBtn"><i class="green">▤</i><span><strong>View Activity Logs</strong><small>See system activity logs</small></span>›</button></div></div>
+            <div class="settings-mgmt-side-card settings-mgmt-help-card"><h2>♧ Need Help?</h2><p>If you need assistance with system settings or configurations.</p><button class="inv-btn secondary" id="settingsDocsBtn">View Documentation ↗</button></div>
+          </aside>
+        </div>
+        <div class="settings-mgmt-note">ⓘ Changes made in settings are saved automatically except some critical configurations.</div>
+      </section>
+
+      <section class="inv-workspace support-mgmt-workspace" data-section="support" style="display: none;">
+        <div class="support-mgmt-title">
+          <h1>Support</h1>
+          <p>We're here to help you. Find answers, contact support or track your requests.</p>
+        </div>
+
+        <div class="support-mgmt-top-grid">
+          <div class="support-mgmt-action-card"><span class="purple">☵</span><div><h2>Create a New Ticket</h2><p>Describe your issue and our support team will get back to you.</p><button class="inv-btn support-primary-btn" id="supportNewTicketBtn">＋ New Ticket</button></div></div>
+          <div class="support-mgmt-action-card"><span class="green">▯</span><div><h2>Knowledge Base</h2><p>Browse articles and guides to find answers to common questions.</p><button class="inv-btn secondary support-green-btn" id="supportBrowseArticlesBtn">Browse Articles ↗</button></div></div>
+          <div class="support-mgmt-action-card"><span class="orange">?</span><div><h2>FAQs</h2><p>Find quick answers to the most frequently asked questions.</p><button class="inv-btn secondary support-orange-btn" id="supportViewFaqBtn">View FAQs →</button></div></div>
+          <div class="support-mgmt-action-card"><span class="blue">♧</span><div><h2>Live Chat <em>Online</em></h2><p>Chat with our support executive in real-time.</p><button class="inv-btn secondary support-blue-btn" id="supportStartChatBtn">Start Chat ▱</button></div></div>
+        </div>
+
+        <div class="support-mgmt-middle-grid">
+          <div class="support-mgmt-card support-mgmt-ticket-card">
+            <div class="support-mgmt-card-head"><h2>Your Support Tickets</h2><a href="#" id="supportViewAllTicketsBtn">View All Tickets →</a></div>
+            <div class="inv-table-responsive">
+              <table class="inv-custom-table support-mgmt-ticket-table">
+                <thead><tr><th>Ticket ID</th><th>Subject</th><th>Status</th><th>Priority</th><th>Updated On</th><th></th></tr></thead>
+                <tbody id="supportTicketsBody"></tbody>
+              </table>
+            </div>
+            <div class="support-mgmt-center-action"><button class="inv-btn secondary" id="supportAllTicketsBtn">View All Tickets ↗</button></div>
+          </div>
+          <div class="support-mgmt-card support-mgmt-faq-card">
+            <div class="support-mgmt-card-head"><h2>Popular FAQs</h2><a href="#" id="supportAllFaqsBtn">View All FAQs →</a></div>
+            <div class="support-mgmt-faq-list" id="supportFaqList"></div>
+          </div>
+        </div>
+
+        <div class="support-mgmt-bottom-grid">
+          <div class="support-mgmt-card">
+            <h2>Contact Us</h2>
+            <div class="support-mgmt-contact-list">
+              <div><i>✉</i><span><strong>Email Support</strong><a href="#">support@libraryms.com</a><small>We usually respond within 24 hours</small></span></div>
+              <div><i>⌕</i><span><strong>Phone Support</strong><b>+91 98765 43210</b><small>Mon - Sat, 9:00 AM - 6:00 PM</small></span></div>
+              <div><i>⌖</i><span><strong>Our Office</strong><b>Library MS Support Center</b><small>Hyderabad, Telangana, India - 500081</small></span></div>
+            </div>
+          </div>
+          <div class="support-mgmt-card">
+            <div class="support-mgmt-card-head"><h2>System Status</h2><a href="#" id="supportStatusPageBtn">View Status Page →</a></div>
+            <div class="support-mgmt-status-box"><strong>✓ All Systems Operational</strong><span>Everything is running smoothly.</span></div>
+            <div class="support-mgmt-service-list"><div><span>✓ Web Application</span><strong>Operational</strong></div><div><span>✓ Database</span><strong>Operational</strong></div><div><span>✓ Barcode Service</span><strong>Operational</strong></div><div><span>✓ Email Service</span><strong>Operational</strong></div><div><span>✓ Reports Service</span><strong>Operational</strong></div></div>
+            <div class="support-mgmt-updated">Last updated: 12 May 2024, 11:30 AM <button id="supportRefreshStatusBtn">⟳</button></div>
+          </div>
+          <div class="support-mgmt-card">
+            <h2>Send Us a Message</h2>
+            <form class="support-mgmt-message-form" id="supportMessageForm">
+              <label>Subject<select><option>Select a subject</option><option>Inventory Issue</option><option>Barcode Issue</option><option>Report Issue</option></select></label>
+              <label>Priority<select><option>Select priority</option><option>Low</option><option>Medium</option><option>High</option></select></label>
+              <label class="span-2">Message<textarea placeholder="Describe your issue in detail..."></textarea></label>
+              <div class="span-2"><button class="inv-btn support-primary-btn" type="submit">Submit Ticket ✈</button></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <footer class="ea-footer">Inventory Manager Portal &middot; Live Inventory Data &middot; <span id="footerStatus">Ready</span></footer>
+    </main>
+  </div>
+  <div id="inventoryModalRoot"></div>
+  <div class="ea-toast-host" id="inventoryToasts"></div>
+  <script src="js/main.js"></script>
+  <script src="js/inventory-manager.js"></script>
+  <script src="js/support-ui.js"></script>
+</body>
+</html>

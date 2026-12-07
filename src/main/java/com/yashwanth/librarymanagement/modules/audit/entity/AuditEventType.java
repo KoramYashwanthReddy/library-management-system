@@ -1,0 +1,24 @@
+package com.yashwanth.librarymanagement.modules.audit.entity;
+
+public enum AuditEventType {
+    LOGIN,
+    LOGOUT,
+    FAILED_LOGIN,
+    PASSWORD_CHANGED,
+    USER_CREATED,
+    USER_UPDATED,
+    USER_DELETED,
+    BOOK_CREATED,
+    BOOK_UPDATED,
+    BOOK_DELETED,
+    BOOK_ISSUED,
+    BOOK_RETURNED,
+    BOOK_RENEWED,
+    RESERVATION_CREATED,
+    RESERVATION_CANCELLED,
+    FINE_GENERATED,
+    PAYMENT_RECEIVED,
+    CONFIGURATION_CHANGED,
+    SYSTEM_EVENT,
+    SECURITY_EVENT
+}
