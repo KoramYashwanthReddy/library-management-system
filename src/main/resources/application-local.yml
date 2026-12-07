@@ -18,9 +18,9 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/library_management
+    url: jdbc:postgresql://localhost:5432/
     username: postgres
-    password: Yashwanth.Koram@03082005
+    password: 
     driver-class-name: org.postgresql.Driver
     hikari:
       pool-name: LibraryLocalHikariPool
@@ -48,8 +48,8 @@ spring:
   mail:
     host: ${SMTP_HOST:smtp.gmail.com}
     port: ${SMTP_PORT:587}
-    username: koramsuguna@gmail.com
-    password: ancgzfchlqsdkvew
+    username: 
+    password: 
     protocol: ${SMTP_PROTOCOL:smtp}
     properties:
       mail:
@@ -78,9 +78,9 @@ spring:
 database:
   host: localhost
   port: 5432
-  name: library_management
+  name: 
   username: postgres
-  password: Yashwanth.Koram@03082005
+  password: 
   driver-class-name: org.postgresql.Driver
   hikari:
     maximum-pool-size: 15
@@ -104,8 +104,8 @@ jwt:
 mail:
   host: smtp.gmail.com
   port: 587
-  username: koramsuguna@gmail.com
-  password: ancgzfchlqsdkvew
+  username: 
+  password: 
   protocol: smtp
   authentication: true
   tls: true
@@ -113,7 +113,7 @@ mail:
   connection-timeout: 5s
   read-timeout: 5s
   write-timeout: 5s
-  default-sender: koramsugun@gmail.com
+  default-sender: 
   default-sender-name: Library Platform Local
 
 storage:
